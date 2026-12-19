@@ -72,4 +72,13 @@ async function countRows(table) {
   return count || 0;
 }
 
-module.exports = { countRows, deleteRow, fromDatabase, getRow, insertRow, selectRows, toDatabase, updateRow };
+module.exports = {
+  countRows,
+  deleteRow,
+  fromDatabase,
+  getRow,
+  insertRow,
+  selectRows,
+  toDatabase,
+  updateRow,
+};

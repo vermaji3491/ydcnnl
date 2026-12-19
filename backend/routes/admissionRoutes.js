@@ -1,174 +1,72 @@
-const express = require("express");
-const fs = require("fs");
-const path = require("path");
-const Admission = require("../models/Admission");
-const upload = require("../middleware/upload");
+const router = require("express").Router();
 const protect = require("../middleware/auth");
+const upload = require("../middleware/upload");
+const { deleteRow, getRow, insertRow, selectRows } = require("../lib/database");
+const { getSignedFileUrl, removeStoredFile, uploadFile } = require("../lib/storage");
+const { normalizeAdmission, validateAdmission } = require("../lib/admission");
 
-const router = express.Router();
+async function withSignedDocument(admission) {
+  if (admission?.document?.bucket && admission.document.storagePath) {
+    return {
+      ...admission,
+      document: { ...admission.document, filePath: await getSignedFileUrl(admission.document) },
+    };
+  }
+  return admission;
+}
 
-// Submit a new online admission registration.
 router.post("/", upload.single("document"), async (req, res) => {
-  try {
-    const {
-      studentName,
-      fatherName,
-      motherName,
-      dob,
-      gender,
-      category,
-      mobile,
-      email,
-      state,
-      city,
-      address,
-      course,
-      academicYear,
-      lastQualification,
-      passingYear,
-      declaration,
-    } = req.body;
-
-    const admission = await Admission.create({
-      studentName,
-      fatherName,
-      motherName,
-      dob,
-      gender,
-      category,
-      mobile,
-      email,
-      state,
-      city,
-      address,
-      course,
-      academicYear,
-      lastQualification,
-      passingYear,
-      declaration: declaration === true || declaration === "true",
-      document: req.file
-        ? {
-            originalName: req.file.originalname,
-            fileName: req.file.filename,
-            filePath: `/uploads/${req.file.filename}`,
-            mimeType: req.file.mimetype,
-            size: req.file.size,
-          }
-        : undefined,
+  const document = req.file ? await uploadFile(req.file, "applications", "admissions") : null;
+  const admission = normalizeAdmission(req.body, document);
+  const errors = validateAdmission(admission);
+  if (errors.length) {
+    if (document) await removeStoredFile(document);
+    return res.status(400).json({
+      success: false,
+      message: "Please check the admission form fields.",
+      errors,
     });
+  }
 
-    res.status(201).json({
+  try {
+    const savedAdmission = await insertRow("admissions", admission);
+    return res.status(201).json({
       success: true,
       message: "Admission form submitted successfully!",
-      admission,
+      admission: savedAdmission,
     });
   } catch (error) {
-    // If MongoDB validation fails after the file was uploaded,
-    // remove the unused uploaded file.
-    if (req.file) {
-      const uploadedPath = path.join(__dirname, "..", "uploads", req.file.filename);
-      if (fs.existsSync(uploadedPath)) {
-        fs.unlinkSync(uploadedPath);
-      }
-    }
-
-    console.error("Admission submission error:", error);
-
-    if (error.name === "ValidationError") {
-      return res.status(400).json({
-        success: false,
-        message: "Please check the admission form fields.",
-        errors: Object.values(error.errors).map((item) => item.message),
-      });
-    }
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to submit admission form.",
-      error: error.message,
-    });
+    if (document) await removeStoredFile(document);
+    throw error;
   }
 });
 
-// Get all admission registrations for the admin dashboard.
-router.get("/", protect, async (req, res) => {
-  try {
-    const admissions = await Admission.find().sort({ createdAt: -1 });
-
-    res.json({
-      success: true,
-      count: admissions.length,
-      admissions,
-    });
-  } catch (error) {
-    console.error("Get admissions error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to get admissions.",
-    });
-  }
+router.get("/", protect, async (_req, res) => {
+  const admissions = await selectRows("admissions", { order: "created_at", ascending: false });
+  res.json({
+    success: true,
+    count: admissions.length,
+    admissions: await Promise.all(admissions.map(withSignedDocument)),
+  });
 });
 
-// Get one admission by MongoDB ID.
 router.get("/:id", protect, async (req, res) => {
-  try {
-    const admission = await Admission.findById(req.params.id);
-
-    if (!admission) {
-      return res.status(404).json({
-        success: false,
-        message: "Admission registration not found.",
-      });
-    }
-
-    res.json({
-      success: true,
-      admission,
-    });
-  } catch (error) {
-    console.error("Get admission error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to get admission registration.",
-    });
+  const admission = await getRow("admissions", req.params.id);
+  if (!admission) {
+    return res.status(404).json({ success: false, message: "Admission registration not found." });
   }
+  res.json({ success: true, admission: await withSignedDocument(admission) });
 });
 
-// Delete an admission and its uploaded document.
 router.delete("/:id", protect, async (req, res) => {
-  try {
-    const admission = await Admission.findById(req.params.id);
-
-    if (!admission) {
-      return res.status(404).json({
-        success: false,
-        message: "Admission registration not found.",
-      });
-    }
-
-    if (admission.document?.fileName) {
-      const filePath = path.join(__dirname, "..", "uploads", admission.document.fileName);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
-
-    await Admission.findByIdAndDelete(req.params.id);
-
-    res.json({
-      success: true,
-      message: "Admission registration deleted successfully.",
-    });
-  } catch (error) {
-    console.error("Delete admission error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to delete admission registration.",
-    });
+  const admission = await getRow("admissions", req.params.id);
+  if (!admission) {
+    return res.status(404).json({ success: false, message: "Admission registration not found." });
   }
+
+  await deleteRow("admissions", req.params.id);
+  await removeStoredFile(admission.document);
+  res.json({ success: true, message: "Admission registration deleted successfully." });
 });
 
 module.exports = router;

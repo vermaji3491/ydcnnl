@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const Admission = require("../models/Admission");
+const { normalizeAdmission, validateAdmission } = require("../lib/admission");
 
 const validAdmission = {
   studentName: "Test Student",
@@ -10,34 +10,31 @@ const validAdmission = {
   gender: "Other",
   category: "General",
   mobile: "9876543210",
-  email: "student@example.com",
+  email: " STUDENT@example.com ",
   state: "Haryana",
   city: "Narnaul",
   address: "College Road",
   course: "B.Sc",
   academicYear: "2026-27",
   lastQualification: "12th Pass",
-  passingYear: 2025,
-  declaration: true,
+  passingYear: "2025",
+  declaration: "true",
 };
 
-test("accepts an admission payload with all required backend fields", async () => {
-  await assert.doesNotReject(new Admission(validAdmission).validate());
+test("normalizes admission input and accepts valid submissions", () => {
+  const admission = normalizeAdmission(validAdmission, null);
+  assert.equal(admission.email, "student@example.com");
+  assert.equal(admission.passingYear, 2025);
+  assert.deepEqual(validateAdmission(admission), []);
 });
 
-test("rejects missing required fields and invalid contact data", async () => {
-  const error = await new Admission({
-    ...validAdmission,
-    mobile: "123",
-    email: "not-an-email",
-    lastQualification: undefined,
-  }).validate().then(
-    () => null,
-    (validationError) => validationError
+test("rejects invalid contact data and unaccepted declarations", () => {
+  const admission = normalizeAdmission(
+    { ...validAdmission, mobile: "123", email: "not-an-email", declaration: "false" },
+    null
   );
-
-  assert.ok(error);
-  assert.ok(error.errors.mobile);
-  assert.ok(error.errors.email);
-  assert.ok(error.errors.lastQualification);
+  const errors = validateAdmission(admission);
+  assert.ok(errors.some((error) => error.includes("Mobile number")));
+  assert.ok(errors.some((error) => error.includes("valid email")));
+  assert.ok(errors.some((error) => error.includes("Declaration")));
 });

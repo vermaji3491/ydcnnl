@@ -1,1 +1,20 @@
-const router=require("express").Router();const Event=require("../models/Event");const protect=require("../middleware/auth");router.get("/",async(_req,res)=>res.json({success:true,events:await Event.find({published:true}).sort({date:1})}));router.post("/",protect,async(req,res)=>res.status(201).json({success:true,event:await Event.create(req.body)}));router.put("/:id",protect,async(req,res)=>res.json({success:true,event:await Event.findByIdAndUpdate(req.params.id,req.body,{new:true})}));router.delete("/:id",protect,async(req,res)=>{await Event.findByIdAndDelete(req.params.id);res.json({success:true})});module.exports=router;
+const createCrudRouter = require("./crudRouter");
+
+module.exports = createCrudRouter({
+  table: "events",
+  plural: "events",
+  singular: "event",
+  publicFilters: { published: true },
+  publicOrder: "date",
+  publicAscending: true,
+  normalize: (body) => ({
+    title: body.title,
+    date: body.date,
+    time: body.time,
+    venue: body.venue,
+    description: body.description,
+    image_url: body.image_url || body.imageUrl,
+    registration_link: body.registration_link || body.registrationLink,
+    published: body.published === undefined ? true : body.published,
+  }),
+});

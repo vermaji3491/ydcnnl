@@ -1,19 +1,20 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { dateOnly, serialize } = require("../routes/contentHelpers");
+const { dateOnly, normalizeRecruitmentPayload } = require("../routes/contentHelpers");
 
-test("serializes Mongo documents with a stable id and optional fields", () => {
-	const document = { _id: "abc123", title: "A notice", published: true };
+test("normalizes uploaded recruitment files without local filesystem paths", () => {
+	const payload = normalizeRecruitmentPayload(
+		{ name: "Jane Doe", email: " JANE@EXAMPLE.COM ", declaration: "true" },
+		[
+			{ fieldname: "resume", originalName: "resume.pdf", bucket: "applications", storagePath: "recruitments/resume.pdf" },
+			{ fieldname: "documents", originalName: "id-card.png", bucket: "applications", storagePath: "recruitments/id-card.png" },
+		]
+	);
 
-	assert.deepEqual(serialize(document), {
-		...document,
-		id: "abc123",
-	});
-	assert.deepEqual(serialize(document, (value) => ({ active: value.published })), {
-		...document,
-		id: "abc123",
-		active: true,
-	});
+	assert.equal(payload.email, "jane@example.com");
+	assert.equal(payload.resume.storagePath, "recruitments/resume.pdf");
+	assert.equal(payload.documents[0].originalName, "id-card.png");
+	assert.equal(payload.documents[0].filePath, undefined);
 });
 
 test("normalizes date values for date inputs", () => {

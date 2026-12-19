@@ -20,8 +20,26 @@ test("normalizes recruitment form values and keeps uploaded files metadata", () 
       experience: "5 years",
     },
     [
-      { originalname: "resume.pdf", filename: "resume-1.pdf", mimetype: "application/pdf", size: 1024 },
-      { originalname: "id-card.png", filename: "id-2.png", mimetype: "image/png", size: 2048 },
+      {
+        fieldname: "resume",
+        originalName: "resume.pdf",
+        fileName: "resume-1.pdf",
+        filePath: "recruitments/resume-1.pdf",
+        bucket: "applications",
+        storagePath: "recruitments/resume-1.pdf",
+        mimeType: "application/pdf",
+        size: 1024,
+      },
+      {
+        fieldname: "documents",
+        originalName: "id-card.png",
+        fileName: "id-2.png",
+        filePath: "recruitments/id-2.png",
+        bucket: "applications",
+        storagePath: "recruitments/id-2.png",
+        mimeType: "image/png",
+        size: 2048,
+      },
     ]
   );
 
@@ -32,6 +50,6 @@ test("normalizes recruitment form values and keeps uploaded files metadata", () 
   assert.equal(payload.coverLetter, "I am excited to apply.");
   assert.equal(payload.declaration, true);
   assert.equal(payload.resume.originalName, "resume.pdf");
-  assert.equal(payload.documents.length, 2);
+  assert.equal(payload.documents.length, 1);
   assert.equal(payload.documents[0].originalName, "id-card.png");
 });

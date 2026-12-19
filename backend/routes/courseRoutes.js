@@ -1,1 +1,21 @@
-const router=require("express").Router();const Course=require("../models/Course");const protect=require("../middleware/auth");router.get("/",async(_req,res)=>res.json({success:true,courses:await Course.find({active:true}).sort({name:1})}));router.post("/",protect,async(req,res)=>res.status(201).json({success:true,course:await Course.create(req.body)}));router.put("/:id",protect,async(req,res)=>res.json({success:true,course:await Course.findByIdAndUpdate(req.params.id,req.body,{new:true})}));router.delete("/:id",protect,async(req,res)=>{await Course.findByIdAndDelete(req.params.id);res.json({success:true})});module.exports=router;
+const createCrudRouter = require("./crudRouter");
+
+module.exports = createCrudRouter({
+  table: "courses",
+  plural: "courses",
+  singular: "course",
+  publicFilters: { active: true },
+  publicOrder: "name",
+  publicAscending: true,
+  normalize: (body) => ({
+    name: body.name,
+    code: body.code,
+    duration: body.duration,
+    eligibility: body.eligibility,
+    seats: body.seats,
+    fee: body.fee,
+    description: body.description,
+    image_url: body.image_url || body.imageUrl,
+    active: body.active === undefined ? true : body.active,
+  }),
+});
