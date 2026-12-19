@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const { deleteRow, insertRow, selectRows, updateRow } = require("../lib/database");
+const Achievement = require("../models/Achievement");
 const upload = require("../middleware/upload");
 const protect = require("../middleware/auth");
 const { serialize } = require("./contentHelpers");
@@ -34,43 +34,37 @@ const achievementPayload = (body, imageUrl) => ({
 });
 
 router.get("/", async (_req, res) => {
-	const achievements = await selectRows("achievements", {
-		filters: { published: true },
-		order: "year",
-		ascending: false,
+	const achievements = await Achievement.find({ published: true }).sort({
+		year: -1,
+		createdAt: -1,
 	});
 	res.json({ success: true, achievements: achievements.map(serializeAchievement) });
 });
 
 router.get("/admin", protect, async (_req, res) => {
-	const achievements = await selectRows("achievements", { order: "year", ascending: false });
+	const achievements = await Achievement.find().sort({ year: -1, createdAt: -1 });
 	res.json({ success: true, achievements: achievements.map(serializeAchievement) });
 });
 
 router.post("/", protect, upload.single("image"), async (req, res) => {
 	const imageUrl = req.file ? `/uploads/${req.file.filename}` : undefined;
-	const payload = achievementPayload(req.body, imageUrl);
-	const achievement = await insertRow("achievements", {
-		...payload,
-		period: payload.year,
-	});
+	const achievement = await Achievement.create(achievementPayload(req.body, imageUrl));
 	res.status(201).json({ success: true, achievement: serializeAchievement(achievement) });
 });
 
 router.put("/:id", protect, upload.single("image"), async (req, res) => {
 	const imageUrl = req.file ? `/uploads/${req.file.filename}` : undefined;
-	const payload = achievementPayload(req.body, imageUrl);
-	const achievement = await updateRow("achievements", req.params.id, {
-		...payload,
-		period: payload.year,
+	const achievement = await Achievement.findByIdAndUpdate(req.params.id, achievementPayload(req.body, imageUrl), {
+		new: true,
+		runValidators: true,
 	});
 	if (!achievement) return res.status(404).json({ success: false, message: "Achievement not found." });
 	res.json({ success: true, achievement: serializeAchievement(achievement) });
 });
 
 router.delete("/:id", protect, async (req, res) => {
-	const deleted = await deleteRow("achievements", req.params.id);
-	if (!deleted) return res.status(404).json({ success: false, message: "Achievement not found." });
+	const achievement = await Achievement.findByIdAndDelete(req.params.id);
+	if (!achievement) return res.status(404).json({ success: false, message: "Achievement not found." });
 	res.json({ success: true });
 });
 

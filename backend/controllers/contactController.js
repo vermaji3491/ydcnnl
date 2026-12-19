@@ -1,8 +1,8 @@
-const { insertRow } = require("../lib/database");
+const Contact = require("../models/contact");
 
 const createContact = async (req, res) => {
   try {
-    const contact = await insertRow("contacts", req.body);
+    const contact = await Contact.create(req.body);
 
     res.status(201).json({
       success: true,

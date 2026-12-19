@@ -3,10 +3,10 @@ function dateOnly(value) {
 }
 
 function serialize(document, fields = () => ({})) {
-	const value = document;
+	const value = document.toObject ? document.toObject() : document;
 	return {
 		...value,
-		id: String(value.id),
+		id: String(value._id || value.id),
 		...fields(value),
 	};
 }
