@@ -31,43 +31,11 @@ const slides = [
       [BookOpen, "Modern", "Learning"],
     ],
   },
-  {
-    id: "careers",
-    eyebrow: "Careers at Yaduvanshi",
-    title: "Build your career.",
-    highlight: "Shape future minds.",
-    description:
-      "Bring your experience to a student-focused college and grow with a team committed to teaching, learning and opportunity.",
-    primaryLabel: "View Open Positions",
-    primaryPath: "/recruitment",
-    secondaryLabel: "About the College",
-    secondaryPath: "/about",
-    highlights: [
-      [BriefcaseBusiness, "Teaching", "Careers"],
-      [Users, "Student", "Impact"],
-      [ArrowRight, "Apply", "Online"],
-    ],
-  },
+  
 ];
 
 export default function Hero() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const slide = slides[activeSlide];
-
-  useEffect(() => {
-    if (!isPlaying) return undefined;
-
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % slides.length);
-    }, 6500);
-
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
-
-  const moveSlide = (direction) => {
-    setActiveSlide((current) => (current + direction + slides.length) % slides.length);
-  };
+  const slide = slides[0];
 
   return (
     <section
@@ -77,7 +45,7 @@ export default function Hero() {
     >
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <img
-          src="/images/college-bg.png"
+          src="/images/college-bg.avif"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -131,50 +99,6 @@ export default function Hero() {
             </div>
           </div>
 
-        <div className="absolute bottom-7 left-0 right-0 flex items-center justify-between">
-          <div className="flex items-center gap-2" aria-label="Choose a slide">
-            {slides.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Show ${item.eyebrow} slide`}
-                aria-pressed={activeSlide === index}
-                className={`h-2 rounded-full transition-all ${activeSlide === index ? "w-9 bg-gold" : "w-2 bg-white/60 hover:bg-white"}`}
-              />
-            ))}
-            <span className="ml-2 text-xs font-semibold text-white/75">
-              0{activeSlide + 1} <span className="text-white/40">/</span> 0{slides.length}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => moveSlide(-1)}
-              aria-label="Previous slide"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-black/20 text-white transition hover:border-gold hover:bg-gold hover:text-navy"
-            >
-              <ChevronLeft size={19} />
-            </button>
-            <button
-              type="button"
-              onClick={() => moveSlide(1)}
-              aria-label="Next slide"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-black/20 text-white transition hover:border-gold hover:bg-gold hover:text-navy"
-            >
-              <ChevronRight size={19} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsPlaying((playing) => !playing)}
-              aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-black/20 text-white transition hover:border-gold hover:bg-gold hover:text-navy"
-            >
-              {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

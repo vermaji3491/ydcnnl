@@ -11,27 +11,27 @@ import {
 
 const pamphlets = [
   {
-    image: "/pamphlets/pamphlet1.jpg",
+    image: "/pamphlets/pamphlet1.avif",
     title: "Admissions & Student Achievements",
     alt: "Yaduvanshi admissions and student achievements pamphlet",
   },
   {
-    image: "/pamphlets/pamphlet2.jpg",
+    image: "/pamphlets/pamphlet2.avif",
     title: "University Merit Highlights",
     alt: "Yaduvanshi university merit highlights pamphlet",
   },
   {
-    image: "/pamphlets/pamphlet3.jpg",
+    image: "/pamphlets/pamphlet3.avif",
     title: "Campus & Programs",
     alt: "Yaduvanshi campus and programs pamphlet",
   },
   {
-    image: "/pamphlets/pamphlet4.jpg",
+    image: "/pamphlets/pamphlet4.avif",
     title: "Admissions 2026–27",
     alt: "Yaduvanshi admissions 2026–27 pamphlet",
   },
   {
-    image: "/pamphlets/pamphlet5.jpg",
+    image: "/pamphlets/pamphlet5.avif",
     title: "College Programs & Facilities",
     alt: "Yaduvanshi college programs and facilities pamphlet",
   },
@@ -105,7 +105,7 @@ export default function PamphletPopup() {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] overflow-hidden bg-slate-950/20 backdrop-blur-lg"
+          className="fixed inset-0 z-[1100] overflow-hidden bg-slate-950/20 backdrop-blur-lg"
           onClick={() => setIsOpen(false)}
         >
           <section

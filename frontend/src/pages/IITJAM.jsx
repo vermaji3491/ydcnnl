@@ -249,7 +249,7 @@ function IITJAM() {
               rgba(3, 31, 70, 0.48) 65%,
               rgba(3, 31, 70, 0.35) 100%
             ),
-            url("/images/collegebg.png") center/cover no-repeat;
+            url("/images/collegebg.avif") center/cover no-repeat;
           display: flex;
           align-items: center;
         }
@@ -987,7 +987,7 @@ function IITJAM() {
               transparent,
               rgba(0,0,0,0.15)
             ),
-            url("/images/campus2.png") center/cover;
+            url("/images/campus2.avif") center/cover;
           opacity: 0.55;
         }
 

@@ -20,7 +20,7 @@ import {
 const ConferenceWorkshop = () => {
   const events = [
     {
-      image: "/images/latex.png",
+      image: "/images/latex.avif",
       title: "LaTeX Workshop",
       type: "Ongoing",
       description:
@@ -32,7 +32,7 @@ const ConferenceWorkshop = () => {
       featured: true,
     },
     {
-      image: "/images/workshop-2.png",
+      image: "/images/workshop-2.avif",
       title: "Upcoming Workshop",
       description:
         "Skill-oriented workshops designed to provide students with practical knowledge and exposure to emerging academic and professional areas.",
@@ -43,7 +43,7 @@ const ConferenceWorkshop = () => {
       icon: <Users size={31} />,
     },
     {
-      image: "/images/latex1.png",
+      image: "/images/latex1.avif",
       title: "Upcoming Conference",
       description:
         "Conferences and expert sessions provide students with opportunities to interact with professionals, researchers and academic experts.",
@@ -54,7 +54,7 @@ const ConferenceWorkshop = () => {
       icon: <Mic2 size={31} />,
     },
     {
-      image: "/images/latex2.png",
+      image: "/images/latex2.avif",
       title: "Guest Lecture / Expert Session",
       description:
         "Interactive guest lectures and expert sessions help students understand current trends, career opportunities and practical applications.",
@@ -1231,7 +1231,7 @@ const ConferenceWorkshop = () => {
 
         <img
           className="cw-hero-image"
-          src="/images/chero.png"
+          src="/images/chero.avif"
           alt="Conference and Workshop"
         />
 
@@ -1658,7 +1658,7 @@ const ConferenceWorkshop = () => {
         <div className="cw-cta-image">
 
           <img
-            src="/images/cfoot.png"
+            src="/images/cfoot.avif"
             alt="Yaduvanshi Students"
           />
 

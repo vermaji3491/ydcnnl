@@ -92,7 +92,7 @@ export default function AboutSociety() {
         <div className="hero-blue"></div>
 
         <div className="hero-watermark">
-          <img src="/images/Cyaduvanshilogo.png" alt="" />
+          <img src="/images/Cyaduvanshilogo.avif" alt="" />
         </div>
 
         <div className="hero-copy">
@@ -124,7 +124,7 @@ export default function AboutSociety() {
         </div>
 
         <div className="hero-campus">
-          <img src="/images/college-bg.png" alt="Yaduvanshi campus" />
+          <img src="/images/college-bg.avif" alt="Yaduvanshi campus" />
           <div className="hero-image-shade"></div>
         </div>
 
@@ -181,7 +181,7 @@ export default function AboutSociety() {
           <div className="who-image-wrap">
             <div className="who-image-card">
               <img
-                src="/images/raobahadur4.png"
+                src="/images/raobahadur4.avif"
                 alt="Yaduvanshi Group of Institutions campus"
               />
             
@@ -739,7 +739,7 @@ export default function AboutSociety() {
           inset: 0;
           background:
             linear-gradient(rgba(5,43,88,.89), rgba(5,43,88,.93)),
-            url("/images/campus3.png") center / cover;
+            url("/images/campus3.avif") center / cover;
         }
 
         .impact-grid {

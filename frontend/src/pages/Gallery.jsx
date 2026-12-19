@@ -27,7 +27,7 @@ const createNumberedPhotos = ({
   idPrefix,
   title,
   padding = 4,
-  extension = "JPG",
+  extension = "avif",
   skip = [],
 }) =>
   Array.from({ length: end - start + 1 }, (_, index) => start + index)
@@ -57,22 +57,22 @@ const campusFiles = campusExtensions.map(
 );
 
 const guestFiles = [
-  "DSC_0283.JPG", "DSC_0290.JPG", "DSC_0306.JPG", "DSC_0323.JPG",
-  "DSC_0329.JPG", "DSC_0346.JPG", "DSC_0347.JPG", "DSC_0374.JPG",
-  "DSC_0375.JPG", "DSC_0402.JPG", "DSC_0405.JPG", "DSC_0409.JPG",
-  "DSC_0418.JPG", "DSC_0420.JPG", "DSC_0424.JPG", "DSC_0446 - Copy.JPG",
-  "DSC_0452.JPG", "DSC_0474.JPG", "DSC_0475.JPG", "DSC_0488 - Copy.JPG",
-  "DSC_0536.JPG", "DSC_0539.JPG", "DSC_0552.JPG", "DSC_0559.JPG",
-  "DSC_0561.JPG", "DSC_0575.JPG",
+  "DSC_0283.avif", "DSC_0290.avif", "DSC_0306.avif", "DSC_0323.avif",
+  "DSC_0329.avif", "DSC_0346.avif", "DSC_0347.avif", "DSC_0374.avif",
+  "DSC_0375.avif", "DSC_0402.avif", "DSC_0405.avif", "DSC_0409.avif",
+  "DSC_0418.avif", "DSC_0420.avif", "DSC_0424.avif", "DSC_0446 - Copy.avif",
+  "DSC_0452.avif", "DSC_0474.avif", "DSC_0475.avif", "DSC_0488 - Copy.avif",
+  "DSC_0536.avif", "DSC_0539.avif", "DSC_0552.avif", "DSC_0559.avif",
+  "DSC_0561.avif", "DSC_0575.avif",
 ].map((file) => `gallery/guest/${file}`);
 
 const facilityFiles = [
-  ...Array.from({ length: 8 }, (_, index) => `labs/physics/DSC_${1274 + index}.JPG`),
-  ...Array.from({ length: 5 }, (_, index) => `labs/chemistry/DSC_${1258 + index}.JPG`),
-  "labs/chemistry/chem-1.png",
-  ...Array.from({ length: 9 }, (_, index) => `labs/biology/DSC_${1282 + index}.JPG`),
-  ...["comp1.png", "comp2.png", "comp3.png", "comp5.png", "comp6.png", "comp7.png", "comp8.png", "comp9.png"].map((file) => `labs/computer/${file}`),
-  ...Array.from({ length: 7 }, (_, index) => `labs/geography/DSC_${1268 + index}.JPG`),
+  ...Array.from({ length: 8 }, (_, index) => `labs/physics/DSC_${1274 + index}.avif`),
+  ...Array.from({ length: 5 }, (_, index) => `labs/chemistry/DSC_${1258 + index}.avif`),
+  "labs/chemistry/chem-1.avif",
+  ...Array.from({ length: 9 }, (_, index) => `labs/biology/DSC_${1282 + index}.avif`),
+  ...["comp1.avif", "comp2.avif", "comp3.avif", "comp5.avif", "comp6.avif", "comp7.avif", "comp8.avif", "comp9.avif"].map((file) => `labs/computer/${file}`),
+  ...Array.from({ length: 7 }, (_, index) => `labs/geography/DSC_${1268 + index}.avif`),
 ];
 
 const localPhotos = [
@@ -352,11 +352,11 @@ export default function Gallery() {
   <div className="absolute inset-0 z-0">
 
     <img
-      src="/images/college-bg.png"
+      src="/images/college-bg.avif"
       alt="Yaduvanshi Degree College Campus"
       className="h-full w-full object-cover object-center"
       onError={(e) => {
-        e.currentTarget.src = "/images/collegebg.png";
+        e.currentTarget.src = "/images/collegebg.avif";
       }}
     />
 
@@ -742,7 +742,7 @@ export default function Gallery() {
 
     <div className="hidden text-center">
       <p className="text-sm text-white/60">
-        college_bg.png not found
+        college_bg.avif not found
       </p>
     </div>
 

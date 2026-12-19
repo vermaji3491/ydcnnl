@@ -89,7 +89,7 @@ const TrainingPlacement = () => {
       id: "duropacking",
 
       image:
-       "/images/industrial/Duropackaging/duro4.jpeg",
+       "/images/industrial/Duropackaging/duro4.avif",
       logo: "DUROPACKING",
 
       company: "Duropacking Pvt. Ltd.",
@@ -145,25 +145,25 @@ const TrainingPlacement = () => {
         "Training & Placement Cell, Yaduvanshi Degree College",
 
       galleryImages: [
-      "/images/industrial/Duropackaging/duro1.jpeg", 
-      "/images/industrial/Duropackaging/duro2.jpeg", 
-      "/images/industrial/Duropackaging/duro3.jpeg", 
-      "/images/industrial/Duropackaging/duro4.jpeg", 
-      "/images/industrial/Duropackaging/duro5.jpeg", 
-      "/images/industrial/Duropackaging/duro6.jpeg", 
-      "/images/industrial/Duropackaging/duro7.jpeg", 
-      "/images/industrial/Duropackaging/duro8.jpeg", 
-      "/images/industrial/Duropackaging/duro9.jpeg", 
-      "/images/industrial/Duropackaging/duro10.jpeg", 
-      "/images/industrial/Duropackaging/duro11.jpeg", 
-      "/images/industrial/Duropackaging/duro12.jpeg", 
-      "/images/industrial/Duropackaging/duro13.jpeg", 
+      "/images/industrial/Duropackaging/duro1.avif", 
+      "/images/industrial/Duropackaging/duro2.avif", 
+      "/images/industrial/Duropackaging/duro3.avif", 
+      "/images/industrial/Duropackaging/duro4.avif", 
+      "/images/industrial/Duropackaging/duro5.avif", 
+      "/images/industrial/Duropackaging/duro6.avif", 
+      "/images/industrial/Duropackaging/duro7.avif", 
+      "/images/industrial/Duropackaging/duro8.avif", 
+      "/images/industrial/Duropackaging/duro9.avif", 
+      "/images/industrial/Duropackaging/duro10.avif", 
+      "/images/industrial/Duropackaging/duro11.avif", 
+      "/images/industrial/Duropackaging/duro12.avif", 
+      "/images/industrial/Duropackaging/duro13.avif", 
       
-      "/images/industrial/Duropackaging/duro15.jpeg", 
-      "/images/industrial/Duropackaging/duro16.jpeg",
-      "/images/industrial/Duropackaging/duro17.jpeg", 
-      "/images/industrial/Duropackaging/duro18.jpeg", 
-      "/images/industrial/Duropackaging/duro19.jpeg",
+      "/images/industrial/Duropackaging/duro15.avif", 
+      "/images/industrial/Duropackaging/duro16.avif",
+      "/images/industrial/Duropackaging/duro17.avif", 
+      "/images/industrial/Duropackaging/duro18.avif", 
+      "/images/industrial/Duropackaging/duro19.avif",
       ]
     },
 
@@ -171,7 +171,7 @@ const TrainingPlacement = () => {
       id: "acym",
 
       image:
-        "/images/industrial/acym/acymmain.jpeg",
+        "/images/industrial/acym/acymmain.avif",
 
       logo: "ACYM",
 
@@ -229,32 +229,32 @@ const TrainingPlacement = () => {
         "Training & Placement Cell, Yaduvanshi Degree College",
 
       galleryImages: [
-        "/images/industrial/acym/acym1.jpeg",
-        "/images/industrial/acym/acym2.jpeg",
-        "/images/industrial/acym/acym3.jpeg",
-        "/images/industrial/acym/acym4.jpeg",
-        "/images/industrial/acym/acym5.jpeg",
-        "/images/industrial/acym/acym6.jpeg",
-        "/images/industrial/acym/acym7.jpeg",
-        "/images/industrial/acym/acym8.jpeg",
-        "/images/industrial/acym/acym9.jpeg",
-        "/images/industrial/acym/acym10.jpeg",
-        "/images/industrial/acym/acym11.jpeg",
-        "/images/industrial/acym/acym12.jpeg",
-        "/images/industrial/acym/acym13.jpeg",
-        "/images/industrial/acym/acym14.jpeg",
-        "/images/industrial/acym/acym15.jpeg",
-        "/images/industrial/acym/acym116.jpeg",
-        "/images/industrial/acym/acym17.jpeg",
-        "/images/industrial/acym/acym18.jpeg",
-        "/images/industrial/acym/acym19.jpeg",
-        "/images/industrial/acym/acym20.jpeg",
-        "/images/industrial/acym/acym21.jpeg",
-        "/images/industrial/acym/acym22.jpeg",
-        "/images/industrial/acym/acym23.jpeg",
-        "/images/industrial/acym/acym24.jpeg",
-        "/images/industrial/acym/acym25.jpeg",
-        "/images/industrial/acym/acymmain.jpeg",
+        "/images/industrial/acym/acym1.avif",
+        "/images/industrial/acym/acym2.avif",
+        "/images/industrial/acym/acym3.avif",
+        "/images/industrial/acym/acym4.avif",
+        "/images/industrial/acym/acym5.avif",
+        "/images/industrial/acym/acym6.avif",
+        "/images/industrial/acym/acym7.avif",
+        "/images/industrial/acym/acym8.avif",
+        "/images/industrial/acym/acym9.avif",
+        "/images/industrial/acym/acym10.avif",
+        "/images/industrial/acym/acym11.avif",
+        "/images/industrial/acym/acym12.avif",
+        "/images/industrial/acym/acym13.avif",
+        "/images/industrial/acym/acym14.avif",
+        "/images/industrial/acym/acym15.avif",
+        "/images/industrial/acym/acym116.avif",
+        "/images/industrial/acym/acym17.avif",
+        "/images/industrial/acym/acym18.avif",
+        "/images/industrial/acym/acym19.avif",
+        "/images/industrial/acym/acym20.avif",
+        "/images/industrial/acym/acym21.avif",
+        "/images/industrial/acym/acym22.avif",
+        "/images/industrial/acym/acym23.avif",
+        "/images/industrial/acym/acym24.avif",
+        "/images/industrial/acym/acym25.avif",
+        "/images/industrial/acym/acymmain.avif",
       ],
     },
 
@@ -270,10 +270,10 @@ const TrainingPlacement = () => {
 
       /*
        * Put your FSTC main image here:
-       * public/images/industrial/fstc/hero.jpg
+       * public/images/industrial/fstc/hero.avif
        */
       image:
-        "/images/industrial/fstc/hero.jpg",
+        "/images/industrial/fstc/hero.avif",
 
       logo: "FSTC",
 
@@ -338,21 +338,21 @@ const TrainingPlacement = () => {
        *
        * public/images/industrial/fstc/
        *
-       * hero.jpg
-       * fstc1.jpg
-       * fstc2.jpg
-       * fstc3.jpg
-       * fstc4.jpg
-       * fstc5.jpg
+       * hero.avif
+       * fstc1.avif
+       * fstc2.avif
+       * fstc3.avif
+       * fstc4.avif
+       * fstc5.avif
        */
 
       galleryImages: [
-        "/images/industrial/fstc/hero.jpg",
-        "/images/industrial/fstc/fstc1.jpg",
-        "/images/industrial/fstc/fstc2.jpg",
-        "/images/industrial/fstc/fstc3.jpg",
-        "/images/industrial/fstc/fstc4.jpg",
-        "/images/industrial/fstc/fstc5.jpg",
+        "/images/industrial/fstc/hero.avif",
+        "/images/industrial/fstc/fstc1.avif",
+        "/images/industrial/fstc/fstc2.avif",
+        "/images/industrial/fstc/fstc3.avif",
+        "/images/industrial/fstc/fstc4.avif",
+        "/images/industrial/fstc/fstc5.avif",
       ],
     },
   ];

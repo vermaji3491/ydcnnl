@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Menu,
   X,
   ChevronDown,
   ChevronRight,
 } from "lucide-react";
-
-import { motion, AnimatePresence } from "framer-motion";
+import { departments } from "../data/departments";
 
 // ======================================================
-// ADMINISTRATION
+// OTHER NAVIGATION DATA
 // ======================================================
 
-const adminItems = [
+const administrationItems = [
   ["Governing Body", "/about/administration/governing-body"],
   ["Advisory Board", "/about/administration/advisory-board"],
   ["Founder Director", "/about/administration/founder-director"],
@@ -24,1030 +24,728 @@ const adminItems = [
   ["Principal", "/about/administration/principal"],
 ];
 
-// ======================================================
-// ADMISSION
-// ======================================================
-
 const admissionItems = [
   ["Online Registration", "/admission/online-registration"],
-  ["Admission Form", "/admission/admission-form"],
+  ["Admission Form (PDF)", "/admission/admission-form"],
   ["Online Admission", "/admission/online-admission"],
-  ["General Instruction", "/admission/general-instruction"],
+  ["General Instructions", "/admission/general-instruction"],
   ["Admission Criteria", "/admission/admission-criteria"],
   ["Fees Structure", "/admission/fees-structure"],
   ["Rules and Regulations", "/admission/rules-regulations"],
   ["Anti Ragging Cell", "/admission/anti-ragging-cell"],
 ];
 
-// ======================================================
-// LABORATORIES
-// ======================================================
+const achievementItems = [
+  ["University Position", "/achievement/university-position"],
+  ["IIT JAM", "/achievement/iit-jam"],
+  ["Sports", "/achievement/sports"],
+  ["Cultural Events", "/achievement/cultural-events"],
+  ["NET / GATE", "/achievement/netgate"],
+];
+
+const facilityItems = [
+  ["ICT Facilities", "/facilities/ict"],
+  ["Library", "/facilities/library"],
+  ["Sports Complex", "/facilities/sports-complex"],
+  ["Transportation", "/facilities/transportation"],
+  ["NSS", "/facilities/nss"],
+  ["Wi-Fi Enabled Campus", "/facilities/wifi"],
+  ["Conference & Workshop", "/facilities/conference-workshop"],
+  ["Competitive Exam Preparation", "/facilities/competitive-exam"],
+];
 
 const laboratoryItems = [
-  ["Physics Lab", "/facilities/laboratories/physics-lab"],
-  ["Chemistry Lab", "/facilities/laboratories/chemistry-lab"],
-  ["Biology Lab", "/facilities/laboratories/biology-lab"],
-  ["Computer Lab", "/facilities/laboratories/computer-lab"],
-  ["Geography Lab", "/facilities/laboratories/geography-lab"],
+  ["Physics Laboratory", "/facilities/laboratories/physics-lab"],
+  ["Chemistry Laboratory", "/facilities/laboratories/chemistry-lab"],
+  ["Biology Laboratory", "/facilities/laboratories/biology-lab"],
+  ["Computer Laboratory", "/facilities/laboratories/computer-lab"],
+  ["Geography Laboratory", "/facilities/laboratories/geography-lab"],
 ];
 
 // ======================================================
-// NAVBAR
+// REUSABLE LINKS
+// ======================================================
+
+function SimpleLinks({ items, onNavigate, className = "dropdown-link" }) {
+  return items.map(([label, path]) => (
+    <NavLink
+      key={path}
+      to={path}
+      onClick={onNavigate}
+      className={className}
+    >
+      {label}
+    </NavLink>
+  ));
+}
+
+const departmentLabRoutes = {
+  physics: "/facilities/laboratories/physics-lab",
+  chemistry: "/facilities/laboratories/chemistry-lab",
+  "life-sciences": "/facilities/laboratories/biology-lab",
+  geography: "/facilities/laboratories/geography-lab",
+  "computer-science": "/facilities/laboratories/computer-lab",
+};
+
+function departmentPageHref(department, page) {
+  if (page.slug === "laboratory" && departmentLabRoutes[department.slug]) {
+    return departmentLabRoutes[department.slug];
+  }
+
+  return `/departments/${department.slug}/${page.slug}`;
+}
+
+function DesktopDepartments() {
+  const location = useLocation();
+  const menuRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [activeDepartment, setActiveDepartment] = useState(null);
+
+  useEffect(() => {
+    setOpen(false);
+    setActiveDepartment(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnOutsideClick = (event) => {
+      if (!menuRef.current?.contains(event.target)) {
+        setOpen(false);
+        setActiveDepartment(null);
+      }
+    };
+
+    document.addEventListener("click", closeOnOutsideClick);
+    return () =>
+      document.removeEventListener("click", closeOnOutsideClick);
+  }, [open]);
+
+  return (
+    <div ref={menuRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((value) => !value)}
+        className="desktop-nav-button"
+      >
+        Departments <ChevronDown size={15} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.18 }}
+            className="department-menu"
+          >
+            <NavLink
+              to="/departments"
+              onClick={() => setOpen(false)}
+              className="dropdown-link"
+            >
+              View all departments
+            </NavLink>
+            {departments.map((department) => (
+              <div
+                key={department.slug}
+                className="department-menu-item"
+                onMouseEnter={() => setActiveDepartment(department.slug)}
+              >
+                <button
+                  type="button"
+                  aria-expanded={activeDepartment === department.slug}
+                  onClick={() =>
+                    setActiveDepartment((current) =>
+                      current === department.slug ? null : department.slug
+                    )
+                  }
+                  className="department-menu-button"
+                >
+                  <span>{department.name}</span>
+                  <ChevronRight size={15} />
+                </button>
+                <AnimatePresence>
+                  {activeDepartment === department.slug && (
+                    <motion.div
+                      initial={{ opacity: 0, x: 8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 8 }}
+                      transition={{ duration: 0.15 }}
+                      className="department-submenu"
+                    >
+                      <NavLink
+                        to={`/departments/${department.slug}`}
+                        onClick={() => setOpen(false)}
+                        className="department-submenu-heading"
+                      >
+                        {department.name}
+                      </NavLink>
+                      {department.pages.map((page) => (
+                        <NavLink
+                          key={page.slug}
+                          to={departmentPageHref(department, page)}
+                          onClick={() => {
+                            setOpen(false);
+                            setActiveDepartment(null);
+                          }}
+                          className="dropdown-link"
+                        >
+                          {page.label}
+                        </NavLink>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ======================================================
+// MOBILE DEPARTMENT DROPDOWN
+// Departments -> Department name -> Submenu
+// ======================================================
+
+function MobileDepartments({ onNavigate }) {
+  const [open, setOpen] = useState(false);
+  const [activeDepartment, setActiveDepartment] = useState(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+    setActiveDepartment(null);
+  }, [location.pathname]);
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((previous) => !previous)}
+        aria-expanded={open}
+        className="mobile-nav-button"
+      >
+        <span>Departments</span>
+        <ChevronDown
+          size={18}
+          className={`transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="mobile-department-list">
+          <NavLink
+            to="/departments"
+            onClick={onNavigate}
+            className="mobile-sub-link font-semibold"
+          >
+            View all departments
+          </NavLink>
+          {departments.map((department) => {
+            const isActive = activeDepartment === department.slug;
+
+            return (
+              <div key={department.slug}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDepartment((current) =>
+                      current === department.slug ? null : department.slug
+                    )
+                  }
+                  aria-expanded={isActive}
+                  className="mobile-department-button"
+                >
+                  <span>{department.name}</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform ${
+                      isActive ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isActive && (
+                  <div className="mobile-department-submenu">
+                    <NavLink
+                      to={`/departments/${department.slug}`}
+                      onClick={onNavigate}
+                      className="mobile-sub-link font-semibold"
+                    >
+                      Department overview
+                    </NavLink>
+                    {department.pages.map((page) => (
+                      <NavLink
+                        key={page.slug}
+                        to={departmentPageHref(department, page)}
+                        onClick={onNavigate}
+                        className="mobile-sub-link"
+                      >
+                        {page.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ======================================================
+// MAIN NAVBAR
 // ======================================================
 
 export default function Navbar() {
-  // ====================================================
-  // MAIN MOBILE MENU
-  // ====================================================
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+  const isAdministrationPage = location.pathname.startsWith(
+    "/about/administration/"
+  );
 
-  const [open, setOpen] = useState(false);
-
-  // ====================================================
-  // DROPDOWN STATES
-  // ====================================================
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-
   const [admissionOpen, setAdmissionOpen] = useState(false);
-
-  // Achievement has ONE dropdown only
   const [achievementOpen, setAchievementOpen] = useState(false);
-
-  // Facilities
   const [facilitiesOpen, setFacilitiesOpen] = useState(false);
-  const [laboratoryOpen, setLaboratoryOpen] = useState(false);
+  const [labsOpen, setLabsOpen] = useState(false);
 
-  // ====================================================
-  // PAGE + SCROLL STATE
-  // ====================================================
-
-  const location = useLocation();
-
-  const isHomePage = location.pathname === "/";
-
-  const [scrolled, setScrolled] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [mobileAdminOpen, setMobileAdminOpen] = useState(false);
+  const [mobileAdmissionOpen, setMobileAdmissionOpen] = useState(false);
+  const [mobileAchievementOpen, setMobileAchievementOpen] = useState(false);
+  const [mobileFacilitiesOpen, setMobileFacilitiesOpen] = useState(false);
+  const [mobileLabsOpen, setMobileLabsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    
+    const handleScroll = () => setScrolled(window.scrollY > 50);
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isTransparent = isHomePage && !scrolled;
+  useEffect(() => {
+    setMobileOpen(false);
+    setAboutOpen(isAdministrationPage);
+    setAdminOpen(isAdministrationPage);
+    setAdmissionOpen(false);
+    setAchievementOpen(false);
+    setFacilitiesOpen(false);
+    setLabsOpen(false);
+    setMobileAboutOpen(isAdministrationPage);
+    setMobileAdminOpen(isAdministrationPage);
+    setMobileAdmissionOpen(false);
+    setMobileAchievementOpen(false);
+    setMobileFacilitiesOpen(false);
+    setMobileLabsOpen(false);
+  }, [isAdministrationPage, location.pathname]);
 
-  // ====================================================
-  // CLOSE MOBILE MENU
-  // ====================================================
+  const transparent = isHomePage && !scrolled;
 
   const closeMobileMenu = () => {
-    setOpen(false);
-
-    setAboutOpen(false);
-    setAdminOpen(false);
-
-    setAdmissionOpen(false);
-
-    setAchievementOpen(false);
-
-    setFacilitiesOpen(false);
-    setLaboratoryOpen(false);
+    setMobileOpen(false);
+    setMobileAboutOpen(false);
+    setMobileAdminOpen(false);
+    setMobileAdmissionOpen(false);
+    setMobileAchievementOpen(false);
+    setMobileFacilitiesOpen(false);
+    setMobileLabsOpen(false);
   };
 
-  // ====================================================
-  // ACTIVE NAV LINK CLASS
-  // ====================================================
-
   const navLinkClass = ({ isActive }) =>
-    isActive
-      ? `relative py-7 text-sm font-semibold transition-colors ${
-          isTransparent
-            ? "text-white"
-            : "text-navy"
-        } after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gold`
-      : `relative py-7 text-sm font-semibold transition-colors ${
-          isTransparent
-            ? "text-white hover:text-gold"
-            : "text-slate-600 hover:text-navy"
-        }`;
+    `desktop-nav-link ${
+      transparent ? "desktop-nav-link-transparent" : ""
+    } ${isActive ? "desktop-nav-link-active" : ""}`;
 
-  // ====================================================
-  // DROPDOWN BUTTON CLASS
-  // ====================================================
-
-  const dropdownButtonClass = `flex items-center gap-1 py-7 text-sm font-semibold transition-colors ${
-    isTransparent
-      ? "text-white hover:text-gold"
-      : "text-slate-600 hover:text-navy"
-  }`;
+  const toggleClass = "mobile-nav-button";
 
   return (
     <>
-      {/* ==================================================
-          MAIN NAVBAR
-          ================================================== */}
-
       <header
-        className={`
-          ${
-            isHomePage
-              ? "fixed left-0 right-0 top-0"
-              : "sticky top-0"
-          }
-          z-50 border-b transition-all duration-500
-          ${
-            isHomePage && !scrolled
-              ? "border-transparent bg-transparent shadow-none"
-              : "border-slate-200 bg-white shadow-sm"
-          }
-        `}
+        className={`college-navbar ${
+          isHomePage ? "college-navbar-home" : "college-navbar-inner"
+        } ${
+          transparent
+            ? "college-navbar-transparent"
+            : "college-navbar-solid"
+        }`}
       >
-        <div className="mx-auto w-full max-w-[1600px] px-4">
-          <div className="flex h-20 items-center justify-between">
+        <div className="college-navbar-container">
+          {/* LOGO */}
+          <Link
+            to="/"
+            onClick={closeMobileMenu}
+            className="college-logo"
+            aria-label="Yaduvanshi Degree College Home"
+          >
+            <img
+              src="/images/yaduvanshilogo.avif"
+              alt="Yaduvanshi Degree College"
+            />
+          </Link>
 
-            {/* ==================================================
-                LOGO
-                ================================================== */}
+          {/* DESKTOP NAVIGATION */}
+          <nav className="desktop-navigation">
+            <NavLink to="/" className={navLinkClass}>
+              Home
+            </NavLink>
 
-            <Link
-              to="/"
-              className="flex items-center"
-              onClick={closeMobileMenu}
+            {/* ABOUT US */}
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setAboutOpen(true)}
+              onMouseLeave={() => {
+                setAboutOpen(false);
+                setAdminOpen(false);
+              }}
             >
-              <img
-                src="/images/yaduvanshilogo.png"
-                alt="Yaduvanshi Degree College"
-                className="h-14 w-auto max-w-[190px] object-contain"
-              />
-            </Link>
-
-            {/* ==================================================
-                DESKTOP NAVIGATION
-                ================================================== */}
-
-            <nav className="hidden items-center gap-6 lg:flex">
-
-              {/* ==================================================
-                  HOME
-                  ================================================== */}
-
-              <NavLink
-                to="/"
-                className={navLinkClass}
+              <button
+                type="button"
+                className="desktop-nav-button"
+                aria-expanded={aboutOpen}
+                onClick={() => setAboutOpen((v) => !v)}
               >
-                Home
-              </NavLink>
+                About Us <ChevronDown size={15} />
+              </button>
 
-              {/* ==================================================
-                  ABOUT US
-                  ================================================== */}
+              {aboutOpen && (
+                <div className="standard-dropdown standard-dropdown-with-submenu">
+                  <SimpleLinks
+                    items={[
+                      ["About Institute", "/about"],
+                      ["Vision & Mission", "/about/vision-mission"],
+                      ["About Society", "/about/society"],
+                      ["Approval", "/about/approval"],
+                      ["Affiliation", "/about/affiliation"],
+                    ]}
+                  />
 
-              <div
-                className="relative"
-                onMouseEnter={() => setAboutOpen(true)}
-                onMouseLeave={() => {
-                  setAboutOpen(false);
-                  setAdminOpen(false);
-                }}
-              >
-                <button className={dropdownButtonClass}>
-                  About Us
-                  <ChevronDown size={15} />
-                </button>
-
-                <AnimatePresence>
-                  {aboutOpen && (
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      className="absolute left-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
+                  <div className="nested-menu-parent">
+                    <button
+                      type="button"
+                      className="nested-menu-button"
+                      aria-expanded={adminOpen}
+                      onClick={() => setAdminOpen((v) => !v)}
                     >
-                      <NavLink
-                        to="/about"
-                        className="dropdown-link"
-                      >
-                        About Institute
-                      </NavLink>
+                      Administration <ChevronRight size={15} />
+                    </button>
 
-                      <NavLink
-                        to="/about/vision-mission"
-                        className="dropdown-link"
-                      >
-                        Vision & Mission
-                      </NavLink>
-
-                      <NavLink
-                        to="/about/society"
-                        className="dropdown-link"
-                      >
-                        About Society
-                      </NavLink>
-
-                      <NavLink
-                        to="/about/approval"
-                        className="dropdown-link"
-                      >
-                        Approval
-                      </NavLink>
-
-                      <NavLink
-                        to="/about/affiliation"
-                        className="dropdown-link"
-                      >
-                        Affiliation
-                      </NavLink>
-
-                      {/* ADMINISTRATION */}
-
-                      <div
-                        className="relative"
-                        onMouseEnter={() =>
-                          setAdminOpen(true)
-                        }
-                        onMouseLeave={() =>
-                          setAdminOpen(false)
-                        }
-                      >
-                        <button className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">
-                          Administration
-
-                          <ChevronRight size={15} />
-                        </button>
-
-                        <AnimatePresence>
-                          {adminOpen && (
-                            <motion.div
-                              initial={{
-                                opacity: 0,
-                                x: 10,
-                              }}
-                              animate={{
-                                opacity: 1,
-                                x: 0,
-                              }}
-                              exit={{
-                                opacity: 0,
-                                x: 10,
-                              }}
-                              className="absolute left-full top-0 ml-1 w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                            >
-                              {adminItems.map(
-                                ([label, path]) => (
-                                  <NavLink
-                                    key={path}
-                                    to={path}
-                                    className="dropdown-link"
-                                  >
-                                    {label}
-                                  </NavLink>
-                                )
-                              )}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
+                    {adminOpen && (
+                      <div className="standard-dropdown nested-dropdown">
+                        <SimpleLinks items={administrationItems} />
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* ==================================================
-                  ADMISSION
-                  ================================================== */}
-
-              <div
-                className="relative"
-                onMouseEnter={() =>
-                  setAdmissionOpen(true)
-                }
-                onMouseLeave={() =>
-                  setAdmissionOpen(false)
-                }
-              >
-                <button className={dropdownButtonClass}>
-                  Admission
-                  <ChevronDown size={15} />
-                </button>
-
-                <AnimatePresence>
-                  {admissionOpen && (
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      className="absolute left-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                    >
-                      {admissionItems.map(
-                        ([label, path]) => (
-                          <NavLink
-                            key={path}
-                            to={path}
-                            className="dropdown-link"
-                          >
-                            {label}
-                          </NavLink>
-                        )
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* ==================================================
-                  PROGRAMS
-                  ================================================== */}
-
-              <NavLink
-                to="/courses"
-                className={navLinkClass}
-              >
-                Programs
-              </NavLink>
-
-              {/* ==================================================
-                  ACHIEVEMENT
-                  ================================================== */}
-
-              <div
-                className="relative"
-                onMouseEnter={() =>
-                  setAchievementOpen(true)
-                }
-                onMouseLeave={() =>
-                  setAchievementOpen(false)
-                }
-              >
-                <button className={dropdownButtonClass}>
-                  Achievement
-                  <ChevronDown size={15} />
-                </button>
-
-                <AnimatePresence>
-                  {achievementOpen && (
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      className="absolute left-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                    >
-
-                      {/* ======================================
-                          UNIVERSITY POSITION
-                          DIRECT PAGE LINK
-                          ====================================== */}
-
-                      <NavLink
-                        to="/achievement/university-position"
-                        className="dropdown-link"
-                      >
-                        University Position
-                      </NavLink>
-
-                      {/* ======================================
-                          IIT JAM
-                          DIRECT PAGE LINK
-                          ====================================== */}
-
-                      <NavLink
-                        to="/achievement/iit-jam"
-                        className="dropdown-link"
-                      >
-                        IIT JAM
-                      </NavLink>
-
-                      {/* SPORTS */}
-
-                      <NavLink
-                        to="/achievement/sports"
-                        className="dropdown-link"
-                      >
-                        Achievement in Sports
-                      </NavLink>
-
-                      {/* CULTURAL EVENTS */}
-
-                      <NavLink
-                        to="/achievement/cultural-events"
-                        className="dropdown-link"
-                      >
-                        Achievement in Cultural Events
-                      </NavLink>
-
-                      {/* NET / GATE */}
-
-                      <NavLink
-                        to="/achievement/netgate"
-                        className="dropdown-link"
-                      >
-                        NET / GATE
-                      </NavLink>
-
-                     
-
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* ==================================================
-                  FACILITIES
-                  ================================================== */}
-
-              <div
-                className="relative"
-                onMouseEnter={() =>
-                  setFacilitiesOpen(true)
-                }
-                onMouseLeave={() => {
-                  setFacilitiesOpen(false);
-                  setLaboratoryOpen(false);
-                }}
-              >
-                <button className={dropdownButtonClass}>
-                  Facilities
-                  <ChevronDown size={15} />
-                </button>
-
-                <AnimatePresence>
-                  {facilitiesOpen && (
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      className="absolute left-0 top-full w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                    >
-
-                      {/* EXAM SAARTHI */}
-
-                      <a
-                        href="https://examsaarthi.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="dropdown-link"
-                      >
-                        Previous Year Question Papers
-                      </a>
-
-                      {/* ICT */}
-
-                      <NavLink
-                        to="/facilities/ict"
-                        className="dropdown-link"
-                      >
-                        Information and Communication Technology (ICT)
-                      </NavLink>
-
-                      {/* ======================================
-                          LABORATORIES
-                          THIS IS STILL A SUBMENU
-                          ====================================== */}
-
-                      <div
-                        className="relative"
-                        onMouseEnter={() =>
-                          setLaboratoryOpen(true)
-                        }
-                        onMouseLeave={() =>
-                          setLaboratoryOpen(false)
-                        }
-                      >
-                        <button className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">
-                          Laboratories
-
-                          <ChevronRight size={15} />
-                        </button>
-
-                        <AnimatePresence>
-                          {laboratoryOpen && (
-                            <motion.div
-                              initial={{
-                                opacity: 0,
-                                x: 10,
-                              }}
-                              animate={{
-                                opacity: 1,
-                                x: 0,
-                              }}
-                              exit={{
-                                opacity: 0,
-                                x: 10,
-                              }}
-                              className="absolute left-full top-0 ml-1 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
-                            >
-                              {laboratoryItems.map(
-                                ([label, path]) => (
-                                  <NavLink
-                                    key={path}
-                                    to={path}
-                                    className="dropdown-link"
-                                  >
-                                    {label}
-                                  </NavLink>
-                                )
-                              )}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-
-                      {/* ======================================
-                          LIBRARY
-                          DIRECT LINK - NO DROPDOWN
-                          ====================================== */}
-
-                      <NavLink
-                        to="/facilities/library"
-                        className="dropdown-link"
-                      >
-                        Library
-                      </NavLink>
-
-                      {/* SPORTS */}
-
-                      <NavLink
-                        to="/facilities/sports-complex"
-                        className="dropdown-link"
-                      >
-                        Sports Complex
-                      </NavLink>
-
-                      {/* TRANSPORTATION */}
-
-                      <NavLink
-                        to="/facilities/transportation"
-                        className="dropdown-link"
-                      >
-                        Transportation
-                      </NavLink>
-
-                      {/* ======================================
-                          NSS
-                          DIRECT LINK - NO DROPDOWN
-                          ====================================== */}
-
-                      <NavLink
-                        to="/facilities/nss"
-                        className="dropdown-link"
-                      >
-                        National Service Scheme
-                      </NavLink>
-
-                                  
-                      {/* WIFI */}
-
-                      <NavLink
-                        to="/facilities/wifi"
-                        className="dropdown-link"
-                      >
-                        Wi-Fi Enabled Campus
-                      </NavLink>
-
-                      {/* CONFERENCE */}
-
-                      <NavLink
-                        to="/facilities/conference-workshop"
-                        className="dropdown-link"
-                      >
-                        Conference and Workshop
-                      </NavLink>
-
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* ==================================================
-                  GALLERY
-                  ================================================== */}
-
-              <NavLink
-                to="/gallery"
-                className={navLinkClass}
-              >
-                Gallery
-              </NavLink>
-
-              {/* ==================================================
-                  TRAINING & PLACEMENT
-                  ================================================== */}
-
-              <NavLink
-                to="/training-placement"
-                className={navLinkClass}
-              >
-                Training & Placement
-              </NavLink>
-
-              {/* ==================================================
-                  CONTACT
-                  ================================================== */}
-
-              <NavLink
-                to="/contact"
-                className={navLinkClass}
-              >
-                Contact Us
-              </NavLink>
-
-              {/* ==================================================
-                  YADUVANSHI CAMPUS
-                  ================================================== */}
-
-              <NavLink
-                to="/yaduvanshi-campus"
-                className={navLinkClass}
-              >
-                Yaduvanshi Campus
-              </NavLink>
-
-            </nav>
-
-            {/* ==================================================
-                MOBILE MENU BUTTON
-                ================================================== */}
-
-            <button
-              className={`rounded-lg p-2 transition-colors lg:hidden ${
-                isTransparent
-                  ? "text-white"
-                  : "text-navy"
-              }`}
-              onClick={() => setOpen(!open)}
-              aria-label="Toggle navigation"
-            >
-              {open ? (
-                <X size={28} />
-              ) : (
-                <Menu size={28} />
+                    )}
+                  </div>
+                </div>
               )}
-            </button>
+            </div>
 
-          </div>
+            {/* ADMISSION */}
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setAdmissionOpen(true)}
+              onMouseLeave={() => setAdmissionOpen(false)}
+            >
+              <button
+                type="button"
+                className="desktop-nav-button"
+                aria-expanded={admissionOpen}
+                onClick={() => setAdmissionOpen((v) => !v)}
+              >
+                Admission <ChevronDown size={15} />
+              </button>
+
+              {admissionOpen && (
+                <div className="standard-dropdown">
+                  <SimpleLinks items={admissionItems} />
+                </div>
+              )}
+            </div>
+
+            <NavLink to="/courses" className={navLinkClass}>
+              Programs
+            </NavLink>
+
+            <DesktopDepartments />
+
+            {/* ACHIEVEMENT */}
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setAchievementOpen(true)}
+              onMouseLeave={() => setAchievementOpen(false)}
+            >
+              <button
+                type="button"
+                className="desktop-nav-button"
+                aria-expanded={achievementOpen}
+                onClick={() => setAchievementOpen((v) => !v)}
+              >
+                Achievement <ChevronDown size={15} />
+              </button>
+
+              {achievementOpen && (
+                <div className="standard-dropdown">
+                  <SimpleLinks items={achievementItems} />
+                </div>
+              )}
+            </div>
+
+            {/* FACILITIES */}
+            <div
+              className="nav-dropdown"
+              onMouseEnter={() => setFacilitiesOpen(true)}
+              onMouseLeave={() => {
+                setFacilitiesOpen(false);
+                setLabsOpen(false);
+              }}
+            >
+              <button
+                type="button"
+                className="desktop-nav-button"
+                aria-expanded={facilitiesOpen}
+                onClick={() => setFacilitiesOpen((v) => !v)}
+              >
+                Facilities <ChevronDown size={15} />
+              </button>
+
+              {facilitiesOpen && (
+                <div className="standard-dropdown standard-dropdown-with-submenu">
+                  <NavLink
+                    to="/facilities"
+                    end
+                    className="dropdown-link"
+                  >
+                    All Facilities
+                  </NavLink>
+                  <a
+                    href="https://examsaarthi.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dropdown-link"
+                  >
+                    Previous Year Question Papers
+                  </a>
+
+                  <div className="nested-menu-parent">
+                    <button
+                      type="button"
+                      className="nested-menu-button"
+                      aria-expanded={labsOpen}
+                      onClick={() => setLabsOpen((value) => !value)}
+                    >
+                      Laboratories <ChevronRight size={15} />
+                    </button>
+
+                    {labsOpen && (
+                      <div className="standard-dropdown nested-dropdown">
+                        <SimpleLinks items={laboratoryItems} />
+                      </div>
+                    )}
+                  </div>
+
+                  <SimpleLinks items={facilityItems} />
+                </div>
+              )}
+            </div>
+
+            <NavLink to="/events" className={navLinkClass}>
+              Events
+            </NavLink>
+
+            <NavLink to="/gallery" className={navLinkClass}>
+              Gallery
+            </NavLink>
+
+            <NavLink to="/training-placement" className={navLinkClass}>
+              Training & Placement
+            </NavLink>
+
+            <NavLink to="/contact" className={navLinkClass}>
+              Contact
+            </NavLink>
+
+            <NavLink to="/yaduvanshi-campus" className={navLinkClass}>
+              Yaduvanshi Campus
+            </NavLink>
+          </nav>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            className={`mobile-menu-trigger ${
+              transparent ? "mobile-menu-trigger-light" : ""
+            }`}
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={27} /> : <Menu size={27} />}
+          </button>
         </div>
 
-        {/* ==================================================
-            MOBILE NAVIGATION
-            ================================================== */}
-
+        {/* MOBILE NAVIGATION */}
         <AnimatePresence>
-          {open && (
+          {mobileOpen && (
             <motion.div
-              initial={{
-                height: 0,
-                opacity: 0,
-              }}
-              animate={{
-                height: "auto",
-                opacity: 1,
-              }}
-              exit={{
-                height: 0,
-                opacity: 0,
-              }}
-              className="border-t border-slate-200 bg-white lg:hidden"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="mobile-navigation-wrapper"
             >
-              <div className="max-h-[80vh] overflow-y-auto px-4 py-4">
-
-                {/* HOME */}
-
+              <nav className="mobile-navigation">
                 <NavLink
                   to="/"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
                   Home
                 </NavLink>
 
-                {/* ==================================================
-                    ABOUT US
-                    ================================================== */}
-
+                {/* ABOUT */}
                 <button
-                  onClick={() =>
-                    setAboutOpen(!aboutOpen)
-                  }
-                  className="mobile-dropdown-button"
+                  type="button"
+                  className={toggleClass}
+                  onClick={() => setMobileAboutOpen((v) => !v)}
+                  aria-expanded={mobileAboutOpen}
                 >
-                  <span>About Us</span>
-
+                  About Us
                   <ChevronDown
                     size={18}
-                    className={`transition ${
-                      aboutOpen
-                        ? "rotate-180"
-                        : ""
-                    }`}
+                    className={mobileAboutOpen ? "rotate-180" : ""}
                   />
                 </button>
 
-                {aboutOpen && (
-                  <div className="ml-4 border-l border-slate-200 pl-3">
-
-                    <NavLink
-                      to="/about"
-                      onClick={closeMobileMenu}
+                {mobileAboutOpen && (
+                  <div className="mobile-submenu">
+                    <SimpleLinks
+                      items={[
+                        ["About Institute", "/about"],
+                        ["Vision & Mission", "/about/vision-mission"],
+                        ["About Society", "/about/society"],
+                        ["Approval", "/about/approval"],
+                        ["Affiliation", "/about/affiliation"],
+                      ]}
+                      onNavigate={closeMobileMenu}
                       className="mobile-sub-link"
-                    >
-                      About Institute
-                    </NavLink>
-
-                    <NavLink
-                      to="/about/vision-mission"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Vision & Mission
-                    </NavLink>
-
-                    <NavLink
-                      to="/about/society"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      About Society
-                    </NavLink>
-
-                    <NavLink
-                      to="/about/approval"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Approval
-                    </NavLink>
-
-                    <NavLink
-                      to="/about/affiliation"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Affiliation
-                    </NavLink>
-
-                    {/* ADMINISTRATION */}
+                    />
 
                     <button
-                      onClick={() =>
-                        setAdminOpen(!adminOpen)
-                      }
-                      className="mobile-dropdown-button text-sm"
+                      type="button"
+                      className={toggleClass}
+                      onClick={() => setMobileAdminOpen((v) => !v)}
+                      aria-expanded={mobileAdminOpen}
                     >
-                      <span>
-                        Administration
-                      </span>
-
+                      Administration
                       <ChevronDown
                         size={16}
-                        className={`transition ${
-                          adminOpen
-                            ? "rotate-180"
-                            : ""
-                        }`}
+                        className={mobileAdminOpen ? "rotate-180" : ""}
                       />
                     </button>
 
-                    {adminOpen && (
-                      <div className="ml-4 border-l border-slate-200 pl-3">
-                        {adminItems.map(
-                          ([label, path]) => (
-                            <NavLink
-                              key={path}
-                              to={path}
-                              onClick={
-                                closeMobileMenu
-                              }
-                              className="mobile-sub-link"
-                            >
-                              {label}
-                            </NavLink>
-                          )
-                        )}
+                    {mobileAdminOpen && (
+                      <div className="mobile-submenu">
+                        <SimpleLinks
+                          items={administrationItems}
+                          onNavigate={closeMobileMenu}
+                          className="mobile-sub-link"
+                        />
                       </div>
                     )}
-
                   </div>
                 )}
 
-                {/* ==================================================
-                    ADMISSION
-                    ================================================== */}
-
+                {/* ADMISSION */}
                 <button
-                  onClick={() =>
-                    setAdmissionOpen(
-                      !admissionOpen
-                    )
-                  }
-                  className="mobile-dropdown-button"
+                  type="button"
+                  className={toggleClass}
+                  onClick={() => setMobileAdmissionOpen((v) => !v)}
+                  aria-expanded={mobileAdmissionOpen}
                 >
-                  <span>Admission</span>
-
+                  Admission
                   <ChevronDown
                     size={18}
-                    className={`transition ${
-                      admissionOpen
-                        ? "rotate-180"
-                        : ""
-                    }`}
+                    className={mobileAdmissionOpen ? "rotate-180" : ""}
                   />
                 </button>
 
-                {admissionOpen && (
-                  <div className="ml-4 border-l border-slate-200 pl-3">
-                    {admissionItems.map(
-                      ([label, path]) => (
-                        <NavLink
-                          key={path}
-                          to={path}
-                          onClick={
-                            closeMobileMenu
-                          }
-                          className="mobile-sub-link"
-                        >
-                          {label}
-                        </NavLink>
-                      )
-                    )}
+                {mobileAdmissionOpen && (
+                  <div className="mobile-submenu">
+                    <SimpleLinks
+                      items={admissionItems}
+                      onNavigate={closeMobileMenu}
+                      className="mobile-sub-link"
+                    />
                   </div>
                 )}
-
-                {/* PROGRAMS */}
 
                 <NavLink
                   to="/courses"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
                   Programs
                 </NavLink>
 
-                {/* ==================================================
-                    ACHIEVEMENT
-                    ================================================== */}
+                {/* DEPARTMENTS WITH INDIVIDUAL SUBMENUS */}
+                <MobileDepartments onNavigate={closeMobileMenu} />
 
+                {/* ACHIEVEMENTS */}
                 <button
-                  onClick={() =>
-                    setAchievementOpen(
-                      !achievementOpen
-                    )
-                  }
-                  className="mobile-dropdown-button"
+                  type="button"
+                  className={toggleClass}
+                  onClick={() => setMobileAchievementOpen((v) => !v)}
+                  aria-expanded={mobileAchievementOpen}
                 >
-                  <span>Achievement</span>
-
+                  Achievement
                   <ChevronDown
                     size={18}
-                    className={`transition ${
-                      achievementOpen
-                        ? "rotate-180"
-                        : ""
-                    }`}
+                    className={mobileAchievementOpen ? "rotate-180" : ""}
                   />
                 </button>
 
-                {achievementOpen && (
-                  <div className="ml-4 border-l border-slate-200 pl-3">
-
-                    {/* ==========================================
-                        UNIVERSITY POSITION
-                        DIRECT LINK
-                        ========================================== */}
-
-                    <NavLink
-                      to="/achievement/university-position"
-                      onClick={closeMobileMenu}
+                {mobileAchievementOpen && (
+                  <div className="mobile-submenu">
+                    <SimpleLinks
+                      items={achievementItems}
+                      onNavigate={closeMobileMenu}
                       className="mobile-sub-link"
-                    >
-                      University Position
-                    </NavLink>
-
-                    {/* ==========================================
-                        IIT JAM
-                        DIRECT LINK
-                        ========================================== */}
-
-                    <NavLink
-                      to="/achievement/iit-jam"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      IIT JAM
-                    </NavLink>
-
-                    {/* SPORTS */}
-
-                    <NavLink
-                      to="/achievement/sports"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Achievement in Sports
-                    </NavLink>
-
-                    {/* CULTURAL */}
-
-                    <NavLink
-                      to="/achievement/cultural-events"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Achievement in Cultural Events
-                    </NavLink>
-
-                    {/* NET / GATE */}
-
-                    <NavLink
-                      to="/achievement/netgate"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      NET / GATE
-                    </NavLink>
-
-                    {/* PHOTO GALLERY */}
-
-                    <NavLink
-                      to="/achievement/photo-gallery"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Photo Gallery
-                    </NavLink>
-
+                    />
                   </div>
                 )}
 
-                {/* ==================================================
-                    FACILITIES
-                    ================================================== */}
-
+                {/* FACILITIES */}
                 <button
-                  onClick={() =>
-                    setFacilitiesOpen(
-                      !facilitiesOpen
-                    )
-                  }
-                  className="mobile-dropdown-button"
+                  type="button"
+                  className={toggleClass}
+                  onClick={() => setMobileFacilitiesOpen((value) => !value)}
+                  aria-expanded={mobileFacilitiesOpen}
                 >
-                  <span>Facilities</span>
-
+                  Facilities
                   <ChevronDown
                     size={18}
-                    className={`transition ${
-                      facilitiesOpen
-                        ? "rotate-180"
-                        : ""
-                    }`}
+                    className={mobileFacilitiesOpen ? "rotate-180" : ""}
                   />
                 </button>
 
-                {facilitiesOpen && (
-                  <div className="ml-4 border-l border-slate-200 pl-3">
-
-                    {/* PREVIOUS YEAR QUESTION PAPERS */}
-
+                {mobileFacilitiesOpen && (
+                  <div className="mobile-submenu">
+                    
                     <a
                       href="https://examsaarthi.com"
                       target="_blank"
@@ -1056,260 +754,442 @@ export default function Navbar() {
                     >
                       Previous Year Question Papers
                     </a>
-
-                    {/* ICT */}
-
-                    <NavLink
-                      to="/facilities/ict"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Information and Communication Technology (ICT)
-                    </NavLink>
-
-                    {/* LABORATORIES */}
-
                     <button
-                      onClick={() =>
-                        setLaboratoryOpen(
-                          !laboratoryOpen
-                        )
-                      }
-                      className="mobile-dropdown-button text-sm"
+                      type="button"
+                      className={toggleClass}
+                      onClick={() => setMobileLabsOpen((value) => !value)}
+                      aria-expanded={mobileLabsOpen}
                     >
-                      <span>
-                        Laboratories
-                      </span>
-
+                      Laboratories
                       <ChevronDown
                         size={16}
-                        className={`transition ${
-                          laboratoryOpen
-                            ? "rotate-180"
-                            : ""
-                        }`}
+                        className={mobileLabsOpen ? "rotate-180" : ""}
                       />
                     </button>
-
-                    {laboratoryOpen && (
-                      <div className="ml-4 border-l border-slate-200 pl-3">
-                        {laboratoryItems.map(
-                          ([label, path]) => (
-                            <NavLink
-                              key={path}
-                              to={path}
-                              onClick={
-                                closeMobileMenu
-                              }
-                              className="mobile-sub-link"
-                            >
-                              {label}
-                            </NavLink>
-                          )
-                        )}
+                    {mobileLabsOpen && (
+                      <div className="mobile-submenu">
+                        <SimpleLinks
+                          items={laboratoryItems}
+                          onNavigate={closeMobileMenu}
+                          className="mobile-sub-link"
+                        />
                       </div>
                     )}
-
-                    {/* ==========================================
-                        LIBRARY
-                        DIRECT LINK
-                        ========================================== */}
-
-                    <NavLink
-                      to="/facilities/library"
-                      onClick={closeMobileMenu}
+                    <SimpleLinks
+                      items={facilityItems}
+                      onNavigate={closeMobileMenu}
                       className="mobile-sub-link"
-                    >
-                      Library
-                    </NavLink>
-
-                    {/* SPORTS */}
-
-                    <NavLink
-                      to="/facilities/sports-complex"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Sports Complex
-                    </NavLink>
-
-                    {/* TRANSPORTATION */}
-
-                    <NavLink
-                      to="/facilities/transportation"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Transportation
-                    </NavLink>
-
-                    {/* ==========================================
-                        NSS
-                        DIRECT LINK
-                        ========================================== */}
-
-                    <NavLink
-                      to="/facilities/nss"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      National Service Scheme
-                    </NavLink>
-
-                    {/* CAFETERIA */}
-
-                    <NavLink
-                      to="/facilities/cafeteria"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Cafeteria
-                    </NavLink>
-
-                    {/* WIFI */}
-
-                    <NavLink
-                      to="/facilities/wifi"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Wi-Fi Enabled Campus
-                    </NavLink>
-
-                    {/* CONFERENCE */}
-
-                    <NavLink
-                      to="/facilities/conference-workshop"
-                      onClick={closeMobileMenu}
-                      className="mobile-sub-link"
-                    >
-                      Conference and Workshop
-                    </NavLink>
-
+                    />
                   </div>
                 )}
 
-                {/* CAMPUS LIFE */}
-
                 <NavLink
-                  to="/facilities"
+                  to="/events"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
-                  Campus Life
+                  Events
                 </NavLink>
-
-                {/* GALLERY */}
 
                 <NavLink
                   to="/gallery"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
                   Gallery
                 </NavLink>
 
-                {/* TRAINING & PLACEMENT */}
-
                 <NavLink
                   to="/training-placement"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
                   Training & Placement
                 </NavLink>
 
-                {/* CONTACT */}
-
                 <NavLink
                   to="/contact"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
-                  Contact Us
+                  Contact
                 </NavLink>
-
-                {/* YADUVANSHI CAMPUS */}
 
                 <NavLink
                   to="/yaduvanshi-campus"
                   onClick={closeMobileMenu}
-                  className="mobile-link"
+                  className="mobile-nav-link"
                 >
                   Yaduvanshi Campus
                 </NavLink>
-
-              </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* ==================================================
-          NAVBAR CSS
-          ================================================== */}
-
+      {/* NAVBAR STYLES */}
       <style>{`
+        .college-navbar {
+          position: relative;
+          z-index: 1000;
+          width: 100%;
+          transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .college-navbar-home {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+        }
+
+        .college-navbar-inner {
+          position: sticky;
+          top: 0;
+        }
+
+        .college-navbar-transparent {
+          background: transparent;
+          border-bottom: 1px solid transparent;
+          box-shadow: none;
+        }
+
+        .college-navbar-solid {
+          background: #fff;
+          border-bottom: 1px solid #e2e8f0;
+          box-shadow: 0 3px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        .college-navbar-container {
+          width: 100%;
+          max-width: 1600px;
+          min-height: 80px;
+          margin: 0 auto;
+          padding: 0 22px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+        }
+
+        .college-logo {
+          display: flex;
+          flex-shrink: 0;
+          align-items: center;
+        }
+
+        .college-logo img {
+          display: block;
+          width: auto;
+          height: 58px;
+          max-width: 190px;
+          object-fit: contain;
+        }
+
+        .desktop-navigation {
+          display: none;
+          align-items: center;
+          gap: 17px;
+        }
+
+        .desktop-nav-link,
+        .desktop-nav-button {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          padding: 30px 0;
+          border: 0;
+          background: transparent;
+          color: #475569;
+          font-size: 13px;
+          font-weight: 700;
+          white-space: nowrap;
+          text-decoration: none;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+
+        .desktop-nav-link:hover,
+        .desktop-nav-button:hover {
+          color: #E58A00;
+        }
+
+        .desktop-nav-link-transparent,
+        .college-navbar-transparent .desktop-nav-button {
+          color: #fff;
+        }
+
+        .desktop-nav-link-transparent:hover,
+        .college-navbar-transparent .desktop-nav-button:hover {
+          color: #FFB13B;
+        }
+
+        .desktop-nav-link-active::after {
+          position: absolute;
+          right: 0;
+          bottom: 21px;
+          left: 0;
+          height: 2px;
+          background: #E58A00;
+          content: "";
+        }
+
+        .nav-dropdown,
+        .nested-menu-parent,
+        .department-menu-item {
+          position: relative;
+        }
+
+        .standard-dropdown,
+        .department-menu,
+        .department-submenu {
+          position: absolute;
+          z-index: 1100;
+          min-width: 240px;
+          max-height: 70vh;
+          overflow-y: auto;
+          padding: 8px;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          background: #fff;
+          box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
+        }
+
+        .standard-dropdown {
+          top: 100%;
+          left: 0;
+        }
+
+        .standard-dropdown-with-submenu {
+          overflow: visible;
+        }
+
+        .nested-dropdown {
+          top: 0;
+          left: 100%;
+          margin-left: 0;
+        }
+
         .dropdown-link {
           display: block;
-          width: 100%;
-          border-radius: 0.5rem;
-          padding: 0.625rem 0.75rem;
-          font-size: 0.875rem;
+          padding: 10px 12px;
+          border-radius: 7px;
+          color: #334155;
+          font-size: 13px;
           font-weight: 500;
-          color: #334155;
-          transition: all 0.2s ease;
+          line-height: 1.45;
+          text-decoration: none;
+          transition: background 0.18s ease, color 0.18s ease;
         }
 
-        .dropdown-link:hover {
-          background: #f1f5f9;
-          color: #0a192f;
+        .dropdown-link:hover,
+        .dropdown-link.active {
+          background: #fff7ed;
+          color: #0A2342;
         }
 
-        .mobile-link {
-          display: block;
-          width: 100%;
-          padding: 0.8rem 0;
-          font-size: 0.95rem;
-          font-weight: 600;
-          color: #334155;
-          border-bottom: 1px solid #e2e8f0;
-        }
-
-        .mobile-link:hover {
-          color: #0a192f;
-        }
-
-        .mobile-dropdown-button {
+        .nested-menu-button,
+        .department-menu-button {
           display: flex;
           width: 100%;
           align-items: center;
           justify-content: space-between;
-          padding: 0.8rem 0;
-          font-size: 0.95rem;
-          font-weight: 600;
+          gap: 14px;
+          padding: 10px 12px;
+          border: 0;
+          border-radius: 7px;
+          background: #fff;
           color: #334155;
-          border-bottom: 1px solid #e2e8f0;
-          background: transparent;
-          border-left: 0;
-          border-right: 0;
-          border-top: 0;
+          font-size: 13px;
+          font-weight: 500;
+          text-align: left;
+          cursor: pointer;
         }
 
-        .mobile-dropdown-button:hover {
-          color: #0a192f;
+        .nested-menu-button:hover,
+        .department-menu-button:hover {
+          background: #fff7ed;
+          color: #0A2342;
+        }
+
+        .department-menu {
+          top: 100%;
+          left: 0;
+          width: 270px;
+          overflow: visible;
+        }
+
+        .department-group-heading {
+          margin: 8px 12px 3px;
+          color: #a85c00;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .department-menu-item {
+          width: 100%;
+        }
+
+        .department-submenu {
+          top: -8px;
+          left: calc(100% + 5px);
+          width: 260px;
+        }
+
+        .department-submenu-heading {
+          display: block;
+          padding: 10px 12px;
+          border-bottom: 1px solid #e2e8f0;
+          color: #0A2342;
+          font-size: 14px;
+          font-weight: 800;
+          text-decoration: none;
+        }
+
+        .mobile-menu-trigger {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px;
+          border: 0;
+          border-radius: 8px;
+          background: transparent;
+          color: #0A2342;
+          cursor: pointer;
+        }
+
+        .mobile-menu-trigger-light {
+          color: #fff;
+        }
+
+        .mobile-navigation-wrapper {
+          overflow: hidden;
+          border-top: 1px solid #e2e8f0;
+          background: #fff;
+        }
+
+        .mobile-navigation {
+          max-height: 80vh;
+          overflow-y: auto;
+          padding: 10px 20px 20px;
+        }
+
+        .mobile-nav-link {
+          display: flex;
+          width: 100%;
+          align-items: center;
+          padding: 13px 0;
+          border-bottom: 1px solid #e2e8f0;
+          color: #334155;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+          color: #0A2342;
+        }
+
+        .mobile-nav-button,
+        .mobile-department-button {
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 13px 0;
+          border: 0;
+          border-bottom: 1px solid #e2e8f0;
+          background: transparent;
+          color: #334155;
+          font-size: 14px;
+          font-weight: 700;
+          text-align: left;
+          cursor: pointer;
+        }
+
+        .mobile-nav-button:hover,
+        .mobile-department-button:hover {
+          color: #0A2342;
+        }
+
+        .mobile-submenu,
+        .mobile-department-list {
+          margin-left: 12px;
+          padding-left: 12px;
+          border-left: 2px solid #e2e8f0;
+        }
+
+        .mobile-department-button {
+          font-size: 13px;
+          font-weight: 600;
         }
 
         .mobile-sub-link {
           display: block;
-          width: 100%;
-          padding: 0.65rem 0;
-          font-size: 0.875rem;
-          color: #475569;
+          padding: 10px 0;
+          color: #64748b;
+          font-size: 13px;
+          line-height: 1.45;
+          text-decoration: none;
         }
 
-        .mobile-sub-link:hover {
-          color: #0a192f;
+        .mobile-sub-link:hover,
+        .mobile-sub-link.active {
+          color: #0A2342;
+        }
+
+        @media (min-width: 1024px) {
+          .desktop-navigation {
+            display: flex;
+          }
+
+          .mobile-menu-trigger,
+          .mobile-navigation-wrapper {
+            display: none;
+          }
+
+          .college-navbar-container {
+            gap: 16px;
+          }
+        }
+
+        @media (min-width: 1280px) {
+          .desktop-navigation {
+            gap: 19px;
+          }
+
+          .desktop-nav-link,
+          .desktop-nav-button {
+            font-size: 13px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .college-navbar-container {
+            min-height: 72px;
+            padding: 0 14px;
+          }
+
+          .college-logo img {
+            height: 49px;
+            max-width: 165px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .college-navbar,
+          .desktop-nav-link,
+          .desktop-nav-button,
+          .dropdown-link {
+            transition: none;
+          }
         }
       `}</style>
     </>

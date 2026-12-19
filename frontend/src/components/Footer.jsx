@@ -29,20 +29,20 @@ export default function Footer() {
     phone: "+91 7742973491",
     whatsapp: "+91 7742973491",
     portfolio: "https://linkedin.com/in/mahesh-verma-0b",
-    photo: "/images/Developer.png",
+    photo: "/images/Developer.avif",
   };
 
   return (
     <>
       {/* ================= FOOTER ================= */}
       <footer className="bg-navy text-white">
-        <div className="container-wide grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+        <div className="container-wide grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-3">
 
           {/* ================= BRAND ================= */}
           <div>
             <div className="flex items-center gap-3">
               <img
-                src="/images/yaduvanshilogo.png"
+                src="/images/yaduvanshilogo.avif"
                 alt="Yaduvanshi Degree College"
                 className="h-13 w-auto rounded-xl object-contain"
               />
@@ -74,63 +74,21 @@ export default function Footer() {
             </h3>
 
             <div className="mt-4 grid gap-2 text-sm text-slate-300">
-              <Link
-                to="/"
-                className="transition hover:text-gold"
-              >
+              <Link to="/" className="transition hover:text-gold">
                 Home
               </Link>
-
-              <Link
-                to="/about"
-                className="transition hover:text-gold"
-              >
+              <Link to="/about" className="transition hover:text-gold">
                 About Us
               </Link>
-
-              <Link
-                to="/courses"
-                className="transition hover:text-gold"
-              >
+              <Link to="/courses" className="transition hover:text-gold">
                 Programs
               </Link>
-
-              <Link
-                to="/facilities"
-                className="transition hover:text-gold"
-              >
+              <Link to="/facilities" className="transition hover:text-gold">
                 Facilities
               </Link>
-
-              <Link
-                to="/gallery"
-                className="transition hover:text-gold"
-              >
-                Campus Life
-              </Link>
-
-              <Link
-                to="/contact"
-                className="transition hover:text-gold"
-              >
+              <Link to="/contact" className="transition hover:text-gold">
                 Contact
               </Link>
-            </div>
-          </div>
-
-          {/* ================= ADMISSIONS ================= */}
-          <div>
-            <h3 className="font-serif text-lg font-bold">
-              Admissions
-            </h3>
-
-            <div className="mt-4 grid gap-2 text-sm text-slate-300">
-              <span>Admission Process</span>
-              <span>Eligibility</span>
-              <span>Application Form</span>
-              <span>Fee Structure</span>
-              <span>Scholarships</span>
-              <span>FAQs</span>
             </div>
           </div>
 
@@ -141,7 +99,6 @@ export default function Footer() {
             </h3>
 
             <div className="mt-4 space-y-3 text-sm text-slate-300">
-
               <div className="flex gap-2">
                 <MapPin
                   size={17}
@@ -151,29 +108,19 @@ export default function Footer() {
               </div>
 
               <div className="flex gap-2">
-                <Phone
-                  size={17}
-                  className="text-gold"
-                />
+                <Phone size={17} className="text-gold" />
                 +91-8607052424
               </div>
 
               <div className="flex gap-2">
-                <Mail
-                  size={17}
-                  className="text-gold"
-                />
+                <Mail size={17} className="text-gold" />
                 ydcnnl@gmail.com
               </div>
 
               <div className="flex gap-2">
-                <Clock
-                  size={17}
-                  className="text-gold"
-                />
+                <Clock size={17} className="text-gold" />
                 Mon–Sat: 8:00 AM–5:00 PM
               </div>
-
             </div>
           </div>
         </div>

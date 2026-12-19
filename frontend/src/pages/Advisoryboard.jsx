@@ -19,14 +19,14 @@ import {
   - Put the images in:
       public/images/
   - Current image paths used below:
-      /images/yaduvanshilogo.png
-      /images/advisory-campus.jpg
-      /images/pavitra-rao.jpg
-      /images/manish-rao.jpg
-      /images/bimla-devi.jpg
-      /images/narender-rao.jpg
-      /images/mahesh-yadav.jpg
-      /images/devender-yadav.jpg
+      /images/yaduvanshilogo.avif
+      /images/advisory-campus.avif
+      /images/pavitra-rao.avif
+      /images/manish-rao.avif
+      /images/bimla-devi.avif
+      /images/narender-rao.avif
+      /images/mahesh-yadav.avif
+      /images/devender-yadav.avif
 
   If your portrait filenames are different, only change the
   "image" values in advisoryMembers.
@@ -38,28 +38,28 @@ const advisoryMembers = [
     name: "Mrs. Pavitra Rao",
     role: "CHAIRPERSON",
     organization: "Yaduvanshi Education Society",
-    image: "/images/pavitra-rao.jpg",
+    image: "/images/pavitra-rao.avif",
   },
   {
     number: "02",
     name: "Er. Manish Rao",
     role: "VICE PRESIDENT CUM C.E.O.",
     organization: "Yaduvanshi Education Society",
-    image: "/images/manish-rao.jpg",
+    image: "/images/manish-rao.avif",
   },
   {
     number: "03",
     name: "Mrs. Bimla Devi",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/bimla-devi.jpg",
+    image: "/images/bimla-devi.avif",
   },
   {
     number: "03",
     name: "Mrs. Bimla Devi",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/bimla-devi.jpg",
+    image: "/images/bimla-devi.avif",
   },
   {
     number: "03",
@@ -73,21 +73,21 @@ const advisoryMembers = [
     name: "Advocate Narender Rao",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/narender-rao.jpg",
+    image: "/images/narender-rao.avif",
   },
   {
     number: "05",
     name: "Prof. Mahesh K. Yadav",
     role: "MEMBER SECRETARY AND PRINCIPAL",
     organization: "Yaduvanshi Education Society",
-    image: "/images/mahesh-yadav.jpg",
+    image: "/images/mahesh-yadav.avif",
   },
   {
     number: "06",
     name: "Mr. Devender S. Yadav",
     role: "REGISTRAR",
     organization: "Yaduvanshi Education Society",
-    image: "/images/devender-yadav.jpg",
+    image: "/images/devender-yadav.avif",
   },
 ];
 
@@ -856,14 +856,14 @@ export default function Advisory() {
       <section className="advisory-hero">
         <img
           className="hero-campus-image"
-          src="/images/advisory-campus.jpg"
+          src="/images/advisory-campus.avif"
           alt=" "
         />
 
         <div className="hero-image-shade" />
          <div className="hero-watermark">
               <img
-                src="/images/Cyaduvanshilogo.png"
+                src="/images/Cyaduvanshilogo.avif"
                 alt=""
               />
             </div>

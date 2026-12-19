@@ -32,25 +32,25 @@ import {
 
    Suggested images:
    public/images/library/
-   ├── library-hero.jpg
-   ├── library-main.jpg
-   ├── library-reading.jpg
-   ├── library-digital.jpg
-   ├── library-books.jpg
-   ├── library-students.jpg
-   ├── library-study.jpg
-   └── library-section.jpg
+   ├── library-hero.avif
+   ├── library-main.avif
+   ├── library-reading.avif
+   ├── library-digital.avif
+   ├── library-books.avif
+   ├── library-students.avif
+   ├── library-study.avif
+   └── library-section.avif
 ========================================================= */
 
 const libraryImages = {
-  hero: "/images/library/library-hero.jpg",
-  main: "/images/library/library-main.jpg",
-  reading: "/images/library/library-reading.jpg",
-  digital: "/images/library/library-digital.jpg",
-  books: "/images/library/library-books.jpg",
-  students: "/images/library/library-students.jpg",
-  study: "/images/library/library-study.jpg",
-  section: "/images/library/library-section.jpg",
+  hero: "/images/library/library-hero.avif",
+  main: "/images/library/library-main.avif",
+  reading: "/images/library/library-reading.avif",
+  digital: "/images/library/library-digital.avif",
+  books: "/images/library/library-books.avif",
+  students: "/images/library/library-students.avif",
+  study: "/images/library/library-study.avif",
+  section: "/images/library/library-section.avif",
 };
 
 /* =========================================================

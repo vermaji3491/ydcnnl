@@ -1328,7 +1328,7 @@ export default function NETGATE() {
               rgba(2, 31, 70, 0.99),
               rgba(3, 43, 91, 0.9)
             ),
-            url("/images/campus2.png") right center / cover no-repeat;
+            url("/images/campus2.avif") right center / cover no-repeat;
         }
 
         .ng-cta-content {
@@ -1780,7 +1780,7 @@ export default function NETGATE() {
                   <div className="ng-campus-frame">
 
                     <img
-                      src="/images/collegebg.png"
+                      src="/images/collegebg.avif"
                       alt="Yaduvanshi Degree College campus"
                     />
 
@@ -2286,7 +2286,7 @@ export default function NETGATE() {
 
                     image:
                       achievement.image_url ||
-                      "/images/collegebg.png",
+                      "/images/collegebg.avif",
                   };
 
                   return (
@@ -2606,7 +2606,7 @@ export default function NETGATE() {
                 <img
                   src={
                     selected.image ||
-                    "/images/collegebg.png"
+                    "/images/collegebg.avif"
                   }
                   alt={selected.name}
                 />

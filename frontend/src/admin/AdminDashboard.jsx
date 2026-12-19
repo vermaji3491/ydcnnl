@@ -273,7 +273,7 @@ const AdminDashboard = () => {
         <div className="admin-brand">
 
           <img
-            src="/images/Cyaduvanshilogo.png"
+            src="/images/Cyaduvanshilogo.avif"
             alt="Yaduvanshi Degree College"
           />
 

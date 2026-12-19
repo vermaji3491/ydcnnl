@@ -53,22 +53,22 @@ const Transportation = () => {
 
   const buses = [
     {
-      image: "/images/bus2.png",
+      image: "/images/bus2.avif",
       title: "AC Buses",
       text: "For a more comfortable travel experience.",
     },
     {
-      image: "/images/bus3.png",
+      image: "/images/bus3.avif",
       title: "Non-AC Buses",
       text: "Well-maintained and spacious seating.",
     },
     {
-      image: "/images/bus4.png",
+      image: "/images/bus4.avif",
       title: "GPS Tracking",
       text: "Real-time tracking for added safety.",
     },
     {
-      image: "/images/bus5.png",
+      image: "/images/bus5.avif",
       title: "Trained Drivers",
       text: "Experienced and verified drivers.",
     },
@@ -184,7 +184,7 @@ const Transportation = () => {
 
         <div className="transport-hero-image">
           <img
-            src="/images/bus1.png"
+            src="/images/bus1.avif"
             alt="Yaduvanshi College Transport"
           />
         </div>
@@ -518,7 +518,7 @@ const Transportation = () => {
 
               <div className="safety-buses">
                 <img
-                  src="/images/bus7.png"
+                  src="/images/bus7.avif"
                   alt="Yaduvanshi buses"
                 />
               </div>

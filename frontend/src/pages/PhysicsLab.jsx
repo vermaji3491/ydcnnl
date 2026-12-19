@@ -89,13 +89,13 @@ const PhysicsLab = () => {
   ];
 
   const galleryImages = [
-    "/images/labs/physics/DSC_1275.JPG",
-    "/images/labs/physics/DSC_1276.JPG",
-    "/images/labs/physics/DSC_1277.JPG",
-    "/images/labs/physics/DSC_1278.JPG",
-    "/images/labs/physics/DSC_1279.JPG",
-    "/images/labs/physics/DSC_1280.JPG",
-    "/images/labs/physics/DSC_1281.JPG",
+    "/images/labs/physics/DSC_1275.avif",
+    "/images/labs/physics/DSC_1276.avif",
+    "/images/labs/physics/DSC_1277.avif",
+    "/images/labs/physics/DSC_1278.avif",
+    "/images/labs/physics/DSC_1279.avif",
+    "/images/labs/physics/DSC_1280.avif",
+    "/images/labs/physics/DSC_1281.avif",
   ];
 
   return (
@@ -1053,7 +1053,7 @@ const PhysicsLab = () => {
       <section className="physics-hero">
         <img
           className="physics-hero-image"
-          src="/images/physics-lab-hero.jpg"
+          src="/images/physics-lab-hero.avif"
           alt="Physics laboratory at Yaduvanshi Degree College"
         />
 
@@ -1225,7 +1225,7 @@ const PhysicsLab = () => {
               <div className="gallery-main">
 
                 <img
-                  src="/images/labs/physics/DSC_1274.JPG"
+                  src="/images/labs/physics/DSC_1274.avif"
                   alt="Students performing physics experiments"
                 />
 
@@ -1397,7 +1397,7 @@ const PhysicsLab = () => {
 
             <div className="student-image">
               <img
-                src="/images/physics-student.jpg"
+                src="/images/physics-student.avif"
                 alt="Physics student at Yaduvanshi Degree College"
               />
             </div>
@@ -1440,7 +1440,7 @@ const PhysicsLab = () => {
 
         <div className="physics-cta-image">
           <img
-            src="/images/physics-students.jpg"
+            src="/images/physics-students.avif"
             alt="Students at Yaduvanshi Degree College"
           />
         </div>

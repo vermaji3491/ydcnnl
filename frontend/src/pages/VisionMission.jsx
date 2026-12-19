@@ -102,7 +102,7 @@ export default function VisionMission() {
 
         <div className="hero-image">
           <img
-            src="/images/college-bg.png"
+            src="/images/college-bg.avif"
             alt="Yaduvanshi Degree College campus"
           />
 
@@ -113,7 +113,7 @@ export default function VisionMission() {
 
         <div className="hero-watermark">
           <img
-            src="/images/Cyaduvanshilogo.png"
+            src="/images/Cyaduvanshilogo.avif"
             alt=""
           />
         </div>
@@ -393,7 +393,7 @@ export default function VisionMission() {
           <div className="philosophy-image">
 
             <img
-              src="/images/college-bg.png"
+              src="/images/college-bg.avif"
               alt="Yaduvanshi Degree College"
             />
 

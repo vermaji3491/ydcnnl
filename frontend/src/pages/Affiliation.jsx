@@ -9,11 +9,11 @@ import React from "react";
 
   public/
     images/
-      yaduvanshilogo.png
-      approval-hero.jpg
-      igu-logo.png
-      dhe-logo.png
-      aicte-logo.png
+      yaduvanshilogo.avif
+      approval-hero.avif
+      igu-logo.avif
+      dhe-logo.avif
+      aicte-logo.avif
 
   This page is designed to work with the Navbar already
   present in App.jsx.
@@ -25,11 +25,11 @@ import React from "react";
 ============================================================ */
 
 const A = {
-  logo: "/images/yaduvanshilogo.png",
-  campus: "/images/approval-hero.jpg",
-  igu: "/images/igu-logo.png",
-  dhe: "/images/dhe-logo.png",
-  aicte: "/images/aicte-logo.png",
+  logo: "/images/yaduvanshilogo.avif",
+  campus: "/images/approval-hero.avif",
+  igu: "/images/igu-logo.avif",
+  dhe: "/images/dhe-logo.avif",
+  aicte: "/images/aicte-logo.avif",
 };
 
 

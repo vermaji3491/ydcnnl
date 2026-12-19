@@ -48,7 +48,7 @@ const YEARS = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/student-name.jpg"
+    image: "/images/achievements/student-name.avif"
   }
 
   You can add hundreds/thousands of records using the
@@ -64,7 +64,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/priya-sharma.jpg",
+    image: "/images/achievements/2026/priya-sharma.avif",
   },
 
   {
@@ -75,7 +75,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/rahul-verma.jpg",
+    image: "/images/achievements/2026/rahul-verma.avif",
   },
 
   {
@@ -86,7 +86,7 @@ const positionHolders = [
     position: "3rd",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/sneha-patel.jpg",
+    image: "/images/achievements/2026/sneha-patel.avif",
   },
 
   {
@@ -97,7 +97,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2024-25",
-    image: "/images/achievements/2025/rohan-singh.jpg",
+    image: "/images/achievements/2025/rohan-singh.avif",
   },
 
   {
@@ -108,7 +108,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2024-25",
-    image: "/images/achievements/2025/neha-gupta.jpg",
+    image: "/images/achievements/2025/neha-gupta.avif",
   },
 
   {
@@ -119,7 +119,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2023-24",
-    image: "/images/achievements/2024/anjali-verma.jpg",
+    image: "/images/achievements/2024/anjali-verma.avif",
   },
 
   {
@@ -130,7 +130,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2023-24",
-    image: "/images/achievements/2024/sahil-khan.jpg",
+    image: "/images/achievements/2024/sahil-khan.avif",
   },
 
   {
@@ -141,7 +141,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2022-23",
-    image: "/images/achievements/2023/neha-sharma.jpg",
+    image: "/images/achievements/2023/neha-sharma.avif",
   },
 
   {
@@ -152,7 +152,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2021-22",
-    image: "/images/achievements/2022/rohit-kumar.jpg",
+    image: "/images/achievements/2022/rohit-kumar.avif",
   },
 
   {
@@ -163,7 +163,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2020-21",
-    image: "/images/achievements/2021/pooja-singh.jpg",
+    image: "/images/achievements/2021/pooja-singh.avif",
   },
 
   {
@@ -174,7 +174,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2019-20",
-    image: "/images/achievements/2020/aman-kumar.jpg",
+    image: "/images/achievements/2020/aman-kumar.avif",
   },
 
   {
@@ -185,7 +185,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2018-19",
-    image: "/images/achievements/2019/snehal-gupta.jpg",
+    image: "/images/achievements/2019/snehal-gupta.avif",
   },
 
   {
@@ -196,7 +196,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2017-18",
-    image: "/images/achievements/2018/vivek-yadav.jpg",
+    image: "/images/achievements/2018/vivek-yadav.avif",
   },
 
   {
@@ -207,7 +207,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2016-17",
-    image: "/images/achievements/2017/pallavi-sharma.jpg",
+    image: "/images/achievements/2017/pallavi-sharma.avif",
   },
 
   {
@@ -218,7 +218,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2015-16",
-    image: "/images/achievements/2016/rohini-gupta.jpg",
+    image: "/images/achievements/2016/rohini-gupta.avif",
   },
 
   {
@@ -229,7 +229,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2014-15",
-    image: "/images/achievements/2015/tanya-sharma.jpg",
+    image: "/images/achievements/2015/tanya-sharma.avif",
   },
   {
     id: 17,
@@ -334,10 +334,10 @@ const positionHolders = [
 ];
 
 const fallbackImages = [
-  "/images/campus1.png",
-  "/images/campus2.png",
-  "/images/campus3.png",
-  "/images/handon.png",
+  "/images/campus1.avif",
+  "/images/campus2.avif",
+  "/images/campus3.avif",
+  "/images/handon.avif",
 ];
 
 function Achievement() {
@@ -441,7 +441,7 @@ function Achievement() {
               rgba(6, 36, 82, 0.65) 70%,
               rgba(6, 36, 82, 0.25) 100%
             ),
-            url("/images/collegebg.png");
+            url("/images/collegebg.avif");
 
           background-size: cover;
           background-position: center;
@@ -1021,7 +1021,7 @@ function Achievement() {
               rgba(6,36,82,.98),
               rgba(6,36,82,.88)
             ),
-            url("/images/campus1.png");
+            url("/images/campus1.avif");
           background-size: cover;
           background-position: center;
           color: white;
@@ -1240,7 +1240,7 @@ function Achievement() {
 
           <div className="achievement-watermark">
             <img
-              src="/images/yaduvanshilogo.png"
+              src="/images/yaduvanshilogo.avif"
               alt=""
             />
           </div>

@@ -22,24 +22,24 @@ import {
 } from "lucide-react";
 
 const images = {
-  hero: "/images/labs/computer/DSC_1264.JPG",
-  lab: "/images/labs/computer/comp1.png",
-  student1: "/images/labs/computer/DSC_1265.JPG",
-  student2: "/images/labs/computer/DSC_1266.JPG",
-  student3: "/images/labs/computer/DSC_1267.JPG",
-  student4: "/images/labs/computer/comp2.png",
+  hero: "/images/labs/computer/DSC_1264.avif",
+  lab: "/images/labs/computer/comp1.avif",
+  student1: "/images/labs/computer/DSC_1265.avif",
+  student2: "/images/labs/computer/DSC_1266.avif",
+  student3: "/images/labs/computer/DSC_1267.avif",
+  student4: "/images/labs/computer/comp2.avif",
 };
 
 const additionalGalleryImages = [
-  "comp3.png",
-  "comp5.png",
-  "comp6.png",
-  "comp7.png",
-  "comp8.png",
-  "comp9.png",
+  "comp3.avif",
+  "comp5.avif",
+  "comp6.avif",
+  "comp7.avif",
+  "comp8.avif",
+  "comp9.avif",
 ].map((file) => ({
   src: `/images/labs/computer/${file}`,
-  title: `Computer Lab ${file.replace("comp", "").replace(".png", "")}`,
+  title: `Computer Lab ${file.replace("comp", "").replace(".avif", "")}`,
 }));
 
 const quickReference = [

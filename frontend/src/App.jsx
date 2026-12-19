@@ -19,6 +19,7 @@ import Principal from "./pages/Principal";
 import Registrar from "./pages/Registrar";
 import Courses from "./pages/Courses";
 import Facilities from "./pages/Facilities";
+import CompetitiveExam from "./pages/CompetitiveExam";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Campuses from "./pages/Campuses";
@@ -58,6 +59,14 @@ import GalleryManagement from "./pages/admin/GalleryManagement";
 import TrainingPlacementManagement from "./pages/admin/TrainingPlacementManagement";
 import NSSManagement from "./pages/admin/NSSManagement";
 import Recruitment from "./pages/Recruitment";
+import Events from "./pages/Events";
+import {
+  DepartmentIndex,
+  DepartmentHome,
+  DepartmentSubpage,
+  DepartmentLabFacility,
+} from "./pages/DepartmentPage";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -76,6 +85,9 @@ function ScrollToTop() {
 
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminLoginPage = pathname === "/admin";
+
   return (
     <div className="min-h-screen bg-slate-50">
       <ScrollToTop />
@@ -89,6 +101,7 @@ export default function App() {
           <Route path="/about/society" element={<AboutSociety />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/facilities" element={<Facilities />} />
+          <Route path="/facilities/competitive-exam" element={<CompetitiveExam />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/about/approval" element={<Approval />} />
@@ -138,10 +151,20 @@ export default function App() {
           <Route path="/admin/training-placement" element={<TrainingPlacementManagement />} />
           <Route path="/admin/nss" element={<NSSManagement />} />
           <Route path="/recruitment" element={<Recruitment />} /> 
+          <Route path="/events" element={<Events />} />
+          <Route path="/departments" element={<DepartmentIndex />} />
+          <Route path="/departments/:departmentSlug" element={<DepartmentHome />} />
+          <Route path="/departments/:departmentSlug/:pageSlug" element={<DepartmentSubpage />} />
+          <Route path="/facilities/physics-lab" element={<DepartmentLabFacility />} />
+          <Route path="/facilities/chemistry-lab" element={<DepartmentLabFacility />} />
+          <Route path="/facilities/biology-lab" element={<DepartmentLabFacility />} />
+          <Route path="/facilities/computer-lab" element={<DepartmentLabFacility />} />
+          <Route path="/facilities/geography-lab" element={<DepartmentLabFacility />} />
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
+      {!isAdminLoginPage && <Footer />}
     </div>
   );
 }

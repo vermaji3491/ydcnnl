@@ -403,7 +403,7 @@ export default function AchievementManagement() {
                   value={formData.image_url}
                   onChange={(event) => updateField("image_url", event.target.value)}
                   className={fieldClass}
-                  placeholder="/images/achievements/2026/record-name.jpg"
+                  placeholder="/images/achievements/2026/record-name.avif"
                 />
               </div>
 

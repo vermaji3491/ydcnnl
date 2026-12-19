@@ -15,6 +15,18 @@ import {
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../lib/api";
 
+function Feature({ icon, title, subtitle }) {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-orange-300">
+        {icon}
+      </div>
+      <span className="text-sm font-bold text-white">{title}</span>
+      <span className="mt-1 text-xs text-blue-100">{subtitle}</span>
+    </div>
+  );
+}
+
 const AdminLogin = () => {
   const navigate = useNavigate();
 
@@ -75,7 +87,7 @@ const AdminLogin = () => {
                 {/* Logo */}
                 <div className="w-24 h-24 rounded-full border-4 border-orange-400 bg-white flex items-center justify-center overflow-hidden shadow-lg">
                   <img
-                    src="/images/Cyaduvanshilogo.png"
+                    src="/images/Cyaduvanshilogo.avif"
                     alt="Yaduvanshi Degree College Logo"
                     className="w-full h-full object-contain"
                   />
@@ -149,7 +161,7 @@ const AdminLogin = () => {
             {/* Campus Image */}
             <div className="absolute bottom-0 left-0 right-0 h-[35%] min-h-[230px]">
               <img
-                src="/images/campus.jpg"
+                src="/images/campus.avif"
                 alt="Yaduvanshi Degree College Campus"
                 className="w-full h-full object-cover opacity-90"
               />
@@ -352,52 +364,9 @@ const AdminLogin = () => {
         </section>
       </div>
 
-      {/* ================= FOOTER ================= */}
-      <footer className="bg-[#062b63] text-white px-6 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-
-        <p className="text-blue-100">
-          © 2026 Yaduvanshi Degree College. All Rights Reserved.
-        </p>
-
-        <div className="flex items-center gap-3">
-          <span className="text-orange-400">
-            Admin Panel
-          </span>
-
-          <span className="text-blue-300">|</span>
-
-          <span>
-            Yaduvanshi Degree College
-          </span>
-        </div>
-
-      </footer>
     </div>
   );
 };
 
-/* ================= FEATURE COMPONENT ================= */
-
-const Feature = ({ icon, title, subtitle }) => {
-  return (
-    <div className="flex items-center gap-3 border-r border-blue-300/40 last:border-0 pr-4">
-
-      <div className="w-12 h-12 rounded-full border-2 border-orange-500 text-orange-400 flex items-center justify-center flex-shrink-0">
-        {icon}
-      </div>
-
-      <div>
-        <p className="font-semibold text-sm">
-          {title}
-        </p>
-
-        <p className="text-sm text-blue-100">
-          {subtitle}
-        </p>
-      </div>
-
-    </div>
-  );
-};
 
 export default AdminLogin;

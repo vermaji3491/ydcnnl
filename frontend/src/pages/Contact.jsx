@@ -535,7 +535,7 @@ export default function Contact() {
           border-radius: 26px;
           background:
             linear-gradient(rgba(244,248,252,.76), rgba(244,248,252,.76)),
-            url("/images/collegebg.png") center/cover;
+            url("/images/collegebg.avif") center/cover;
           box-shadow: 0 18px 45px rgba(16,42,67,.07);
         }
 
@@ -795,7 +795,7 @@ export default function Contact() {
       <section className="contact-hero">
         <img
           className="contact-hero-bg"
-          src="/images/collegebg.png"
+          src="/images/collegebg.avif"
           alt=""
           aria-hidden="true"
         />

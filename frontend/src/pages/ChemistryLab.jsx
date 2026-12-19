@@ -17,17 +17,17 @@ import {
 } from "lucide-react";
 
 const images = {
-  hero: "/images/campuses/chemistrylab.png",
-  lab: "/images/labs/chemistry/chem-1.png",
-  student1: "/images/labs/chemistry/DSC_1258.JPG",
-  student2: "/images/labs/chemistry/DSC_1259.JPG",
-  student3: "/images/labs/chemistry/DSC_1260.JPG",
-  student4: "/images/labs/chemistry/DSC_1261.JPG",
+  hero: "/images/campuses/chemistrylab.avif",
+  lab: "/images/labs/chemistry/chem-1.avif",
+  student1: "/images/labs/chemistry/DSC_1258.avif",
+  student2: "/images/labs/chemistry/DSC_1259.avif",
+  student3: "/images/labs/chemistry/DSC_1260.avif",
+  student4: "/images/labs/chemistry/DSC_1261.avif",
 };
 
 const additionalGalleryImages = [
   {
-    src: "/images/labs/chemistry/DSC_1262.JPG",
+    src: "/images/labs/chemistry/DSC_1262.avif",
     alt: "Chemistry laboratory practical",
     title: "Chemistry Practical",
   },

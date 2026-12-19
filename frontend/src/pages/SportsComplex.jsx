@@ -34,37 +34,37 @@ const SportsComplex = () => {
     {
       title: "Cricket Ground",
       subtitle: "Pitch  |  Nets  |  Practice Area",
-      image: "/images/campus1.png",
+      image: "/images/campus1.avif",
       icon: <CircleDot size={24} />,
     },
     {
       title: "Football Ground",
       subtitle: "Full Size Ground  |  Practice Area",
-      image: "/images/campus2.png",
+      image: "/images/campus2.avif",
       icon: <CircleDot size={24} />,
     },
     {
       title: "Basketball Court",
       subtitle: "Outdoor Court  |  Practice Sessions",
-      image: "/images/campus3.png",
+      image: "/images/campus3.avif",
       icon: <CircleDot size={24} />,
     },
     {
       title: "Volleyball Court",
       subtitle: "Professional Court  |  Tournaments",
-      image: "/images/campus1.png",
+      image: "/images/campus1.avif",
       icon: <Volleyball size={24} />,
     },
     {
       title: "Badminton / Indoor Court",
       subtitle: "Indoor Hall  |  Coaching",
-      image: "/images/indoor-sports.jpg",
+      image: "/images/indoor-sports.avif",
       icon: <CircleDot size={24} />,
     },
     {
       title: "Indoor Games",
       subtitle: "Table Tennis  |  Chess  |  Carrom",
-      image: "/images/indoor-games.jpg",
+      image: "/images/indoor-games.avif",
       icon: <Table2 size={24} />,
     },
   ];
@@ -81,7 +81,7 @@ const SportsComplex = () => {
       years: "8+ Years",
       achievement: "Championship Training",
       quote: "Discipline today builds champions tomorrow.",
-      image: "/images/coach1.jpg",
+      image: "/images/coach1.avif",
     },
     {
       name: "Ms. Priya Singh",
@@ -90,7 +90,7 @@ const SportsComplex = () => {
       years: "6+ Years",
       achievement: "Teamwork & Fitness",
       quote: "Teamwork creates winners.",
-      image: "/images/coach2.jpg",
+      image: "/images/coach2.avif",
     },
     {
       name: "Mr. Sanjay Verma",
@@ -99,7 +99,7 @@ const SportsComplex = () => {
       years: "7+ Years",
       achievement: "Competitive Training",
       quote: "Better players build better teams.",
-      image: "/images/coach3.jpg",
+      image: "/images/coach3.avif",
     },
     {
       name: "Mr. Ajay Kumar",
@@ -108,7 +108,7 @@ const SportsComplex = () => {
       years: "5+ Years",
       achievement: "Strength & Conditioning",
       quote: "Fitness is the foundation of success.",
-      image: "/images/coach4.jpg",
+      image: "/images/coach4.avif",
     },
   ];
 
@@ -182,7 +182,7 @@ const SportsComplex = () => {
 
   const handleImageError = (e) => {
     e.currentTarget.onerror = null;
-    e.currentTarget.src = "/images/campus1.png";
+    e.currentTarget.src = "/images/campus1.avif";
   };
 
   return (
@@ -263,7 +263,7 @@ const SportsComplex = () => {
               rgba(4, 45, 87, 0.35) 70%,
               rgba(2, 28, 59, 0.18) 100%
             ),
-            url("/images/sports-hero.jpg");
+            url("/images/sports-hero.avif");
           background-size: cover;
           background-position: center;
         }
@@ -414,7 +414,7 @@ const SportsComplex = () => {
           left: 46%;
           top: 48%;
           transform: translate(-50%, -50%);
-          background-image: url("/images/yaduvanshilogo.png");
+          background-image: url("/images/yaduvanshilogo.avif");
           background-size: contain;
           background-position: center;
           background-repeat: no-repeat;
@@ -1270,7 +1270,7 @@ const SportsComplex = () => {
               rgba(3, 42, 83, 0.76),
               rgba(2, 29, 61, 0.82)
             ),
-            url("/images/sports-champions.jpg");
+            url("/images/sports-champions.avif");
           background-size: cover;
           background-position: center;
         }
@@ -1784,7 +1784,7 @@ const SportsComplex = () => {
                 <div className="image-frame">
 
                   <img
-                    src="/images/campus1.png"
+                    src="/images/campus1.avif"
                     alt="Yaduvanshi Degree College Sports Ground"
                     onError={handleImageError}
                   />
@@ -2045,7 +2045,7 @@ const SportsComplex = () => {
                 <div className="gallery-large">
 
                   <img
-                    src="/images/indoor-sports.jpg"
+                    src="/images/indoor-sports.avif"
                     alt="Indoor badminton sports"
                     onError={handleImageError}
                   />
@@ -2056,7 +2056,7 @@ const SportsComplex = () => {
                 <div className="gallery-small">
 
                   <img
-                    src="/images/indoor-games.jpg"
+                    src="/images/indoor-games.avif"
                     alt="Indoor games"
                     onError={handleImageError}
                   />
@@ -2067,7 +2067,7 @@ const SportsComplex = () => {
                 <div className="gallery-small">
 
                   <img
-                    src="/images/campus2.png"
+                    src="/images/campus2.avif"
                     alt="Sports activity"
                     onError={handleImageError}
                   />
@@ -2078,7 +2078,7 @@ const SportsComplex = () => {
                 <div className="gallery-small">
 
                   <img
-                    src="/images/campus3.png"
+                    src="/images/campus3.avif"
                     alt="College sports"
                     onError={handleImageError}
                   />
@@ -2160,7 +2160,7 @@ const SportsComplex = () => {
                 <div className="outdoor-image">
 
                   <img
-                    src="/images/campus1.png"
+                    src="/images/campus1.avif"
                     alt="Cricket Ground"
                     onError={handleImageError}
                   />
@@ -2173,7 +2173,7 @@ const SportsComplex = () => {
                 <div className="outdoor-image">
 
                   <img
-                    src="/images/campus2.png"
+                    src="/images/campus2.avif"
                     alt="Football Ground"
                     onError={handleImageError}
                   />
@@ -2186,7 +2186,7 @@ const SportsComplex = () => {
                 <div className="outdoor-image">
 
                   <img
-                    src="/images/campus3.png"
+                    src="/images/campus3.avif"
                     alt="Volleyball Court"
                     onError={handleImageError}
                   />
@@ -2199,7 +2199,7 @@ const SportsComplex = () => {
                 <div className="outdoor-image">
 
                   <img
-                    src="/images/campus1.png"
+                    src="/images/campus1.avif"
                     alt="Basketball Court"
                     onError={handleImageError}
                   />
@@ -2378,7 +2378,7 @@ const SportsComplex = () => {
               <div className="achievement-photo">
 
                 <img
-                  src="/images/sports-achievement.jpg"
+                  src="/images/sports-achievement.avif"
                   alt="Yaduvanshi sports achievement"
                   onError={(e) => {
                     e.currentTarget.onerror = null;

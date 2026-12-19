@@ -209,7 +209,7 @@ export default function UniversityPosition() {
         /* HERO - designed to match the supplied screenshot */
         .up-hero{position:relative;min-height:505px;color:#fff;overflow:hidden;background:
           linear-gradient(90deg,rgba(2,23,53,.98) 0%,rgba(5,42,85,.9) 45%,rgba(4,42,82,.38) 74%,rgba(3,23,53,.62) 100%),
-          url("/images/igu.png") center/cover no-repeat,
+          url("/images/igu.avif") center/cover no-repeat,
           url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=90") center/cover}
         .up-hero-inner{width:min(1320px,92%);min-height:505px;margin:auto;position:relative;z-index:3;display:flex;align-items:center}
         .up-copy{width:57%;padding:50px 0 115px}
@@ -347,7 +347,7 @@ export default function UniversityPosition() {
                 <Trophy aria-hidden="true" />
               ) : (
                 <img
-                  src="/images/igu-trophy.png"
+                  src="/images/igu-trophy.avif"
                   alt="Gold trophy celebrating university position holders"
                   onError={() => setTrophyImageFailed(true)}
                 />

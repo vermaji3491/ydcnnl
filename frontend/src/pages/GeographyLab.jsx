@@ -33,26 +33,26 @@ const GeographyLab = () => {
      public/images/geography/
 
      Example:
-     geography-hero.jpg
-     geography-lab.jpg
-     geography-students.jpg
-     geography-survey.jpg
-     geography-gis.jpg
-     geography-model.jpg
+     geography-hero.avif
+     geography-lab.avif
+     geography-students.avif
+     geography-survey.avif
+     geography-gis.avif
+     geography-model.avif
   ========================================================= */
 
   const GALLERY = {
-    hero: "/images/labs/geography/DSC_1268.JPG",
+    hero: "/images/labs/geography/DSC_1268.avif",
 
-    lab: "/images/labs/geography/DSC_1269.JPG",
+    lab: "/images/labs/geography/DSC_1269.avif",
 
-    student1: "/images/labs/geography/DSC_1270.JPG",
+    student1: "/images/labs/geography/DSC_1270.avif",
 
-    student2: "/images/labs/geography/DSC_1271.JPG",
+    student2: "/images/labs/geography/DSC_1271.avif",
 
-    student3: "/images/labs/geography/DSC_1272.JPG",
+    student3: "/images/labs/geography/DSC_1272.avif",
 
-    student4: "/images/labs/geography/DSC_1273.JPG",
+    student4: "/images/labs/geography/DSC_1273.avif",
   };
 
   /* =========================================================
@@ -570,7 +570,7 @@ const GeographyLab = () => {
           {showAllPhotos && (
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <img
-                src="/images/labs/geography/DSC_1274.JPG"
+                src="/images/labs/geography/DSC_1274.avif"
                 alt="Geography laboratory photo"
                 className="h-64 w-full rounded-xl object-cover"
               />

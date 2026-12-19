@@ -27,7 +27,7 @@ export default function GoverningBody() {
           {/* Watermark */}
           <div className="hero-watermark">
               <img
-                src="/images/Cyaduvanshilogo.png"
+                src="/images/Cyaduvanshilogo.avif"
                 alt=""
               />
             </div>
@@ -77,7 +77,7 @@ export default function GoverningBody() {
         <div className="hero-right">
 
           <img
-            src="/images/.jpg"
+            src="/images/.avif"
             alt=""
           />
 
@@ -151,7 +151,7 @@ export default function GoverningBody() {
 
             <div className="chairman-photo">
               <img
-                src="/images/raobadhur1.jpg"
+                src="/images/raobadhur1.avif"
                 alt="Founder and Group Chairman"
               />
             </div>

@@ -138,7 +138,7 @@ export default function OnlineRegistration() {
 
         <div className="hero-campus">
           <img
-            src="/images/collegebg.png"
+            src="/images/collegebg.avif"
             alt="Yaduvanshi Degree College Campus"
           />
         </div>
@@ -465,7 +465,7 @@ export default function OnlineRegistration() {
                   id="admission-document"
                   type="file"
                   name="document"
-                  accept=".pdf,.jpg,.jpeg,.png"
+                  accept=".pdf,.avif,.avif,.avif"
                   onChange={handleFileChange}
                 />
 

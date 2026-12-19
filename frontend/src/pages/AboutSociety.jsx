@@ -30,9 +30,9 @@ import { useState } from "react";
   in this file.
 
   Required images:
-    public/images/Cyaduvanshilogo.jpg
-    public/images/campus3.png
-    public/images/handon.png
+    public/images/Cyaduvanshilogo.avif
+    public/images/campus3.avif
+    public/images/handon.avif
 */
 
 export default function AboutSociety() {
@@ -79,7 +79,7 @@ export default function AboutSociety() {
       {/* ===================== HERO ===================== */}
       <section className="society-hero">
         <div className="hero-watermark">
-          <img src="/images/Cyaduvanshilogo.png" alt="" />
+          <img src="/images/Cyaduvanshilogo.avif" alt="" />
         </div>
 
         <div className="hero-copy">
@@ -109,7 +109,7 @@ export default function AboutSociety() {
 
         <div className="hero-image-wrap">
           <img
-            src="/images/college-bg.png"
+            src="/images/college-bg.avif"
             alt="Yaduvanshi campus"
             className="hero-campus-image"
           />
@@ -202,12 +202,12 @@ export default function AboutSociety() {
           <div className="trust-visual">
             <div className="hands-image-card">
               <img
-                src="/images/handon.jpg"
+                src="/images/handon.avif"
                 alt="Community and service"
               />
               <div className="logo-badge">
                 <img
-                  src="/images/Cyaduvanshilogo.png"
+                  src="/images/Cyaduvanshilogo.avif"
                   alt="Yaduvanshi logo"
                 />
               </div>
@@ -906,7 +906,7 @@ export default function AboutSociety() {
           inset: 0;
           background:
             linear-gradient(rgba(5,43,88,.90), rgba(5,43,88,.94)),
-            url("/images/campus3.png") center / cover;
+            url("/images/campus3.avif") center / cover;
           opacity: .72;
         }
 

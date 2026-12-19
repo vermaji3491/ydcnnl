@@ -30,26 +30,26 @@ import {
 
    Recommended files:
 
-   biology-hero.jpg
-   biology-lab.jpg
-   biology-student-1.jpg
-   biology-student-2.jpg
-   biology-student-3.jpg
-   biology-student-4.jpg
-   biology-microscope.jpg
-   biology-plant.jpg
+   biology-hero.avif
+   biology-lab.avif
+   biology-student-1.avif
+   biology-student-2.avif
+   biology-student-3.avif
+   biology-student-4.avif
+   biology-microscope.avif
+   biology-plant.avif
 
 ========================================================= */
 
 const images = {
-  hero: "/images/labs/biology/DSC_1282.JPG",
-  lab: "/images/labs/biology/DSC_1283.JPG",
-  student1: "/images/labs/biology/DSC_1284.JPG",
-  student2: "/images/labs/biology/DSC_1285.JPG",
-  student3: "/images/labs/biology/DSC_1286.JPG",
-  student4: "/images/labs/biology/DSC_1287.JPG",
-  microscope: "/images/labs/biology/DSC_1288.JPG",
-  plant: "/images/labs/biology/DSC_1289.JPG",
+  hero: "/images/labs/biology/DSC_1282.avif",
+  lab: "/images/labs/biology/DSC_1283.avif",
+  student1: "/images/labs/biology/DSC_1284.avif",
+  student2: "/images/labs/biology/DSC_1285.avif",
+  student3: "/images/labs/biology/DSC_1286.avif",
+  student4: "/images/labs/biology/DSC_1287.avif",
+  microscope: "/images/labs/biology/DSC_1288.avif",
+  plant: "/images/labs/biology/DSC_1289.avif",
 };
 
 
@@ -595,17 +595,17 @@ const BiologyLab = () => {
       {showAllPhotos && (
         <div className="biology-container mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <img
-            src="/images/labs/biology/DSC_1288.JPG"
+            src="/images/labs/biology/DSC_1288.avif"
             alt="Biology laboratory microscope"
             className="h-64 w-full rounded-xl object-cover"
           />
           <img
-            src="/images/labs/biology/DSC_1289.JPG"
+            src="/images/labs/biology/DSC_1289.avif"
             alt="Biology laboratory plant study"
             className="h-64 w-full rounded-xl object-cover"
           />
           <img
-            src="/images/labs/biology/DSC_1290.JPG"
+            src="/images/labs/biology/DSC_1290.avif"
             alt="Biology laboratory practical"
             className="h-64 w-full rounded-xl object-cover"
           />
@@ -1491,7 +1491,7 @@ const BiologyLab = () => {
           align-items: center;
           overflow: hidden;
           background:
-            url("/images/biology/biology-hero.jpg")
+            url("/images/biology/biology-hero.avif")
             center / cover no-repeat;
         }
 

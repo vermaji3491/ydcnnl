@@ -43,7 +43,7 @@ export default function Director() {
           inset: 0;
           background:
             linear-gradient(90deg, rgba(2,25,60,.98) 0%, rgba(3,31,72,.94) 38%, rgba(4,31,72,.58) 58%, rgba(4,31,72,.06) 100%),
-            url("/images/founder-campus.jpg") center right / cover no-repeat;
+            url("/images/founder-campus.avif") center right / cover no-repeat;
         }
 
         .founder-hero-content {
@@ -358,7 +358,7 @@ export default function Director() {
         <section className="founder-hero">
           <img
             className="founder-seal"
-            src={`${IMAGE}/Cyaduvanshilogo.png`}
+            src={`${IMAGE}/Cyaduvanshilogo.avif`}
             alt=""
           />
 
@@ -408,7 +408,7 @@ export default function Director() {
             <div className="founder-photo-wrap">
               <img
                 className="founder-photo"
-                src={`${IMAGE}/founder-director.png`}
+                src={`${IMAGE}/founder-director.avif`}
                 alt="Dr. Pardeep Ji, Director"
               />
               <div className="founder-dots" aria-hidden="true" />

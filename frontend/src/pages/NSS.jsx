@@ -28,74 +28,74 @@ const activities = [
   {
     title: "Blood Donation Camp",
     text: "Voluntary blood donation and awareness activities for community welfare.",
-    image: "/images/nss/blood-donation.jpg",
+    image: "/images/nss/blood-donation.avif",
     icon: HeartPulse,
   },
   {
     title: "Tree Plantation Drive",
     text: "Students participate in plantation activities and promote environmental awareness.",
-    image: "/images/nss/tree-plantation.jpg",
+    image: "/images/nss/tree-plantation.avif",
     icon: Trees,
   },
   {
     title: "Cleanliness Campaign",
     text: "Community cleanliness drives promoting hygiene and responsible citizenship.",
-    image: "/images/nss/cleanliness.jpg",
+    image: "/images/nss/cleanliness.avif",
     icon: Leaf,
   },
   {
     title: "Awareness Programs",
     text: "Awareness campaigns addressing social, health and environmental issues.",
-    image: "/images/nss/awareness.jpg",
+    image: "/images/nss/awareness.avif",
     icon: Megaphone,
   },
   {
     title: "Rural & Community Service",
     text: "Students connect with communities and participate in social service activities.",
-    image: "/images/nss/community-service.jpg",
+    image: "/images/nss/community-service.avif",
     icon: Users,
   },
 ];
 
 const galleryImages = [
   {
-    image: "/images/nss/nss-gallery-1.jpg",
+    image: "/images/nss/nss-gallery-1.avif",
     title: "Community Service",
   },
   {
-    image: "/images/nss/nss-gallery-2.jpg",
+    image: "/images/nss/nss-gallery-2.avif",
     title: "Tree Plantation",
   },
   {
-    image: "/images/nss/nss-gallery-3.jpg",
+    image: "/images/nss/nss-gallery-3.avif",
     title: "Cleanliness Drive",
   },
   {
-    image: "/images/nss/nss-gallery-4.jpg",
+    image: "/images/nss/nss-gallery-4.avif",
     title: "NSS Awareness Camp",
   },
   {
-    image: "/images/nss/nss-gallery-5.jpg",
+    image: "/images/nss/nss-gallery-5.avif",
     title: "Blood Donation Camp",
   },
   {
-    image: "/images/nss/nss-gallery-6.jpg",
+    image: "/images/nss/nss-gallery-6.avif",
     title: "Village Visit",
   },
   {
-    image: "/images/nss/nss-gallery-7.jpg",
+    image: "/images/nss/nss-gallery-7.avif",
     title: "Student Volunteers",
   },
   {
-    image: "/images/nss/nss-gallery-8.jpg",
+    image: "/images/nss/nss-gallery-8.avif",
     title: "Social Awareness",
   },
   {
-    image: "/images/nss/nss-gallery-9.jpg",
+    image: "/images/nss/nss-gallery-9.avif",
     title: "NSS Special Camp",
   },
   {
-    image: "/images/nss/nss-gallery-10.jpg",
+    image: "/images/nss/nss-gallery-10.avif",
     title: "Environmental Activity",
   },
 ];
@@ -173,7 +173,7 @@ const NSS = () => {
           activities.map((item) => ({
             title: item.title,
             text: item.description,
-            image: item.image_url || "/images/nss/default.jpg",
+            image: item.image_url || "/images/nss/default.avif",
             icon: HeartPulse,
           }))
         );
@@ -258,7 +258,7 @@ const NSS = () => {
             <div className="nss-seal-circle">
 
               <img
-                src="/images/nss/nss-logo.png"
+                src="/images/nss/nss-logo.avif"
                 alt="National Service Scheme"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
@@ -280,7 +280,7 @@ const NSS = () => {
         <div className="nss-hero-image">
 
           <img
-            src="/images/nss/nss-hero.jpg"
+            src="/images/nss/nss-hero.avif"
             alt="NSS students participating in community service"
           />
 
@@ -412,7 +412,7 @@ const NSS = () => {
               <div className="nss-about-image">
 
                 <img
-                  src="/images/nss/nss-about.jpg"
+                  src="/images/nss/nss-about.avif"
                   alt="NSS student volunteer"
                 />
 

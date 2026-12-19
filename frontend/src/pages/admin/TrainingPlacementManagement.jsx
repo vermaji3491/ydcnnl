@@ -242,11 +242,11 @@ export default function TrainingPlacementManagement() {
                   value={formData.main_image}
                   onChange={(event) => setFormData((current) => ({ ...current, main_image: event.target.value }))}
                   className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                  placeholder="/images/industrial/visit.jpg"
+                  placeholder="/images/industrial/visit.avif"
                 />
               </div>
 
-              <div><label className="mb-1 block text-sm font-semibold text-slate-700">Gallery Image URLs (one per line)</label><textarea rows={4} value={formData.gallery} onChange={(event) => setFormData((current) => ({ ...current, gallery: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100" placeholder="https://example.com/visit-photo.jpg" /></div>
+              <div><label className="mb-1 block text-sm font-semibold text-slate-700">Gallery Image URLs (one per line)</label><textarea rows={4} value={formData.gallery} onChange={(event) => setFormData((current) => ({ ...current, gallery: event.target.value }))} className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100" placeholder="https://example.com/visit-photo.avif" /></div>
             </div>
 
             <div className="mt-6 flex gap-3">

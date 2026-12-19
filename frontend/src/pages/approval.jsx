@@ -4,7 +4,7 @@ export default function Approval() {
   const approvals = [
     {
       no: "01",
-      image: "/images/dhe-logo.png",
+      image: "/images/dhe-logo.avif",
       title: (
         <>
           Directorate of Higher Education
@@ -17,7 +17,7 @@ export default function Approval() {
     },
     {
       no: "02",
-      image: "/images/aicte-logo.png",
+      image: "/images/aicte-logo.avif",
       title: (
         <>
           All India Council for
@@ -288,7 +288,7 @@ export default function Approval() {
               rgba(4, 35, 82, 0.08),
               transparent 35%
             ),
-            url("/images/approval-hero.jpg");
+            url("/images/approval-hero.avif");
 
           background-size: cover;
 
@@ -1456,7 +1456,7 @@ export default function Approval() {
 
             <div className="approval-watermark">
               <img
-                src="/images/Cyaduvanshilogo.png"
+                src="/images/Cyaduvanshilogo.avif"
                 alt=""
               />
             </div>

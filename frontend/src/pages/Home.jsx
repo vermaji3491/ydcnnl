@@ -78,21 +78,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-navy py-20 text-white">
-        <div className="container-wide">
-          <div className="text-center"><p className="section-kicker">Campus Life</p><h2 className="section-title text-white">Experience Life at Yaduvanshi</h2></div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              ["Smart Classrooms","https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85"],
-              ["Library","https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=85"],
-              ["Sports","https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=85"],
-              ["Events","https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=85"],
-              ["Student Activities","https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85"]
-            ].map(([title,image]) => <div key={title} className="group overflow-hidden rounded-xl"><img src={image} alt={title} className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"/><div className="bg-white/10 px-3 py-3 text-center text-sm font-bold">{title}</div></div>)}
-          </div>
-          <div className="mt-8 text-center"><Link to="/gallery" className="btn-gold">View More Photos <ArrowRight size={17}/></Link></div>
-        </div>
-      </section>
+     
 
       <PamphletPopup />
 

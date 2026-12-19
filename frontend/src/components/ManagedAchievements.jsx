@@ -95,7 +95,7 @@ export default function ManagedAchievements({ category, filters, renderAchieveme
       className="relative isolate overflow-hidden py-14 text-white sm:py-16"
       aria-labelledby="managed-achievements-title"
       style={{
-        backgroundImage: "linear-gradient(115deg, rgba(3,24,53,.96), rgba(6,50,99,.84)), url('/images/college-bg.png')",
+        backgroundImage: "linear-gradient(115deg, rgba(3,24,53,.96), rgba(6,50,99,.84)), url('/images/college-bg.avif')",
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}
