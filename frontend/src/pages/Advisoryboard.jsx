@@ -18,18 +18,7 @@ import {
     your App.jsx already has the common Navbar.
   - Put the images in:
       public/images/
-  - Current image paths used below:
-      /images/yaduvanshilogo.avif
-      /images/advisory-campus.avif
-      /images/pavitra-rao.avif
-      /images/manish-rao.avif
-      /images/bimla-devi.avif
-      /images/narender-rao.avif
-      /images/mahesh-yadav.avif
-      /images/devender-yadav.avif
-
-  If your portrait filenames are different, only change the
-  "image" values in advisoryMembers.
+  Member portraits are optional until the college supplies verified photos.
 */
 
 const advisoryMembers = [
@@ -38,28 +27,28 @@ const advisoryMembers = [
     name: "Mrs. Pavitra Rao",
     role: "CHAIRPERSON",
     organization: "Yaduvanshi Education Society",
-    image: "/images/pavitra-rao.avif",
+    image: "",
   },
   {
     number: "02",
     name: "Er. Manish Rao",
     role: "VICE PRESIDENT CUM C.E.O.",
     organization: "Yaduvanshi Education Society",
-    image: "/images/manish-rao.avif",
+    image: "",
   },
   {
     number: "03",
     name: "Mrs. Bimla Devi",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/bimla-devi.avif",
+    image: "",
   },
   {
     number: "03",
     name: "Mrs. Bimla Devi",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/bimla-devi.avif",
+    image: "",
   },
   {
     number: "03",
@@ -73,21 +62,21 @@ const advisoryMembers = [
     name: "Advocate Narender Rao",
     role: "MEMBER",
     organization: "Yaduvanshi Education Society",
-    image: "/images/narender-rao.avif",
+    image: "",
   },
   {
     number: "05",
     name: "Prof. Mahesh K. Yadav",
     role: "MEMBER SECRETARY AND PRINCIPAL",
     organization: "Yaduvanshi Education Society",
-    image: "/images/mahesh-yadav.avif",
+    image: "",
   },
   {
     number: "06",
     name: "Mr. Devender S. Yadav",
     role: "REGISTRAR",
     organization: "Yaduvanshi Education Society",
-    image: "/images/devender-yadav.avif",
+    image: "",
   },
 ];
 
@@ -856,7 +845,7 @@ export default function Advisory() {
       <section className="advisory-hero">
         <img
           className="hero-campus-image"
-          src="/images/advisory-campus.avif"
+          src="/images/collegebg.avif"
           alt=" "
         />
 

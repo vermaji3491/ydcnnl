@@ -739,7 +739,7 @@ export default function AboutSociety() {
           inset: 0;
           background:
             linear-gradient(rgba(5,43,88,.89), rgba(5,43,88,.93)),
-            url("/images/campus3.avif") center / cover;
+            url("/images/campus.avif") center / cover;
         }
 
         .impact-grid {

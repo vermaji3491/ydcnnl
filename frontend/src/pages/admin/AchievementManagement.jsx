@@ -12,6 +12,12 @@ import {
 import { adminApiFetch } from "../../lib/adminApi";
 import { apiFetch } from "../../lib/api";
 import AdminBackButton from "../../components/AdminBackButton";
+import FormFieldError from "../../components/FormFieldError";
+import {
+  getFieldValidationClass,
+  normalizePersonName,
+  validatePersonName,
+} from "../../lib/formValidation";
 
 const categories = [
   "University Position",
@@ -81,6 +87,8 @@ export default function AchievementManagement() {
   const [error, setError] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [courseOptions, setCourseOptions] = useState(fallbackCourses);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [studentNameTouched, setStudentNameTouched] = useState(false);
 
   const loadRecords = async () => {
     try {
@@ -115,6 +123,8 @@ export default function AchievementManagement() {
     setFormData({ ...blankForm, category: initialCategory });
     setEditingId(null);
     setImageFile(null);
+    setFieldErrors({});
+    setStudentNameTouched(false);
   };
 
   const handleSubmit = async (event) => {
@@ -130,9 +140,16 @@ export default function AchievementManagement() {
       return;
     }
 
-    if (requiresStudent && !formData.student_name.trim()) {
-      setError("Student name is required for this achievement category.");
-      return;
+    if (requiresStudent) {
+      const nameError = validatePersonName(formData.student_name, {
+        label: "Student name",
+      });
+      setFieldErrors({ student_name: nameError });
+      setStudentNameTouched(true);
+      if (nameError) return;
+    } else {
+      setFieldErrors({});
+      setStudentNameTouched(false);
     }
 
     if (formData.category === "University Position" && (!formData.course.trim() || !formData.rank.trim())) {
@@ -225,6 +242,8 @@ export default function AchievementManagement() {
       image_url: record.image_url || "",
     });
     setImageFile(null);
+    setFieldErrors({});
+    setStudentNameTouched(false);
   };
 
   const handleDelete = async (id) => {
@@ -250,21 +269,62 @@ export default function AchievementManagement() {
   const isIitJam = formData.category === "IIT JAM";
   const isNetGate = ["NET", "GATE", "NET / GATE"].includes(formData.category);
   const fieldClass = "w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100";
-  const updateField = (field, value) => setFormData((current) => ({ ...current, [field]: value }));
+  const updateField = (field, value) => {
+    setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "student_name") {
+      setStudentNameTouched(true);
+      setFieldErrors((current) => ({
+        ...current,
+        student_name: validatePersonName(value, { label: "Student name" }),
+      }));
+    }
+    if (field === "category" && value === "Photo Gallery") {
+      setFieldErrors({});
+    }
+  };
 
-  const textField = (field, label, placeholder, required = false) => (
+  const textField = (field, label, placeholder, required = false) => {
+    const nameError = field === "student_name" ? fieldErrors.student_name : "";
+    return (
     <div key={field}>
-      <label className="mb-1 block text-sm font-semibold text-slate-700">{label}</label>
+      <label
+        htmlFor={field === "student_name" ? "achievement-student-name" : undefined}
+        className="mb-1 block text-sm font-semibold text-slate-700"
+      >
+        {label}
+      </label>
       <input
+        id={field === "student_name" ? "achievement-student-name" : undefined}
         type="text"
         required={required}
         value={formData[field]}
         onChange={(event) => updateField(field, event.target.value)}
-        className={fieldClass}
+        onBlur={(event) => {
+          if (field === "student_name") {
+            const name = normalizePersonName(event.target.value);
+            updateField(field, name);
+          }
+        }}
+        onInvalid={() => {
+          if (field === "student_name") {
+            setStudentNameTouched(true);
+            setFieldErrors((current) => ({
+              ...current,
+              student_name: "Student name is required.",
+            }));
+          }
+        }}
+        aria-invalid={Boolean(nameError)}
+        aria-describedby={nameError ? "achievement-student-name-error" : undefined}
+        className={`${fieldClass} ${field === "student_name" ? getFieldValidationClass(nameError, studentNameTouched, formData[field]) : ""}`}
         placeholder={placeholder}
       />
+      {field === "student_name" && (
+        <FormFieldError id="achievement-student-name-error" message={nameError} />
+      )}
     </div>
-  );
+    );
+  };
 
   return (
     <div className="min-h-screen bg-slate-100 px-4 py-10 text-slate-800">
@@ -403,7 +463,7 @@ export default function AchievementManagement() {
                   value={formData.image_url}
                   onChange={(event) => updateField("image_url", event.target.value)}
                   className={fieldClass}
-                  placeholder="/images/achievements/2026/record-name.avif"
+                  placeholder="Enter a student image URL"
                 />
               </div>
 

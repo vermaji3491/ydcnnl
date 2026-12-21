@@ -244,7 +244,7 @@ const TrainingPlacement = () => {
         "/images/industrial/acym/acym13.avif",
         "/images/industrial/acym/acym14.avif",
         "/images/industrial/acym/acym15.avif",
-        "/images/industrial/acym/acym116.avif",
+        "/images/industrial/acym/acym16.avif",
         "/images/industrial/acym/acym17.avif",
         "/images/industrial/acym/acym18.avif",
         "/images/industrial/acym/acym19.avif",
@@ -270,10 +270,10 @@ const TrainingPlacement = () => {
 
       /*
        * Put your FSTC main image here:
-       * public/images/industrial/fstc/hero.avif
+       * public/images/placeholder-photo.svg
        */
       image:
-        "/images/industrial/fstc/hero.avif",
+        "/images/placeholder-photo.svg",
 
       logo: "FSTC",
 
@@ -347,12 +347,12 @@ const TrainingPlacement = () => {
        */
 
       galleryImages: [
-        "/images/industrial/fstc/hero.avif",
-        "/images/industrial/fstc/fstc1.avif",
-        "/images/industrial/fstc/fstc2.avif",
-        "/images/industrial/fstc/fstc3.avif",
-        "/images/industrial/fstc/fstc4.avif",
-        "/images/industrial/fstc/fstc5.avif",
+        "/images/placeholder-photo.svg",
+        "/images/placeholder-photo.svg",
+        "/images/placeholder-photo.svg",
+        "/images/placeholder-photo.svg",
+        "/images/placeholder-photo.svg",
+        "/images/placeholder-photo.svg",
       ],
     },
   ];

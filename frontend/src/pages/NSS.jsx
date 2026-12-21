@@ -28,74 +28,74 @@ const activities = [
   {
     title: "Blood Donation Camp",
     text: "Voluntary blood donation and awareness activities for community welfare.",
-    image: "/images/nss/blood-donation.avif",
+    image: "/images/placeholder-photo.svg",
     icon: HeartPulse,
   },
   {
     title: "Tree Plantation Drive",
     text: "Students participate in plantation activities and promote environmental awareness.",
-    image: "/images/nss/tree-plantation.avif",
+    image: "/images/placeholder-photo.svg",
     icon: Trees,
   },
   {
     title: "Cleanliness Campaign",
     text: "Community cleanliness drives promoting hygiene and responsible citizenship.",
-    image: "/images/nss/cleanliness.avif",
+    image: "/images/placeholder-photo.svg",
     icon: Leaf,
   },
   {
     title: "Awareness Programs",
     text: "Awareness campaigns addressing social, health and environmental issues.",
-    image: "/images/nss/awareness.avif",
+    image: "/images/placeholder-photo.svg",
     icon: Megaphone,
   },
   {
     title: "Rural & Community Service",
     text: "Students connect with communities and participate in social service activities.",
-    image: "/images/nss/community-service.avif",
+    image: "/images/placeholder-photo.svg",
     icon: Users,
   },
 ];
 
 const galleryImages = [
   {
-    image: "/images/nss/nss-gallery-1.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Community Service",
   },
   {
-    image: "/images/nss/nss-gallery-2.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Tree Plantation",
   },
   {
-    image: "/images/nss/nss-gallery-3.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Cleanliness Drive",
   },
   {
-    image: "/images/nss/nss-gallery-4.avif",
+    image: "/images/placeholder-photo.svg",
     title: "NSS Awareness Camp",
   },
   {
-    image: "/images/nss/nss-gallery-5.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Blood Donation Camp",
   },
   {
-    image: "/images/nss/nss-gallery-6.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Village Visit",
   },
   {
-    image: "/images/nss/nss-gallery-7.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Student Volunteers",
   },
   {
-    image: "/images/nss/nss-gallery-8.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Social Awareness",
   },
   {
-    image: "/images/nss/nss-gallery-9.avif",
+    image: "/images/placeholder-photo.svg",
     title: "NSS Special Camp",
   },
   {
-    image: "/images/nss/nss-gallery-10.avif",
+    image: "/images/placeholder-photo.svg",
     title: "Environmental Activity",
   },
 ];
@@ -173,7 +173,7 @@ const NSS = () => {
           activities.map((item) => ({
             title: item.title,
             text: item.description,
-            image: item.image_url || "/images/nss/default.avif",
+            image: item.image_url || "/images/placeholder-photo.svg",
             icon: HeartPulse,
           }))
         );
@@ -257,14 +257,6 @@ const NSS = () => {
 
             <div className="nss-seal-circle">
 
-              <img
-                src="/images/nss/nss-logo.avif"
-                alt="National Service Scheme"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-
               <div className="nss-seal-fallback">
                 <Globe2 size={52} />
                 <span>NSS</span>
@@ -280,8 +272,8 @@ const NSS = () => {
         <div className="nss-hero-image">
 
           <img
-            src="/images/nss/nss-hero.avif"
-            alt="NSS students participating in community service"
+            src="/images/placeholder-photo.svg"
+            alt="NSS activity photo unavailable"
           />
 
           <div className="nss-image-label">
@@ -412,8 +404,8 @@ const NSS = () => {
               <div className="nss-about-image">
 
                 <img
-                  src="/images/nss/nss-about.avif"
-                  alt="NSS student volunteer"
+                  src="/images/placeholder-photo.svg"
+                  alt="NSS volunteer photo unavailable"
                 />
 
               </div>
@@ -483,7 +475,7 @@ const NSS = () => {
 
                     <img
                       src={activity.image}
-                      alt={activity.title}
+                      alt="NSS activity photo unavailable"
                     />
 
                     <div className="nss-activity-number">
@@ -571,7 +563,7 @@ const NSS = () => {
 
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt="NSS activity photo unavailable"
                 />
 
                 <div className="nss-gallery-overlay">

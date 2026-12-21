@@ -1,71 +1,78 @@
 
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import VisionMission from "./pages/VisionMission";
-import AboutSociety from "./pages/AboutSociety";
-import Approval from "./pages/approval";
-import Governingbody from "./pages/Governingbody";
-import Affiliation from "./pages/Affiliation";
-import Advisoryboard from "./pages/Advisoryboard";
-import Founderdirector from "./pages/Founderdirector";
-import Ceo from "./pages/Ceo";
-import Chairman from "./pages/Chairman";
-import Director from "./pages/Director";
-import Principal from "./pages/Principal";
-import Registrar from "./pages/Registrar";
-import Courses from "./pages/Courses";
-import Facilities from "./pages/Facilities";
-import CompetitiveExam from "./pages/CompetitiveExam";
-import Gallery from "./pages/Gallery";
-import Contact from "./pages/Contact";
-import Campuses from "./pages/Campuses";
-import OnlineRegistration from "./pages/OnlineRegistration";
-import AdmissionForm from "./pages/AdmissionForm";
-import GeneralInstruction from "./pages/GeneralInstruction";
-import FeesStructure from "./pages/FeesStructure";
-import RulesRegulations from "./pages/RulesRegulations";
-import AdmissionCriteria from "./pages/AdmissionCriteria";
-import AntiRaggingCell from "./pages/AntiRaggingCell";
-import Transportation from "./pages/Transportation";
-import ICT from "./pages/ICT";
-import TrainingPlacement from "./pages/TrainingPlacement";
-import OnlineAdmission from "./pages/OnlineAdmission";
-import SportsComplex from "./pages/SportsComplex";
-import WiFiCampus from "./pages/WiFiCampus";
-import ConferenceWorkshop from "./pages/ConferenceWorkshop";
-import PhysicsLab from "./pages/PhysicsLab";
-import ChemistryLab from "./pages/ChemistryLab";
-import ComputerLab from "./pages/ComputerLab";
-import BiologyLab from "./pages/BiologyLab";
-import GeographyLab from "./pages/GeographyLab";
-import Library from "./pages/Library";
-import NSS from "./pages/NSS";
-import Achievement from "./pages/Achievement";
-import Achievementsports from "./pages/AchievementsSports";
-import IITJAM from "./pages/IITJAM";
-import NETGATE from "./pages/NETGATE";
-import UniversityPosition from "./pages/UniversityPosition";
-import CulturalEventsAchievement from "./pages/CulturalEventsAchievement";
-import AdminLogin from "./admin/AdminLogin";
-import AdminDashboard from "./admin/AdminDashboard";
-import NoticeManagement from "./pages/admin/NoticeManagement";
-import FeeManagement from "./pages/admin/FeeManagement";
-import AchievementManagement from "./pages/admin/AchievementManagement";
-import GalleryManagement from "./pages/admin/GalleryManagement";
-import TrainingPlacementManagement from "./pages/admin/TrainingPlacementManagement";
-import NSSManagement from "./pages/admin/NSSManagement";
-import Recruitment from "./pages/Recruitment";
-import Events from "./pages/Events";
-import {
-  DepartmentIndex,
-  DepartmentHome,
-  DepartmentSubpage,
-  DepartmentLabFacility,
-} from "./pages/DepartmentPage";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const VisionMission = lazy(() => import("./pages/VisionMission"));
+const AboutSociety = lazy(() => import("./pages/AboutSociety"));
+const Approval = lazy(() => import("./pages/approval"));
+const Governingbody = lazy(() => import("./pages/Governingbody"));
+const Affiliation = lazy(() => import("./pages/Affiliation"));
+const Advisoryboard = lazy(() => import("./pages/Advisoryboard"));
+const Founderdirector = lazy(() => import("./pages/Founderdirector"));
+const Ceo = lazy(() => import("./pages/Ceo"));
+const Chairman = lazy(() => import("./pages/Chairman"));
+const Director = lazy(() => import("./pages/Director"));
+const Principal = lazy(() => import("./pages/Principal"));
+const Registrar = lazy(() => import("./pages/Registrar"));
+const Courses = lazy(() => import("./pages/Courses"));
+const Facilities = lazy(() => import("./pages/Facilities"));
+const CompetitiveExam = lazy(() => import("./pages/CompetitiveExam"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Campuses = lazy(() => import("./pages/Campuses"));
+const OnlineRegistration = lazy(() => import("./pages/OnlineRegistration"));
+const AdmissionForm = lazy(() => import("./pages/AdmissionForm"));
+const GeneralInstruction = lazy(() => import("./pages/GeneralInstruction"));
+const FeesStructure = lazy(() => import("./pages/FeesStructure"));
+const RulesRegulations = lazy(() => import("./pages/RulesRegulations"));
+const AdmissionCriteria = lazy(() => import("./pages/AdmissionCriteria"));
+const AntiRaggingCell = lazy(() => import("./pages/AntiRaggingCell"));
+const Transportation = lazy(() => import("./pages/Transportation"));
+const ICT = lazy(() => import("./pages/ICT"));
+const TrainingPlacement = lazy(() => import("./pages/TrainingPlacement"));
+const OnlineAdmission = lazy(() => import("./pages/OnlineAdmission"));
+const SportsComplex = lazy(() => import("./pages/SportsComplex"));
+const WiFiCampus = lazy(() => import("./pages/WiFiCampus"));
+const ConferenceWorkshop = lazy(() => import("./pages/ConferenceWorkshop"));
+const PhysicsLab = lazy(() => import("./pages/PhysicsLab"));
+const ChemistryLab = lazy(() => import("./pages/ChemistryLab"));
+const ComputerLab = lazy(() => import("./pages/ComputerLab"));
+const BiologyLab = lazy(() => import("./pages/BiologyLab"));
+const GeographyLab = lazy(() => import("./pages/GeographyLab"));
+const Library = lazy(() => import("./pages/Library"));
+const NSS = lazy(() => import("./pages/NSS"));
+const Achievement = lazy(() => import("./pages/Achievement"));
+const Achievementsports = lazy(() => import("./pages/AchievementsSports"));
+const IITJAM = lazy(() => import("./pages/IITJAM"));
+const NETGATE = lazy(() => import("./pages/NETGATE"));
+const UniversityPosition = lazy(() => import("./pages/UniversityPosition"));
+const CulturalEventsAchievement = lazy(() => import("./pages/CulturalEventsAchievement"));
+const AdminLogin = lazy(() => import("./admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
+const NoticeManagement = lazy(() => import("./pages/admin/NoticeManagement"));
+const FeeManagement = lazy(() => import("./pages/admin/FeeManagement"));
+const AchievementManagement = lazy(() => import("./pages/admin/AchievementManagement"));
+const GalleryManagement = lazy(() => import("./pages/admin/GalleryManagement"));
+const TrainingPlacementManagement = lazy(() => import("./pages/admin/TrainingPlacementManagement"));
+const NSSManagement = lazy(() => import("./pages/admin/NSSManagement"));
+const Recruitment = lazy(() => import("./pages/Recruitment"));
+const Events = lazy(() => import("./pages/Events"));
+const DepartmentIndex = lazy(() =>
+  import("./pages/DepartmentPage").then((module) => ({ default: module.DepartmentIndex }))
+);
+const DepartmentHome = lazy(() =>
+  import("./pages/DepartmentPage").then((module) => ({ default: module.DepartmentHome }))
+);
+const DepartmentSubpage = lazy(() =>
+  import("./pages/DepartmentPage").then((module) => ({ default: module.DepartmentSubpage }))
+);
+const DepartmentLabFacility = lazy(() =>
+  import("./pages/DepartmentPage").then((module) => ({ default: module.DepartmentLabFacility }))
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -93,9 +100,14 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
       <main>
-        <Routes>
+        <Suspense fallback={<div className="container-wide py-16 text-center text-slate-600" role="status">Loading page...</div>}>
+          <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route
+            path="/about/administration"
+            element={<Navigate to="/about/administration/governing-body" replace />}
+          />
           <Route path="/admission/online-registration" element={<OnlineAdmission />}/>
           <Route path="/about/vision-mission"element={<VisionMission />}/>
           <Route path="/about/society" element={<AboutSociety />} />
@@ -162,7 +174,8 @@ export default function App() {
           <Route path="/facilities/geography-lab" element={<DepartmentLabFacility />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
       {!isAdminLoginPage && <Footer />}
     </div>

@@ -4,6 +4,8 @@ const protect = require("../middleware/auth");
 const { deleteRow, getRow, insertRow, selectRows } = require("../lib/database");
 const { normalizeRecruitmentPayload } = require("./contentHelpers");
 const { getSignedFileUrl, removeStoredFile, uploadFile } = require("../lib/storage");
+const { validateRecruitment } = require("../lib/validation");
+const { syncSubmissionToGoogleSheets } = require("../lib/submissionSheetSync");
 
 async function uploadApplicationFiles(files = []) {
   const uploaded = [];
@@ -44,28 +46,24 @@ router.post(
     const uploaded = await uploadApplicationFiles(files);
     const payload = normalizeRecruitmentPayload(req.body, uploaded);
 
-    if (!payload.resume) {
-      await Promise.all(uploaded.map(removeStoredFile));
-      return res.status(400).json({ success: false, message: "A resume file is required." });
-    }
-    if (!payload.declaration) {
-      await Promise.all(uploaded.map(removeStoredFile));
-      return res.status(400).json({ success: false, message: "Declaration must be accepted." });
-    }
-    if (!payload.name || !payload.email || !payload.phone || !payload.position || !payload.qualification) {
+    const errors = validateRecruitment(payload);
+    if (errors.length) {
       await Promise.all(uploaded.map(removeStoredFile));
       return res.status(400).json({
         success: false,
         message: "Please check the recruitment form fields.",
+        errors,
       });
     }
 
     try {
       const recruitment = await insertRow("recruitments", payload);
+      const sheetSync = await syncSubmissionToGoogleSheets("recruitments", recruitment);
       return res.status(201).json({
         success: true,
         message: "Recruitment application submitted successfully.",
         recruitment,
+        sheetSync,
       });
     } catch (error) {
       await Promise.all(uploaded.map(removeStoredFile));

@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const pamphlets = [
-  "/pamphlets/admission.avif",
-  "/pamphlets/college.avif",
-  "/pamphlets/event.avif",
+  "/pamphlets/pamphlet4.avif",
+  "/pamphlets/pamphlet5.avif",
+  "/pamphlets/pamphlet3.avif",
 ];
 
 export default function PamphletPopup() {

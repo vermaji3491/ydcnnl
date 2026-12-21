@@ -1053,7 +1053,7 @@ const PhysicsLab = () => {
       <section className="physics-hero">
         <img
           className="physics-hero-image"
-          src="/images/physics-lab-hero.avif"
+          src="/images/labs/physics/DSC_1274.avif"
           alt="Physics laboratory at Yaduvanshi Degree College"
         />
 
@@ -1397,7 +1397,7 @@ const PhysicsLab = () => {
 
             <div className="student-image">
               <img
-                src="/images/physics-student.avif"
+                src="/images/labs/physics/DSC_1275.avif"
                 alt="Physics student at Yaduvanshi Degree College"
               />
             </div>
@@ -1440,7 +1440,7 @@ const PhysicsLab = () => {
 
         <div className="physics-cta-image">
           <img
-            src="/images/physics-students.avif"
+            src="/images/labs/physics/DSC_1276.avif"
             alt="Students at Yaduvanshi Degree College"
           />
         </div>

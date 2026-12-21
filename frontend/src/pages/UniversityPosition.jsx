@@ -29,7 +29,7 @@ const photos = [
 ];
 
 const gallery = [
-  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=90",
+  "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=90",
   "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=90",
   "https://images.unsplash.com/photo-1519452575417-564c1401ecc0?auto=format&fit=crop&w=1400&q=90",
   "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=90",
@@ -273,7 +273,7 @@ export default function UniversityPosition() {
         .up-content{padding:14px 12px}.up-card-label{display:block;color:#8997a9;font-size:7px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}.up-content h3{margin:0 0 4px;color:var(--navy);font-size:15px}.up-course{color:#e17700;font-size:9px;font-weight:900}.up-subject{margin-top:10px;color:#65778e;font-size:8px;line-height:1.45}.up-session{margin-top:5px;color:#8a98a9;font-size:8px}.up-hint{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:3px;color:#a0690e;font-size:7px;font-weight:900;opacity:0;transition:.2s}.up-card:hover .up-hint{opacity:1}
 
         /* LEGACY */
-        .up-legacy{background:linear-gradient(90deg,rgba(3,23,53,.98),rgba(5,49,94,.94)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff}
+        .up-legacy{background:linear-gradient(90deg,rgba(3,23,53,.98),rgba(5,49,94,.94)),url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff}
         .up-legacy-inner{width:min(1120px,92%);min-height:145px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.up-legacy small{color:#ffc04b;font-weight:900;letter-spacing:2px;text-transform:uppercase}.up-legacy h2{margin:5px 0 3px;font:700 31px Georgia,serif}.up-legacy h2 span{color:#ffbd3b}.up-legacy p{margin:0;color:rgba(255,255,255,.7);font-size:10px}.up-legacy a{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:99px;background:#ffbd3b;color:var(--navy);font-size:10px;font-weight:900;white-space:nowrap}
 
         /* YEAR GALLERY MODAL */
@@ -347,7 +347,7 @@ export default function UniversityPosition() {
                 <Trophy aria-hidden="true" />
               ) : (
                 <img
-                  src="/images/igu-trophy.avif"
+                  src="/images/igu.avif"
                   alt="Gold trophy celebrating university position holders"
                   onError={() => setTrophyImageFailed(true)}
                 />

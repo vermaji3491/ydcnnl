@@ -48,7 +48,7 @@ const YEARS = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/student-name.avif"
+    image: "/images/placeholder-person.svg"
   }
 
   You can add hundreds/thousands of records using the
@@ -64,7 +64,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/priya-sharma.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -75,7 +75,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/rahul-verma.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -86,7 +86,7 @@ const positionHolders = [
     position: "3rd",
     university: "Indira Gandhi University",
     session: "2025-26",
-    image: "/images/achievements/2026/sneha-patel.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -97,7 +97,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2024-25",
-    image: "/images/achievements/2025/rohan-singh.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -108,7 +108,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2024-25",
-    image: "/images/achievements/2025/neha-gupta.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -119,7 +119,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2023-24",
-    image: "/images/achievements/2024/anjali-verma.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -130,7 +130,7 @@ const positionHolders = [
     position: "2nd",
     university: "Indira Gandhi University",
     session: "2023-24",
-    image: "/images/achievements/2024/sahil-khan.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -141,7 +141,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2022-23",
-    image: "/images/achievements/2023/neha-sharma.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -152,7 +152,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2021-22",
-    image: "/images/achievements/2022/rohit-kumar.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -163,7 +163,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2020-21",
-    image: "/images/achievements/2021/pooja-singh.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -174,7 +174,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2019-20",
-    image: "/images/achievements/2020/aman-kumar.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -185,7 +185,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2018-19",
-    image: "/images/achievements/2019/snehal-gupta.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -196,7 +196,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2017-18",
-    image: "/images/achievements/2018/vivek-yadav.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -207,7 +207,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2016-17",
-    image: "/images/achievements/2017/pallavi-sharma.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -218,7 +218,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2015-16",
-    image: "/images/achievements/2016/rohini-gupta.avif",
+    image: "/images/placeholder-person.svg",
   },
 
   {
@@ -229,7 +229,7 @@ const positionHolders = [
     position: "1st",
     university: "Indira Gandhi University",
     session: "2014-15",
-    image: "/images/achievements/2015/tanya-sharma.avif",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 17,
@@ -239,7 +239,7 @@ const positionHolders = [
     position: "1st",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 18,
@@ -249,7 +249,7 @@ const positionHolders = [
     position: "2nd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 19,
@@ -259,7 +259,7 @@ const positionHolders = [
     position: "3rd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 20,
@@ -269,7 +269,7 @@ const positionHolders = [
     position: "1st",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 21,
@@ -279,7 +279,7 @@ const positionHolders = [
     position: "2nd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 22,
@@ -289,7 +289,7 @@ const positionHolders = [
     position: "3rd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 23,
@@ -299,7 +299,7 @@ const positionHolders = [
     position: "1st",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 24,
@@ -309,7 +309,7 @@ const positionHolders = [
     position: "2nd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 25,
@@ -319,7 +319,7 @@ const positionHolders = [
     position: "3rd",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
   {
     id: 26,
@@ -329,14 +329,14 @@ const positionHolders = [
     position: "1st",
     university: "Sample Data - Indira Gandhi University",
     session: "2025-26",
-    image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=85",
+    image: "/images/placeholder-person.svg",
   },
 ];
 
 const fallbackImages = [
-  "/images/campus1.avif",
-  "/images/campus2.avif",
-  "/images/campus3.avif",
+  "/images/campus.avif",
+  "/images/collegecampus.avif",
+  "/images/college-bg.avif",
   "/images/handon.avif",
 ];
 
@@ -1021,7 +1021,7 @@ function Achievement() {
               rgba(6,36,82,.98),
               rgba(6,36,82,.88)
             ),
-            url("/images/campus1.avif");
+            url("/images/campus.avif");
           background-size: cover;
           background-position: center;
           color: white;
@@ -1600,7 +1600,7 @@ function Achievement() {
                                     student.image ||
                                     fallback
                                   }
-                                  alt={student.name}
+                                  alt="Student portrait unavailable"
                                   onError={(e) => {
                                     e.currentTarget.src =
                                       fallback;

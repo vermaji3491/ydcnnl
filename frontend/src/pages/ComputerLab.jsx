@@ -22,11 +22,11 @@ import {
 } from "lucide-react";
 
 const images = {
-  hero: "/images/labs/computer/DSC_1264.avif",
+  hero: "/images/labs/computer/comp1.avif",
   lab: "/images/labs/computer/comp1.avif",
-  student1: "/images/labs/computer/DSC_1265.avif",
-  student2: "/images/labs/computer/DSC_1266.avif",
-  student3: "/images/labs/computer/DSC_1267.avif",
+  student1: "/images/labs/computer/comp2.avif",
+  student2: "/images/labs/computer/comp3.avif",
+  student3: "/images/labs/computer/comp5.avif",
   student4: "/images/labs/computer/comp2.avif",
 };
 

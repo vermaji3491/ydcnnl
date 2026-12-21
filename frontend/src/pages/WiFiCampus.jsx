@@ -1633,7 +1633,7 @@ export default function WiFiCampus() {
             <div className="wifi-hero-image-wrap">
 
               <img
-                src="/images/facilities/wifi-hero.avif"
+                src="/images/wifihero.avif"
                 alt="Student using Wi-Fi at Yaduvanshi Degree College"
                 className="wifi-hero-image"
                 onError={(e) => {
@@ -1778,7 +1778,7 @@ export default function WiFiCampus() {
             <div className="wifi-about-image">
 
               <img
-                src="/images/facilities/wifi-students.avif"
+                src="/images/wifi.avif"
                 alt="Students using Wi-Fi enabled campus"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
@@ -1919,7 +1919,7 @@ export default function WiFiCampus() {
           <div className="wifi-help-image">
 
             <img
-              src="/images/facilities/wifi-laptop.avif"
+              src="/images/wifi1.avif"
               alt="Free Wi-Fi for students"
               onError={(e) => {
                 e.currentTarget.onerror = null;

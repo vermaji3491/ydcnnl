@@ -77,7 +77,7 @@ export default function GoverningBody() {
         <div className="hero-right">
 
           <img
-            src="/images/.avif"
+            src="/images/college-bg.avif"
             alt=""
           />
 

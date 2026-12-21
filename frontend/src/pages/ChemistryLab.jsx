@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 const images = {
-  hero: "/images/campuses/chemistrylab.avif",
+  hero: "/images/labs/chemistry/chem-1.avif",
   lab: "/images/labs/chemistry/chem-1.avif",
   student1: "/images/labs/chemistry/DSC_1258.avif",
   student2: "/images/labs/chemistry/DSC_1259.avif",

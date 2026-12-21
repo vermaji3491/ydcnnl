@@ -308,9 +308,7 @@ function MobileDepartments({ onNavigate }) {
 export default function Navbar() {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
-  const isAdministrationPage = location.pathname.startsWith(
-    "/about/administration/"
-  );
+  const isAdministrationPage = location.pathname.startsWith("/about/administration");
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -414,14 +412,20 @@ export default function Navbar() {
                 setAdminOpen(false);
               }}
             >
-              <button
-                type="button"
-                className="desktop-nav-button"
-                aria-expanded={aboutOpen}
-                onClick={() => setAboutOpen((v) => !v)}
-              >
-                About Us <ChevronDown size={15} />
-              </button>
+              <div className="desktop-nav-group">
+                <NavLink to="/about" className={navLinkClass}>
+                  About Us
+                </NavLink>
+                <button
+                  type="button"
+                  className="desktop-nav-button desktop-nav-dropdown-toggle"
+                  aria-label="Toggle About Us menu"
+                  aria-expanded={aboutOpen}
+                  onClick={() => setAboutOpen((v) => !v)}
+                >
+                  <ChevronDown size={15} />
+                </button>
+              </div>
 
               {aboutOpen && (
                 <div className="standard-dropdown standard-dropdown-with-submenu">
@@ -436,14 +440,20 @@ export default function Navbar() {
                   />
 
                   <div className="nested-menu-parent">
-                    <button
-                      type="button"
-                      className="nested-menu-button"
-                      aria-expanded={adminOpen}
-                      onClick={() => setAdminOpen((v) => !v)}
-                    >
-                      Administration <ChevronRight size={15} />
-                    </button>
+                    <div className="nested-menu-control">
+                      <NavLink to="/about/administration" className="nested-menu-link">
+                        Administration
+                      </NavLink>
+                      <button
+                        type="button"
+                        className="nested-menu-toggle"
+                        aria-label="Toggle Administration menu"
+                        aria-expanded={adminOpen}
+                        onClick={() => setAdminOpen((v) => !v)}
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
 
                     {adminOpen && (
                       <div className="standard-dropdown nested-dropdown">
@@ -618,18 +628,27 @@ export default function Navbar() {
                 </NavLink>
 
                 {/* ABOUT */}
-                <button
-                  type="button"
-                  className={toggleClass}
-                  onClick={() => setMobileAboutOpen((v) => !v)}
-                  aria-expanded={mobileAboutOpen}
-                >
-                  About Us
-                  <ChevronDown
-                    size={18}
-                    className={mobileAboutOpen ? "rotate-180" : ""}
-                  />
-                </button>
+                <div className="mobile-nav-row">
+                  <NavLink
+                    to="/about"
+                    onClick={closeMobileMenu}
+                    className="mobile-nav-link"
+                  >
+                    About Us
+                  </NavLink>
+                  <button
+                    type="button"
+                    className="mobile-nav-row-toggle"
+                    onClick={() => setMobileAboutOpen((v) => !v)}
+                    aria-label="Toggle About Us menu"
+                    aria-expanded={mobileAboutOpen}
+                  >
+                    <ChevronDown
+                      size={18}
+                      className={mobileAboutOpen ? "rotate-180" : ""}
+                    />
+                  </button>
+                </div>
 
                 {mobileAboutOpen && (
                   <div className="mobile-submenu">
@@ -645,18 +664,27 @@ export default function Navbar() {
                       className="mobile-sub-link"
                     />
 
-                    <button
-                      type="button"
-                      className={toggleClass}
-                      onClick={() => setMobileAdminOpen((v) => !v)}
-                      aria-expanded={mobileAdminOpen}
-                    >
-                      Administration
-                      <ChevronDown
-                        size={16}
-                        className={mobileAdminOpen ? "rotate-180" : ""}
-                      />
-                    </button>
+                    <div className="mobile-nav-row mobile-nav-row-nested">
+                      <NavLink
+                        to="/about/administration"
+                        onClick={closeMobileMenu}
+                        className="mobile-sub-link mobile-admin-link"
+                      >
+                        Administration
+                      </NavLink>
+                      <button
+                        type="button"
+                        className="mobile-nav-row-toggle mobile-admin-toggle"
+                        onClick={() => setMobileAdminOpen((v) => !v)}
+                        aria-label="Toggle Administration menu"
+                        aria-expanded={mobileAdminOpen}
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={mobileAdminOpen ? "rotate-180" : ""}
+                        />
+                      </button>
+                    </div>
 
                     {mobileAdminOpen && (
                       <div className="mobile-submenu">
@@ -893,6 +921,16 @@ export default function Navbar() {
           gap: 17px;
         }
 
+        .desktop-nav-group {
+          display: flex;
+          align-items: center;
+        }
+
+        .desktop-nav-dropdown-toggle {
+          padding-left: 4px;
+          padding-right: 0;
+        }
+
         .desktop-nav-link,
         .desktop-nav-button {
           position: relative;
@@ -991,6 +1029,35 @@ export default function Navbar() {
           color: #0A2342;
         }
 
+        .nested-menu-control {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .nested-menu-link {
+          display: block;
+          flex: 1;
+          padding: 10px 12px;
+          border-radius: 7px;
+          color: #334155;
+          font-size: 13px;
+          font-weight: 500;
+          text-decoration: none;
+        }
+
+        .nested-menu-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 12px;
+          border: 0;
+          border-radius: 7px;
+          background: #fff;
+          color: #334155;
+          cursor: pointer;
+        }
+
         .nested-menu-button,
         .department-menu-button {
           display: flex;
@@ -1009,6 +1076,8 @@ export default function Navbar() {
           cursor: pointer;
         }
 
+        .nested-menu-link:hover,
+        .nested-menu-toggle:hover,
         .nested-menu-button:hover,
         .department-menu-button:hover {
           background: #fff7ed;
@@ -1096,6 +1165,55 @@ export default function Navbar() {
           color: #0A2342;
         }
 
+        .mobile-nav-row {
+          display: flex;
+          align-items: center;
+          border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav-row .mobile-nav-link {
+          flex: 1;
+          width: auto;
+          border-bottom: 0;
+        }
+
+        .mobile-nav-row-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 13px 8px;
+          border: 0;
+          background: transparent;
+          color: #334155;
+          cursor: pointer;
+        }
+
+        .mobile-nav-row-toggle:hover {
+          color: #0A2342;
+        }
+
+        .mobile-nav-row-nested {
+          margin-left: 0;
+        }
+
+        .mobile-admin-link {
+          flex: 1;
+          color: #64748b;
+        }
+
+        .mobile-admin-toggle {
+          padding-top: 10px;
+          padding-bottom: 10px;
+        }
+
+        .desktop-nav-dropdown-toggle:focus-visible,
+        .nested-menu-link:focus-visible,
+        .nested-menu-toggle:focus-visible,
+        .mobile-nav-row-toggle:focus-visible {
+          outline: 2px solid #e58a00;
+          outline-offset: 2px;
+        }
+
         .mobile-nav-button,
         .mobile-department-button {
           display: flex;
@@ -1145,7 +1263,7 @@ export default function Navbar() {
           color: #0A2342;
         }
 
-        @media (min-width: 1024px) {
+        @media (min-width: 1280px) {
           .desktop-navigation {
             display: flex;
           }
@@ -1162,12 +1280,12 @@ export default function Navbar() {
 
         @media (min-width: 1280px) {
           .desktop-navigation {
-            gap: 19px;
+            gap: 12px;
           }
 
           .desktop-nav-link,
           .desktop-nav-button {
-            font-size: 13px;
+            font-size: 12px;
           }
         }
 

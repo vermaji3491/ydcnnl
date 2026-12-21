@@ -31,7 +31,7 @@ import { useState } from "react";
 
   Required images:
     public/images/Cyaduvanshilogo.avif
-    public/images/campus3.avif
+    public/images/campus.avif
     public/images/handon.avif
 */
 
@@ -906,7 +906,7 @@ export default function AboutSociety() {
           inset: 0;
           background:
             linear-gradient(rgba(5,43,88,.90), rgba(5,43,88,.94)),
-            url("/images/campus3.avif") center / cover;
+            url("/images/campus.avif") center / cover;
           opacity: .72;
         }
 

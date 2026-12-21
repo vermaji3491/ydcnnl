@@ -4,6 +4,7 @@ const upload = require("../middleware/upload");
 const { deleteRow, getRow, insertRow, selectRows } = require("../lib/database");
 const { getSignedFileUrl, removeStoredFile, uploadFile } = require("../lib/storage");
 const { normalizeAdmission, validateAdmission } = require("../lib/admission");
+const { syncSubmissionToGoogleSheets } = require("../lib/submissionSheetSync");
 
 async function withSignedDocument(admission) {
   if (admission?.document?.bucket && admission.document.storagePath) {
@@ -30,10 +31,12 @@ router.post("/", upload.single("document"), async (req, res) => {
 
   try {
     const savedAdmission = await insertRow("admissions", admission);
+    const sheetSync = await syncSubmissionToGoogleSheets("admissions", savedAdmission);
     return res.status(201).json({
       success: true,
       message: "Admission form submitted successfully!",
       admission: savedAdmission,
+      sheetSync,
     });
   } catch (error) {
     if (document) await removeStoredFile(document);

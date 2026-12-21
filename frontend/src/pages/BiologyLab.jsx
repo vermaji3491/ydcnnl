@@ -45,7 +45,7 @@ const images = {
   hero: "/images/labs/biology/DSC_1282.avif",
   lab: "/images/labs/biology/DSC_1283.avif",
   student1: "/images/labs/biology/DSC_1284.avif",
-  student2: "/images/labs/biology/DSC_1285.avif",
+  student2: "/images/labs/biology/DSC_1290.avif",
   student3: "/images/labs/biology/DSC_1286.avif",
   student4: "/images/labs/biology/DSC_1287.avif",
   microscope: "/images/labs/biology/DSC_1288.avif",
@@ -1491,7 +1491,7 @@ const BiologyLab = () => {
           align-items: center;
           overflow: hidden;
           background:
-            url("/images/biology/biology-hero.avif")
+            url("/images/labs/biology/DSC_1282.avif")
             center / cover no-repeat;
         }
 

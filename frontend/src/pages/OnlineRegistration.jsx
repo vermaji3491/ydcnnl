@@ -1,5 +1,17 @@
 import React, { useState } from "react";
 import { apiFetch } from "../lib/api";
+import { getGoogleSheetsSyncWarning } from "../lib/googleSheetsFeedback";
+import FormFieldError from "../components/FormFieldError";
+import {
+  getFieldValidationClass,
+  getTodayDateInputValue,
+  normalizeEmail,
+  normalizePersonName,
+  preventNonDigitInput,
+  preventNonDigitPaste,
+  validateAdmissionField,
+  validateAdmissionForm,
+} from "../lib/formValidation";
 
 export default function OnlineRegistration() {
   const [formData, setFormData] = useState({
@@ -24,12 +36,41 @@ export default function OnlineRegistration() {
   const [documentFile, setDocumentFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    const nextValue = type === "checkbox" ? checked : value;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: nextValue,
+    }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateAdmissionField(name, nextValue),
+    }));
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    if (!Object.hasOwn(formData, name)) return;
+    const nextValue = [
+      "studentName",
+      "fatherName",
+      "motherName",
+    ].includes(name)
+      ? normalizePersonName(value)
+      : name === "email"
+        ? normalizeEmail(value)
+        : value;
+
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateAdmissionField(name, nextValue),
     }));
   };
 
@@ -42,8 +83,12 @@ export default function OnlineRegistration() {
     e.preventDefault();
     setMessage({ type: "", text: "" });
 
-    if (!formData.declaration) {
-      setMessage({ type: "error", text: "Please accept the declaration before submitting." });
+    const formErrors = validateAdmissionForm(formData);
+    setErrors(formErrors);
+    setTouched(
+      Object.fromEntries(Object.keys(formData).map((field) => [field, true]))
+    );
+    if (Object.keys(formErrors).length) {
       return;
     }
 
@@ -69,9 +114,14 @@ export default function OnlineRegistration() {
         body: data,
       });
 
+      const sheetWarning = getGoogleSheetsSyncWarning(
+        result.sheetSync,
+        "admission form"
+      );
       setMessage({
         type: "success",
         text: `${result.message || "Admission form submitted successfully!"}${result.admission?._id ? ` Reference ID: ${result.admission._id}.` : ""}`,
+        sheetWarning,
       });
 
       setFormData({
@@ -92,6 +142,8 @@ export default function OnlineRegistration() {
         passingYear: "",
         declaration: false,
       });
+      setErrors({});
+      setTouched({});
       setDocumentFile(null);
 
       const fileInput = document.getElementById("admission-document");
@@ -199,7 +251,12 @@ export default function OnlineRegistration() {
 
             <div className="orange-rule"></div>
 
-            <form onSubmit={handleSubmit} encType="multipart/form-data">
+            <form
+              onSubmit={handleSubmit}
+              onBlurCapture={handleBlur}
+              noValidate
+              encType="multipart/form-data"
+            >
 
               {/* PERSONAL DETAILS */}
               <h3 className="form-section-title">
@@ -209,79 +266,119 @@ export default function OnlineRegistration() {
               <div className="form-grid">
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-student-name">
                     Full Name <span>*</span>
                   </label>
                   <input
+                      id="admission-student-name"
                       type="text"
                       name="studentName"
                       value={formData.studentName}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.studentName)}
+                      aria-describedby={errors.studentName ? "studentName-error" : undefined}
+                      className={getFieldValidationClass(errors.studentName, touched.studentName, formData.studentName)}
                       placeholder="Enter your full name"
                     required
                   />
+                  <FormFieldError id="studentName-error" message={errors.studentName} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-father-name">
                     Father's Name <span>*</span>
                   </label>
                   <input
+                      id="admission-father-name"
                       type="text"
                       name="fatherName"
                       value={formData.fatherName}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.fatherName)}
+                      aria-describedby={errors.fatherName ? "fatherName-error" : undefined}
+                      className={getFieldValidationClass(errors.fatherName, touched.fatherName, formData.fatherName)}
                       placeholder="Enter father's name"
                     required
                   />
+                  <FormFieldError id="fatherName-error" message={errors.fatherName} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-mother-name">
                     Mother's Name <span>*</span>
                   </label>
                   <input
+                      id="admission-mother-name"
                       type="text"
                       name="motherName"
                       value={formData.motherName}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.motherName)}
+                      aria-describedby={errors.motherName ? "motherName-error" : undefined}
+                      className={getFieldValidationClass(errors.motherName, touched.motherName, formData.motherName)}
                       placeholder="Enter mother's name"
                     required
                   />
+                  <FormFieldError id="motherName-error" message={errors.motherName} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-dob">
                     Date of Birth <span>*</span>
                   </label>
                   <input
+                      id="admission-dob"
                       type="date"
                       name="dob"
                       value={formData.dob}
                       onChange={handleChange}
+                      max={getTodayDateInputValue()}
+                      aria-invalid={Boolean(errors.dob)}
+                      aria-describedby={errors.dob ? "dob-error" : undefined}
+                      className={getFieldValidationClass(errors.dob, touched.dob, formData.dob)}
                       required
                     />
+                  <FormFieldError id="dob-error" message={errors.dob} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-gender">
                     Gender <span>*</span>
                   </label>
 
-                  <select name="gender" value={formData.gender} onChange={handleChange} required>
+                  <select
+                    id="admission-gender"
+                    name="gender"
+                    value={formData.gender}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.gender)}
+                    aria-describedby={errors.gender ? "gender-error" : undefined}
+                    className={getFieldValidationClass(errors.gender, touched.gender, formData.gender)}
+                    required
+                  >
                     <option value="">Select gender</option>
                     <option>Male</option>
                     <option>Female</option>
                     <option>Other</option>
                   </select>
+                  <FormFieldError id="gender-error" message={errors.gender} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-category">
                     Category <span>*</span>
                   </label>
 
-                  <select name="category" value={formData.category} onChange={handleChange} required>
+                  <select
+                    id="admission-category"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.category)}
+                    aria-describedby={errors.category ? "category-error" : undefined}
+                    className={getFieldValidationClass(errors.category, touched.category, formData.category)}
+                    required
+                  >
                     <option value="">Select category</option>
                     <option>General</option>
                     <option>SC</option>
@@ -289,6 +386,7 @@ export default function OnlineRegistration() {
                     <option>OBC</option>
                     <option>Other</option>
                   </select>
+                  <FormFieldError id="category-error" message={errors.category} />
                 </div>
 
               </div>
@@ -302,43 +400,64 @@ export default function OnlineRegistration() {
               <div className="form-grid">
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-mobile">
                     Mobile Number <span>*</span>
                   </label>
 
                   <input
+                      id="admission-mobile"
                       type="tel"
                       name="mobile"
                       value={formData.mobile}
                       onChange={handleChange}
-                      pattern="[0-9]{10}"
-                      maxLength="10"
+                      onBeforeInput={(event) => preventNonDigitInput(event, (error) => setErrors((prev) => ({ ...prev, mobile: error })))}
+                      onPaste={(event) => preventNonDigitPaste(event, (error) => setErrors((prev) => ({ ...prev, mobile: error })))}
+                      inputMode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      aria-invalid={Boolean(errors.mobile)}
+                      aria-describedby={errors.mobile ? "mobile-error" : undefined}
+                      className={getFieldValidationClass(errors.mobile, touched.mobile, formData.mobile)}
                       placeholder="Enter mobile number"
                     required
                   />
+                  <FormFieldError id="mobile-error" message={errors.mobile} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-email">
                     Email Address <span>*</span>
                   </label>
 
                   <input
+                      id="admission-email"
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      className={getFieldValidationClass(errors.email, touched.email, formData.email)}
                       placeholder="Enter email address"
                     required
                   />
+                  <FormFieldError id="email-error" message={errors.email} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-state">
                     State <span>*</span>
                   </label>
 
-                  <select name="state" value={formData.state} onChange={handleChange} required>
+                  <select
+                    id="admission-state"
+                    name="state"
+                    value={formData.state}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.state)}
+                    aria-describedby={errors.state ? "state-error" : undefined}
+                    className={getFieldValidationClass(errors.state, touched.state, formData.state)}
+                    required
+                  >
                     <option value="">Select state</option>
                     <option>Haryana</option>
                     <option>Delhi</option>
@@ -347,39 +466,50 @@ export default function OnlineRegistration() {
                     <option>Uttar Pradesh</option>
                     <option>Other</option>
                   </select>
+                  <FormFieldError id="state-error" message={errors.state} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-city">
                     City <span>*</span>
                   </label>
 
                   <input
+                      id="admission-city"
                       type="text"
                       name="city"
                       value={formData.city}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.city)}
+                      aria-describedby={errors.city ? "city-error" : undefined}
+                      className={getFieldValidationClass(errors.city, touched.city, formData.city)}
                       placeholder="Enter city"
                     required
                   />
+                  <FormFieldError id="city-error" message={errors.city} />
                 </div>
 
               </div>
 
 
               <div className="form-group full">
-                <label>
+                <label htmlFor="admission-address">
                   Address <span>*</span>
                 </label>
 
                 <textarea
+                  id="admission-address"
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
+                  aria-invalid={Boolean(errors.address)}
+                  aria-describedby={errors.address ? "address-error" : undefined}
+                  className={getFieldValidationClass(errors.address, touched.address, formData.address)}
                   rows="4"
                   placeholder="Enter your complete address"
                   required
                 ></textarea>
+                <FormFieldError id="address-error" message={errors.address} />
               </div>
 
 
@@ -391,11 +521,20 @@ export default function OnlineRegistration() {
               <div className="form-grid">
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-course">
                     Course <span>*</span>
                   </label>
 
-                  <select name="course" value={formData.course} onChange={handleChange} required>
+                  <select
+                    id="admission-course"
+                    name="course"
+                    value={formData.course}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.course)}
+                    aria-describedby={errors.course ? "course-error" : undefined}
+                    className={getFieldValidationClass(errors.course, touched.course, formData.course)}
+                    required
+                  >
                     <option value="">Select course</option>
                     <option>B.A.</option>
                     <option>B.Com.</option>
@@ -403,49 +542,70 @@ export default function OnlineRegistration() {
                     <option>BCA</option>
                     <option>Other</option>
                   </select>
+                  <FormFieldError id="course-error" message={errors.course} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-academic-year">
                     Academic Year <span>*</span>
                   </label>
 
-                  <select name="academicYear" value={formData.academicYear} onChange={handleChange} required>
+                  <select
+                    id="admission-academic-year"
+                    name="academicYear"
+                    value={formData.academicYear}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.academicYear)}
+                    aria-describedby={errors.academicYear ? "academicYear-error" : undefined}
+                    className={getFieldValidationClass(errors.academicYear, touched.academicYear, formData.academicYear)}
+                    required
+                  >
                     <option value="">Select academic year</option>
                     <option>2026-27</option>
                     <option>2025-26</option>
                   </select>
+                  <FormFieldError id="academicYear-error" message={errors.academicYear} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-last-qualification">
                     Last Qualification <span>*</span>
                   </label>
 
                   <input
+                      id="admission-last-qualification"
                       type="text"
                       name="lastQualification"
                       value={formData.lastQualification}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.lastQualification)}
+                      aria-describedby={errors.lastQualification ? "lastQualification-error" : undefined}
+                      className={getFieldValidationClass(errors.lastQualification, touched.lastQualification, formData.lastQualification)}
                       placeholder="e.g. 12th / Diploma"
                     required
                   />
+                  <FormFieldError id="lastQualification-error" message={errors.lastQualification} />
                 </div>
 
                 <div className="form-group">
-                  <label>
+                  <label htmlFor="admission-passing-year">
                     Passing Year <span>*</span>
                   </label>
 
                   <input
+                      id="admission-passing-year"
                       type="number"
                       name="passingYear"
                       value={formData.passingYear}
                       onChange={handleChange}
                       min="2000"
+                      aria-invalid={Boolean(errors.passingYear)}
+                      aria-describedby={errors.passingYear ? "passingYear-error" : undefined}
+                      className={getFieldValidationClass(errors.passingYear, touched.passingYear, formData.passingYear)}
                       placeholder="Enter passing year"
                     required
                   />
+                  <FormFieldError id="passingYear-error" message={errors.passingYear} />
                 </div>
 
               </div>
@@ -457,7 +617,7 @@ export default function OnlineRegistration() {
               </h3>
 
               <div className="form-group full">
-                <label>
+                <label htmlFor="admission-document">
                   Upload Documents
                 </label>
 
@@ -465,7 +625,7 @@ export default function OnlineRegistration() {
                   id="admission-document"
                   type="file"
                   name="document"
-                  accept=".pdf,.avif,.avif,.avif"
+                  accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
                   onChange={handleFileChange}
                 />
 
@@ -484,6 +644,8 @@ export default function OnlineRegistration() {
                     name="declaration"
                     checked={formData.declaration}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.declaration)}
+                    aria-describedby={errors.declaration ? "declaration-error" : undefined}
                     required
                   />
 
@@ -492,6 +654,7 @@ export default function OnlineRegistration() {
                     correct and complete to the best of my knowledge.
                   </span>
                 </label>
+                <FormFieldError id="declaration-error" message={errors.declaration} />
 
               </div>
 
@@ -638,7 +801,14 @@ export default function OnlineRegistration() {
           >
             <div className="success-mark" aria-hidden="true">&#10003;</div>
             <h2 id="registration-success-title">Registration submitted</h2>
-            <p>{message.text} Your form is ready for a new registration.</p>
+            <p>{message.text}</p>
+            {message.sheetWarning ? (
+              <p role="alert" style={{ color: "#9a3412" }}>
+                {message.sheetWarning}
+              </p>
+            ) : (
+              <p>Your form is ready for a new registration.</p>
+            )}
           </section>
         </div>
       )}

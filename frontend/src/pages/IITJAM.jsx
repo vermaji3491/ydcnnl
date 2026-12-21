@@ -987,7 +987,7 @@ function IITJAM() {
               transparent,
               rgba(0,0,0,0.15)
             ),
-            url("/images/campus2.avif") center/cover;
+            url("/images/collegecampus.avif") center/cover;
           opacity: 0.55;
         }
 

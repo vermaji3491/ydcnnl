@@ -137,7 +137,7 @@ const programs = [
     eligibility: "Relevant engineering degree",
     subjects: "Advanced engineering, technology and research",
     image:
-      "https://images.unsplash.com/photo-1581092918484-8313b9b4d7d8?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85",
   },
   {
     name: "MBA",

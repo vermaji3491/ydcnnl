@@ -20,7 +20,7 @@ import {
 const ConferenceWorkshop = () => {
   const events = [
     {
-      image: "/images/latex.avif",
+      image: "/images/latex1.avif",
       title: "LaTeX Workshop",
       type: "Ongoing",
       description:
@@ -32,7 +32,7 @@ const ConferenceWorkshop = () => {
       featured: true,
     },
     {
-      image: "/images/workshop-2.avif",
+      image: "/images/latex2.avif",
       title: "Upcoming Workshop",
       description:
         "Skill-oriented workshops designed to provide students with practical knowledge and exposure to emerging academic and professional areas.",

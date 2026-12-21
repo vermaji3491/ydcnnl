@@ -174,7 +174,7 @@ export default function NSSManagement() {
                   value={formData.image_url}
                   onChange={(event) => setFormData((current) => ({ ...current, image_url: event.target.value }))}
                   className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                  placeholder="/images/nss/activity.avif"
+                  placeholder="Enter an activity image URL"
                 />
               </div>
             </div>

@@ -19,7 +19,7 @@ const sportsAchievements = [
     achievement: "Gold Medal - State Championship",
     year: "2026",
     position: "1st",
-    image: "/images/sports/priya-sharma.avif",
+    image: "/images/placeholder-person.svg",
   },
   {
     name: "Rahul Verma",
@@ -27,7 +27,7 @@ const sportsAchievements = [
     achievement: "Best Batsman - Inter College",
     year: "2025",
     position: "2nd",
-    image: "/images/sports/rahul-verma.avif",
+    image: "/images/placeholder-person.svg",
   },
   {
     name: "Sneha Patel",
@@ -35,7 +35,7 @@ const sportsAchievements = [
     achievement: "Bronze Medal - University Level",
     year: "2024",
     position: "3rd",
-    image: "/images/sports/sneha-patel.avif",
+    image: "/images/placeholder-person.svg",
   },
   {
     name: "Aman Kumar",
@@ -43,7 +43,7 @@ const sportsAchievements = [
     achievement: "Gold Medal - State Level",
     year: "2023",
     position: "1st",
-    image: "/images/sports/aman-kumar.avif",
+    image: "/images/placeholder-person.svg",
   },
 ];
 
@@ -157,7 +157,7 @@ export default function AchievementsSports() {
               rgba(5, 47, 105, 0.72) 58%,
               rgba(5, 47, 105, 0.18) 100%
             ),
-            url("/images/sports/sports-hero.avif") center / cover
+            url("/images/gallery/sports/DSC_0248.avif") center / cover
               no-repeat;
         }
 
@@ -607,7 +607,7 @@ export default function AchievementsSports() {
               rgba(3,35,79,.98),
               rgba(3,53,104,.88)
             ),
-            url("/images/sports/sports-banner.avif") center / cover;
+            url("/images/gallery/sports/DSC_0249.avif") center / cover;
           color: white;
           display: flex;
           align-items: center;
@@ -1047,7 +1047,7 @@ export default function AchievementsSports() {
 
                   <img
                     src={student.image}
-                    alt={student.name}
+                    alt="Student portrait unavailable"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}

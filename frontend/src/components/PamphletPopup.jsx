@@ -38,7 +38,7 @@ const pamphlets = [
 ];
 
 export default function PamphletPopup() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const activePamphlet = pamphlets[activeIndex];

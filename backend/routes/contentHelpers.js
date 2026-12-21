@@ -1,3 +1,5 @@
+const { normalizeEmail, normalizePersonName } = require("../lib/validation");
+
 function dateOnly(value) {
 	return value ? new Date(value).toISOString().slice(0, 10) : "";
 }
@@ -29,9 +31,11 @@ function normalizeRecruitmentPayload(payload = {}, files = []) {
 
 		const stringValue = String(value).trim();
 		normalized[field] =
-			field === "email" && stringValue
-				? stringValue.toLowerCase()
-				: stringValue;
+			field === "email"
+				? normalizeEmail(stringValue)
+				: field === "name"
+					? normalizePersonName(stringValue)
+					: stringValue;
 	});
 
 	normalized.declaration =

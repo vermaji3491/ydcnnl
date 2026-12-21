@@ -14,6 +14,13 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../lib/api";
+import FormFieldError from "../components/FormFieldError";
+import {
+  getFieldValidationClass,
+  normalizeEmail,
+  validateEmail,
+  validateRequired,
+} from "../lib/formValidation";
 
 function Feature({ icon, title, subtitle }) {
   return (
@@ -36,10 +43,23 @@ const AdminLogin = () => {
   const [rememberMe, setRememberMe] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [usernameError, setUsernameError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [usernameTouched, setUsernameTouched] = useState(false);
+  const [passwordTouched, setPasswordTouched] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+
+    const emailError = validateEmail(username, { label: "Email" });
+    const requiredPasswordError = validateRequired(password, "Password");
+    setUsernameError(emailError);
+    setPasswordError(requiredPasswordError);
+    setUsernameTouched(true);
+    setPasswordTouched(true);
+    if (emailError || requiredPasswordError) return;
+
     setSubmitting(true);
 
     try {
@@ -216,7 +236,7 @@ const AdminLogin = () => {
               </div>
 
               {/* Form */}
-              <form onSubmit={handleLogin}>
+              <form onSubmit={handleLogin} noValidate>
 
                 {error && (
                   <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
@@ -226,7 +246,7 @@ const AdminLogin = () => {
 
                 {/* Username */}
                 <div className="mb-5">
-                  <label className="block text-sm font-semibold text-[#123d72] mb-2">
+                  <label htmlFor="admin-username" className="block text-sm font-semibold text-[#123d72] mb-2">
                     Username / Email ID
                   </label>
 
@@ -237,19 +257,33 @@ const AdminLogin = () => {
                     />
 
                     <input
+                      id="admin-username"
                       type="email"
                       value={username}
-                      onChange={(e) => setUsername(e.target.value)}
+                      aria-invalid={Boolean(usernameError)}
+                      aria-describedby={usernameError ? "admin-username-error" : undefined}
+                      className={`w-full h-16 pl-14 pr-5 rounded-xl border border-blue-200 outline-none text-[#082d65] placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition ${getFieldValidationClass(usernameError, usernameTouched, username)}`}
+                      onChange={(e) => {
+                        setUsername(e.target.value);
+                        setUsernameTouched(true);
+                        setUsernameError(validateEmail(e.target.value, { label: "Email" }));
+                      }}
+                      onBlur={() => {
+                        const normalizedEmail = normalizeEmail(username);
+                        setUsername(normalizedEmail);
+                        setUsernameTouched(true);
+                        setUsernameError(validateEmail(normalizedEmail, { label: "Email" }));
+                      }}
                       placeholder="Username / Email ID"
                       required
-                      className="w-full h-16 pl-14 pr-5 rounded-xl border border-blue-200 outline-none text-[#082d65] placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition"
                     />
                   </div>
+                  <FormFieldError id="admin-username-error" message={usernameError} />
                 </div>
 
                 {/* Password */}
                 <div className="mb-5">
-                  <label className="block text-sm font-semibold text-[#123d72] mb-2">
+                  <label htmlFor="admin-password" className="block text-sm font-semibold text-[#123d72] mb-2">
                     Password
                   </label>
 
@@ -260,12 +294,19 @@ const AdminLogin = () => {
                     />
 
                     <input
+                      id="admin-password"
                       type={showPassword ? "text" : "password"}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      aria-invalid={Boolean(passwordError)}
+                      aria-describedby={passwordError ? "admin-password-error" : undefined}
+                      className={`w-full h-16 pl-14 pr-14 rounded-xl border border-blue-200 outline-none text-[#082d65] placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition ${getFieldValidationClass(passwordError, passwordTouched, password)}`}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setPasswordTouched(true);
+                        setPasswordError(validateRequired(e.target.value, "Password"));
+                      }}
                       placeholder="Password"
                       required
-                      className="w-full h-16 pl-14 pr-14 rounded-xl border border-blue-200 outline-none text-[#082d65] placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition"
                     />
 
                     <button
@@ -280,6 +321,7 @@ const AdminLogin = () => {
                       )}
                     </button>
                   </div>
+                  <FormFieldError id="admin-password-error" message={passwordError} />
                 </div>
 
                 {/* Remember / Forgot */}

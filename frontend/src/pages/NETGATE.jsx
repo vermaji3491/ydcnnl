@@ -1328,7 +1328,7 @@ export default function NETGATE() {
               rgba(2, 31, 70, 0.99),
               rgba(3, 43, 91, 0.9)
             ),
-            url("/images/campus2.avif") right center / cover no-repeat;
+            url("/images/collegecampus.avif") right center / cover no-repeat;
         }
 
         .ng-cta-content {

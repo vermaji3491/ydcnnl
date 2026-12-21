@@ -23,14 +23,14 @@ const guestVisits = [
     highlights: ["Welcome and formal introduction", "Guest address and career journey", "Student interaction and Q&A", "Leadership and public-service discussion", "Motivational guidance", "Felicitation and token of gratitude"],
     outcomes: ["Students received practical career guidance.", "Students interacted directly with an experienced public servant.", "The session encouraged disciplined and socially responsible thinking.", "Students were encouraged to connect education with real-world impact."],
     images: [
-      "/images/guest-visits/ias-visit/hero.avif",
-      "/images/guest-visits/ias-visit/photo-01.avif",
-      "/images/guest-visits/ias-visit/photo-02.avif",
-      "/images/guest-visits/ias-visit/photo-03.avif",
-      "/images/guest-visits/ias-visit/photo-04.avif",
-      "/images/guest-visits/ias-visit/photo-05.avif",
-      "/images/guest-visits/ias-visit/photo-06.avif",
-      "/images/guest-visits/ias-visit/photo-07.avif"
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg"
     ]
   },
   {
@@ -52,12 +52,12 @@ const guestVisits = [
     highlights: ["Guest introduction", "Expert talk", "Interactive student session", "Career discussion", "Open Q&A", "Formal vote of thanks"],
     outcomes: ["Better awareness of career pathways.", "Practical understanding of professional expectations.", "Student questions answered through direct interaction."],
     images: [
-      "/images/guest-visits/academic-demo/hero.avif",
-      "/images/guest-visits/academic-demo/photo-01.avif",
-      "/images/guest-visits/academic-demo/photo-02.avif",
-      "/images/guest-visits/academic-demo/photo-03.avif",
-      "/images/guest-visits/academic-demo/photo-04.avif",
-      "/images/guest-visits/academic-demo/photo-05.avif"
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg",
+      "/images/placeholder-photo.svg"
     ]
   }
 ];
@@ -108,7 +108,7 @@ export default function Events() {
       </section>
 
       <section className="g-feature-wrap"><div className="g-container"><div className="g-feature">
-        <article className="g-card g-guest"><div className="g-guest-photo"><img src={selected.images[0]} alt={selected.guestName}/></div><div><div className="g-label">About the Guest</div><h2 className="g-title">{selected.guestName}</h2><p className="g-designation">{selected.designation}</p><p className="g-muted">{selected.aboutGuest}</p><div className="g-quote"><MessageCircle size={20}/><br/>“{selected.guestMessage}”</div></div></article>
+        <article className="g-card g-guest"><div className="g-guest-photo"><img src={selected.images[0]} alt="Event photo unavailable"/></div><div><div className="g-label">About the Guest</div><h2 className="g-title">{selected.guestName}</h2><p className="g-designation">{selected.designation}</p><p className="g-muted">{selected.aboutGuest}</p><div className="g-quote"><MessageCircle size={20}/><br/>“{selected.guestMessage}”</div></div></article>
         <aside className="g-card g-highlights"><h3>Key Highlights of the Session</h3><div className="g-list">{selected.highlights.map((item,i)=><div className="g-list-item" key={item}>{i%2?<GraduationCap/>:<Sparkles/>}<span>{item}</span></div>)}</div></aside>
       </div></div></section>
 
@@ -119,13 +119,13 @@ export default function Events() {
 
       <section className="g-section"><div className="g-container"><div className="g-section-head"><div><div className="g-label">Student Impact</div><h2 className="g-title">What Students Took Away</h2></div></div><div className="g-story"><article className="g-story-card"><h3>Key Learnings</h3><div className="g-list">{selected.outcomes.map(x=><div className="g-list-item" key={x}><Trophy/><span>{x}</span></div>)}</div></article><article className="g-story-card"><h3>Guest's Message</h3><div className="g-quote"><MessageCircle size={24}/><br/>“{selected.guestMessage}”</div><p className="g-muted" style={{marginTop:18}}>Use this area for a verified statement from the guest. Keep official quotations exact.</p></article></div></div></section>
 
-      <section className="g-section g-soft"><div className="g-container"><div className="g-section-head"><div><div className="g-label">College Event Archive</div><h2 className="g-title">Events & Special Programmes</h2></div><p>Each visit can become its own visual story with photographs, guest introduction, programme highlights, student interaction and outcomes.</p></div><div className="g-tools"><div className="g-search"><Search size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search guest, programme or year..."/></div><div className="g-filter">{["All","Special Guest Visit","Academic Interaction"].map(x=><button type="button" key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div><div className="g-events">{filtered.map(v=><article className="g-event" key={v.id}><div className="g-event-img"><img src={v.images[0]} alt={v.title}/><span className="g-badge">{v.category}</span><button type="button" className="g-gallery-pill" onClick={()=>openGallery(v,0)}><Camera size={14}/> {v.images.length} Photos</button></div><div className="g-event-body"><div className="g-date">{v.date}</div><h3>{v.title}</h3><p>{v.shortIntro}</p><div className="g-event-foot"><span className="g-small">{v.guestName}</span><button type="button" className="g-button" onClick={()=>openVisit(v)}>View Visit <ArrowRight size={15}/></button></div></div></article>)}</div></div></section>
+      <section className="g-section g-soft"><div className="g-container"><div className="g-section-head"><div><div className="g-label">College Event Archive</div><h2 className="g-title">Events & Special Programmes</h2></div><p>Each visit can become its own visual story with photographs, guest introduction, programme highlights, student interaction and outcomes.</p></div><div className="g-tools"><div className="g-search"><Search size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search guest, programme or year..."/></div><div className="g-filter">{["All","Special Guest Visit","Academic Interaction"].map(x=><button type="button" key={x} className={filter===x?"active":""} onClick={()=>setFilter(x)}>{x}</button>)}</div></div><div className="g-events">{filtered.map(v=><article className="g-event" key={v.id}><div className="g-event-img"><img src={v.images[0]} alt="Event photo unavailable"/><span className="g-badge">{v.category}</span><button type="button" className="g-gallery-pill" onClick={()=>openGallery(v,0)}><Camera size={14}/> {v.images.length} Photos</button></div><div className="g-event-body"><div className="g-date">{v.date}</div><h3>{v.title}</h3><p>{v.shortIntro}</p><div className="g-event-foot"><span className="g-small">{v.guestName}</span><button type="button" className="g-button" onClick={()=>openVisit(v)}>View Visit <ArrowRight size={15}/></button></div></div></article>)}</div></div></section>
 
-      <section className="g-section"><div className="g-container"><div className="g-section-head"><div><div className="g-label">Photo Gallery</div><h2 className="g-title">Glimpses of the Visit</h2></div><p>Upload real photographs from the event and let visitors explore the welcome, address, student interaction, felicitation and group moments.</p></div><div className="g-gallery-grid">{selected.images.slice(0,7).map((img,i)=><button type="button" className="g-photo" key={img} onClick={()=>openGallery(selected,i)}><img src={img} alt={`Visit moment ${i+1}`}/><span>{i===0?"Featured moment":`Visit photograph ${i+1}`}</span></button>)}</div></div></section>
+      <section className="g-section"><div className="g-container"><div className="g-section-head"><div><div className="g-label">Photo Gallery</div><h2 className="g-title">Glimpses of the Visit</h2></div><p>Upload real photographs from the event and let visitors explore the welcome, address, student interaction, felicitation and group moments.</p></div><div className="g-gallery-grid">{selected.images.slice(0,7).map((img,i)=><button type="button" className="g-photo" key={img} onClick={()=>openGallery(selected,i)}>      <img src={img} alt="Event photo unavailable"/><span>{i===0?"Featured moment":`Visit photograph ${i+1}`}</span></button>)}</div></div></section>
 
       <section className="g-legacy"><GraduationCap size={34}/><h2>Great visits don't just create memories,<br/><span>they create direction.</span></h2><p>Yaduvanshi Degree College — creating opportunities for students to learn directly from people making an impact in society, academia, administration and industry.</p><Link to="/courses" className="g-primary">Explore Our Programs <ArrowRight size={16}/></Link></section>
 
-      {galleryOpen && selected && <div className="g-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setGalleryOpen(false)}}><div className="g-modal-box"><div className="g-modal-top"><strong>{selected.guestName}</strong><button className="g-close" type="button" onClick={()=>setGalleryOpen(false)}><X size={20}/></button></div><div className="g-main-photo"><img src={selected.images[photo]} alt="Guest visit"/><button className="g-arrow g-left" type="button" onClick={prev}><ChevronLeft/></button><button className="g-arrow g-right" type="button" onClick={next}><ChevronRight/></button></div><div className="g-modal-info"><h3>{selected.title}</h3><p>{selected.date} · {selected.location}</p></div><div className="g-thumbs">{selected.images.map((img,i)=><button type="button" key={img} className={`g-thumb ${i===photo?"active":""}`} onClick={()=>openGallery(selected,i)}><img src={img} alt={`Thumbnail ${i+1}`}/></button>)}</div></div></div>}
+      {galleryOpen && selected && <div className="g-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setGalleryOpen(false)}}><div className="g-modal-box"><div className="g-modal-top"><strong>{selected.guestName}</strong><button className="g-close" type="button" onClick={()=>setGalleryOpen(false)}><X size={20}/></button></div><div className="g-main-photo"><img src={selected.images[photo]} alt="Event photo unavailable"/><button className="g-arrow g-left" type="button" onClick={prev}><ChevronLeft/></button><button className="g-arrow g-right" type="button" onClick={next}><ChevronRight/></button></div><div className="g-modal-info"><h3>{selected.title}</h3><p>{selected.date} · {selected.location}</p></div><div className="g-thumbs">{selected.images.map((img,i)=><button type="button" key={`${img}-${i}`} className={`g-thumb ${i===photo?"active":""}`} onClick={()=>openGallery(selected,i)}><img src={img} alt="Event photo unavailable"/></button>)}</div></div></div>}
     </main>
   );
 }

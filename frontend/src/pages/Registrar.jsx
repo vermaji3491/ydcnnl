@@ -43,7 +43,7 @@ export default function Registrar() {
           inset: 0;
           background:
             linear-gradient(90deg, rgba(2,25,60,.98) 0%, rgba(3,31,72,.94) 38%, rgba(4,31,72,.58) 58%, rgba(4,31,72,.06) 100%),
-            url("/images/founder-campus.avif") center right / cover no-repeat;
+            url("/images/campus.avif") center right / cover no-repeat;
         }
 
         .founder-hero-content {
@@ -407,8 +407,8 @@ export default function Registrar() {
             <div className="founder-photo-wrap">
               <img
                 className="founder-photo"
-                src={`${IMAGE}/founder-Registrar.avif`}
-                alt="Shri Rao Bahadur Singh, Registrar"
+                src={`${IMAGE}/placeholder-person.svg`}
+                alt="Portrait unavailable"
               />
               <div className="founder-dots" aria-hidden="true" />
             </div>

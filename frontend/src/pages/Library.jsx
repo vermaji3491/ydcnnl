@@ -24,33 +24,15 @@ import {
   Smartphone,
 } from "lucide-react";
 
-/* =========================================================
-   LIBRARY PAGE
-   Yaduvanshi Degree College
-   Route:
-   /facilities/library
-
-   Suggested images:
-   public/images/library/
-   ├── library-hero.avif
-   ├── library-main.avif
-   ├── library-reading.avif
-   ├── library-digital.avif
-   ├── library-books.avif
-   ├── library-students.avif
-   ├── library-study.avif
-   └── library-section.avif
-========================================================= */
-
 const libraryImages = {
-  hero: "/images/library/library-hero.avif",
-  main: "/images/library/library-main.avif",
-  reading: "/images/library/library-reading.avif",
-  digital: "/images/library/library-digital.avif",
-  books: "/images/library/library-books.avif",
-  students: "/images/library/library-students.avif",
-  study: "/images/library/library-study.avif",
-  section: "/images/library/library-section.avif",
+  hero: "/images/placeholder-photo.svg",
+  main: "/images/placeholder-photo.svg",
+  reading: "/images/placeholder-photo.svg",
+  digital: "/images/placeholder-photo.svg",
+  books: "/images/placeholder-photo.svg",
+  students: "/images/placeholder-photo.svg",
+  study: "/images/placeholder-photo.svg",
+  section: "/images/placeholder-photo.svg",
 };
 
 /* =========================================================
@@ -353,7 +335,7 @@ const Library = () => {
         <div className="library-hero-image">
           <img
             src={libraryImages.hero}
-            alt="Yaduvanshi Degree College Library"
+            alt="Library photo unavailable"
           />
 
           <div className="library-image-label">
@@ -810,7 +792,7 @@ const Library = () => {
 
                     <img
                       src={item.image}
-                      alt={item.title}
+                      alt="Library photo unavailable"
                     />
 
                     <div className="gallery-caption">

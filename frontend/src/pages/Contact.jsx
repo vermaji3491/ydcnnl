@@ -11,29 +11,85 @@ import {
   Send,
 } from "lucide-react";
 import { apiFetch } from "../lib/api";
+import { getGoogleSheetsSyncWarning } from "../lib/googleSheetsFeedback";
+import FormFieldError from "../components/FormFieldError";
+import {
+  getFieldValidationClass,
+  normalizeEmail,
+  normalizePersonName,
+  preventNonDigitInput,
+  preventNonDigitPaste,
+  validateContactField,
+  validateContactForm,
+} from "../lib/formValidation";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [sheetWarning, setSheetWarning] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [fieldValues, setFieldValues] = useState({});
+
+  const handleFieldChange = (event) => {
+    const { name, value } = event.target;
+    setFieldValues((current) => ({ ...current, [name]: value }));
+    setTouched((current) => ({ ...current, [name]: true }));
+    setFieldErrors((current) => ({
+      ...current,
+      [name]: validateContactField(name, value),
+    }));
+  };
+
+  const handleFieldBlur = (event) => {
+    const field = event.target.name;
+    let value = event.target.value;
+    if (field === "name") value = normalizePersonName(value);
+    if (field === "email") value = normalizeEmail(value);
+    event.target.value = value;
+    setFieldValues((current) => ({ ...current, [field]: value }));
+    setTouched((current) => ({ ...current, [field]: true }));
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: validateContactField(field, value),
+    }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const formData = Object.fromEntries(new FormData(form).entries());
+    const rawData = Object.fromEntries(new FormData(form).entries());
+    const formData = {
+      ...rawData,
+      name: normalizePersonName(rawData.name),
+      email: normalizeEmail(rawData.email),
+    };
+    setFieldValues(formData);
 
     setError("");
+    setSheetWarning("");
     setSent(false);
+    const errors = validateContactForm(formData);
+    setFieldErrors(errors);
+    setTouched({ name: true, email: true, phone: true, message: true });
+    if (Object.keys(errors).length) return;
     setSubmitting(true);
 
     try {
-      await apiFetch("/api/contact", {
+      const result = await apiFetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
+      setSheetWarning(
+        getGoogleSheetsSyncWarning(result.sheetSync, "enquiry")
+      );
       form.reset();
+      setFieldValues({});
+      setFieldErrors({});
+      setTouched({});
       setSent(true);
     } catch (submitError) {
       setError(
@@ -944,7 +1000,13 @@ export default function Contact() {
                 </p>
               )}
 
-              <form onSubmit={submit} className="contact-form">
+              <form
+                onSubmit={submit}
+                onChangeCapture={handleFieldChange}
+                onBlurCapture={handleFieldBlur}
+                noValidate
+                className="contact-form"
+              >
                 <div className="contact-fields">
                   <div className="contact-field">
                     <label htmlFor="contact-name">Name *</label>
@@ -952,8 +1014,14 @@ export default function Contact() {
                       id="contact-name"
                       name="name"
                       required
+                      minLength={2}
+                      maxLength={80}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
+                      className={getFieldValidationClass(fieldErrors.name, touched.name, fieldValues.name)}
                       placeholder="Your full name"
                     />
+                    <FormFieldError id="contact-name-error" message={fieldErrors.name} />
                   </div>
 
                   <div className="contact-field">
@@ -963,8 +1031,12 @@ export default function Contact() {
                       name="email"
                       required
                       type="email"
-                      placeholder="you@example.com"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
+                      className={getFieldValidationClass(fieldErrors.email, touched.email, fieldValues.email)}
+                      placeholder="you@college.edu.in"
                     />
+                    <FormFieldError id="contact-email-error" message={fieldErrors.email} />
                   </div>
 
                   <div className="contact-field">
@@ -972,8 +1044,17 @@ export default function Contact() {
                     <input
                       id="contact-phone"
                       name="phone"
-                      placeholder="+91"
+                      type="tel"
+                      inputMode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      onBeforeInput={(event) => preventNonDigitInput(event, (message) => setFieldErrors((current) => ({ ...current, phone: message })))}
+                      onPaste={(event) => preventNonDigitPaste(event, (message) => setFieldErrors((current) => ({ ...current, phone: message })))}
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      aria-describedby={fieldErrors.phone ? "contact-phone-error" : undefined}
+                      className={getFieldValidationClass(fieldErrors.phone, touched.phone, fieldValues.phone)}
+                      placeholder="10-digit mobile number"
                     />
+                    <FormFieldError id="contact-phone-error" message={fieldErrors.phone} />
                   </div>
 
                   <div className="contact-field">
@@ -992,8 +1073,12 @@ export default function Contact() {
                       name="message"
                       required
                       rows="6"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
+                      className={getFieldValidationClass(fieldErrors.message, touched.message, fieldValues.message)}
                       placeholder="Write your enquiry or message..."
                     />
+                    <FormFieldError id="contact-message-error" message={fieldErrors.message} />
                   </div>
                 </div>
 
@@ -1093,8 +1178,8 @@ export default function Contact() {
             </h2>
 
             <p role="status" aria-live="polite">
-              Your enquiry has been submitted successfully. Our team can
-              review your message and get back to you.
+              {sheetWarning ||
+                "Your enquiry has been submitted successfully. Our team can review your message and get back to you."}
             </p>
 
             <button

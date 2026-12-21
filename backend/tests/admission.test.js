@@ -10,7 +10,7 @@ const validAdmission = {
   gender: "Other",
   category: "General",
   mobile: "9876543210",
-  email: " STUDENT@example.com ",
+  email: " STUDENT@college.edu.in ",
   state: "Haryana",
   city: "Narnaul",
   address: "College Road",
@@ -23,7 +23,7 @@ const validAdmission = {
 
 test("normalizes admission input and accepts valid submissions", () => {
   const admission = normalizeAdmission(validAdmission, null);
-  assert.equal(admission.email, "student@example.com");
+  assert.equal(admission.email, "student@college.edu.in");
   assert.equal(admission.passingYear, 2025);
   assert.deepEqual(validateAdmission(admission), []);
 });

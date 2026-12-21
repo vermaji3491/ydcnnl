@@ -804,7 +804,7 @@ export default function CulturalEventsAchievement() {
               rgba(3,22,52,.97),
               rgba(5,52,99,.9)
             ),
-            url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85")
+            url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85")
             center/cover;
 
           color: white;
