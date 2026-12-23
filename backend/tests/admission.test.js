@@ -25,6 +25,7 @@ test("normalizes admission input and accepts valid submissions", () => {
   const admission = normalizeAdmission(validAdmission, null);
   assert.equal(admission.email, "student@college.edu.in");
   assert.equal(admission.passingYear, 2025);
+  assert.equal(admission.declaration, true);
   assert.deepEqual(validateAdmission(admission), []);
 });
 
@@ -33,6 +34,7 @@ test("rejects invalid contact data and unaccepted declarations", () => {
     { ...validAdmission, mobile: "123", email: "not-an-email", declaration: "false" },
     null
   );
+  assert.equal(admission.declaration, false);
   const errors = validateAdmission(admission);
   assert.ok(errors.some((error) => error.includes("Mobile number")));
   assert.ok(errors.some((error) => error.includes("valid email")));

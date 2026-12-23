@@ -54,17 +54,16 @@ export default function OnlineRegistration() {
   };
 
   const handleBlur = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     if (!Object.hasOwn(formData, name)) return;
-    const nextValue = [
-      "studentName",
-      "fatherName",
-      "motherName",
-    ].includes(name)
-      ? normalizePersonName(value)
-      : name === "email"
-        ? normalizeEmail(value)
-        : value;
+    const nextValue =
+      type === "checkbox"
+        ? checked
+        : ["studentName", "fatherName", "motherName"].includes(name)
+          ? normalizePersonName(value)
+          : name === "email"
+            ? normalizeEmail(value)
+            : value;
 
     setFormData((prev) => ({ ...prev, [name]: nextValue }));
     setTouched((prev) => ({ ...prev, [name]: true }));
@@ -118,9 +117,10 @@ export default function OnlineRegistration() {
         result.sheetSync,
         "admission form"
       );
+      const admissionId = result.admission?.id || result.admission?._id;
       setMessage({
         type: "success",
-        text: `${result.message || "Admission form submitted successfully!"}${result.admission?._id ? ` Reference ID: ${result.admission._id}.` : ""}`,
+        text: `${result.message || "Admission form submitted successfully!"}${admissionId ? ` Reference ID: ${admissionId}.` : ""}`,
         sheetWarning,
       });
 
@@ -149,10 +149,15 @@ export default function OnlineRegistration() {
       const fileInput = document.getElementById("admission-document");
       if (fileInput) fileInput.value = "";
     } catch (error) {
-      console.error("Admission submission error:", error);
+      console.error("Admission submission error:", error, error.details);
+      const validationDetails = Array.isArray(error.details)
+        ? error.details.join(" ")
+        : "";
       setMessage({
         type: "error",
-        text: error.message || "Failed to submit admission form. Please try again.",
+        text: validationDetails
+          ? `${error.message} ${validationDetails}`
+          : error.message || "Failed to submit admission form. Please try again.",
       });
     } finally {
       setSubmitting(false);

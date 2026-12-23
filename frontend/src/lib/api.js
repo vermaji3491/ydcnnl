@@ -39,6 +39,9 @@ export async function apiFetch(path, options = {}) {
           : "The request could not be completed.";
       const error = new Error(message);
       error.status = response.status;
+      if (Array.isArray(result?.errors)) {
+        error.details = result.errors;
+      }
       throw error;
     }
 

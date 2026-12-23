@@ -178,7 +178,7 @@ export default function Recruitment() {
 
       <section className="contact"><div className="container contact-grid"><div><h3>Recruitment & Careers</h3><p>For recruitment-related queries, applicants may contact the college through the official communication channels.</p></div><div className="contact-item"><Mail size={18}/><p>Official recruitment email</p></div><div className="contact-item"><Phone size={18}/><p>College office / recruitment desk</p></div></div></section>
 
-      {submitted&&<div className="overlay"><div className="modal"><button className="close" onClick={()=>setSubmitted(false)} aria-label="Close"><X size={17}/></button><div className="success-icon"><CheckCircle2 size={34}/></div><h3>Application Received</h3><p role={sheetWarning ? "alert" : "status"}>{sheetWarning || "Your recruitment application has been successfully submitted and stored in the backend. A college team member will review it shortly."}</p><button className="btn btn-primary" onClick={()=>{setSubmitted(false);setForm(initialForm);setResume(null);setDocuments([])}}>Continue <ArrowRight size={16}/></button></div></div>}
+      {submitted&&<div className="overlay"><div className="modal"><button className="close" onClick={()=>setSubmitted(false)} aria-label="Close"><X size={17}/></button><div className="success-icon"><CheckCircle2 size={34}/></div><h3>Application Received</h3><p role="status" aria-live="polite">{sheetWarning || "Your recruitment application has been successfully submitted and stored in the backend. A college team member will review it shortly."}</p><button className="btn btn-primary" onClick={()=>{setSubmitted(false);setForm(initialForm);setResume(null);setDocuments([])}}>Continue <ArrowRight size={16}/></button></div></div>}
     </main>
   );
 }

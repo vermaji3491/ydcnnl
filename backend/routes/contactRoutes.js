@@ -22,7 +22,7 @@ router.post("/", async (req, res) => {
     });
   }
 
-  const contact = await insertRow("contact_messages", submission);
+  const contact = await insertRow("contacts", submission);
   const sheetSync = await syncSubmissionToGoogleSheets("contact", contact);
   res.status(201).json({
     success: true,

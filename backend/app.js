@@ -20,6 +20,7 @@ app.get("/", (_req, res) => {
 app.use("/api/admissions", require("./routes/admissionRoutes"));
 app.use("/api/recruitments", require("./routes/recruitmentRoutes"));
 app.use("/api/contact", require("./routes/contactRoutes"));
+app.use("/api/admin/google-sheets", require("./routes/googleSheetsAdminRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/achievements", require("./routes/achievementRoutes"));
 app.use("/api/notices", require("./routes/noticeRoutes"));

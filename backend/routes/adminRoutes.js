@@ -43,7 +43,7 @@ router.get("/me", protect, (req, res) => {
 router.get("/dashboard", protect, async (_req, res) => {
   const tables = {
     Admission: "admissions",
-    Contact: "contact_messages",
+    Contact: "contacts",
     Notice: "notices",
     Gallery: "gallery_items",
     Achievement: "achievements",

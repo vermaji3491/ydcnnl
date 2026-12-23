@@ -140,7 +140,7 @@ create table if not exists public.recruitments (
   updated_at timestamptz not null default now()
 );
 
-create table if not exists public.contact_messages (
+create table if not exists public.contacts (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   email text not null,
@@ -231,7 +231,7 @@ alter table public.nss_activities enable row level security;
 alter table public.notices enable row level security;
 alter table public.admissions enable row level security;
 alter table public.recruitments enable row level security;
-alter table public.contact_messages enable row level security;
+alter table public.contacts enable row level security;
 alter table public.fees enable row level security;
 alter table public.courses enable row level security;
 alter table public.events enable row level security;
@@ -306,7 +306,7 @@ grant insert, update, delete on public.achievements, public.industrial_visits,
 grant select on public.admin_users to authenticated;
 grant all on public.admin_users, public.achievements, public.industrial_visits,
   public.gallery_items, public.nss_activities, public.notices, public.admissions,
-  public.recruitments, public.contact_messages, public.fees, public.courses,
+  public.recruitments, public.contacts, public.fees, public.courses,
   public.events to service_role;
 
 insert into storage.buckets (id, name, public) values
