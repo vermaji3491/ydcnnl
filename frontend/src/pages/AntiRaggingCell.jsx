@@ -84,9 +84,9 @@ const AntiRaggingCell = () => {
             <div className="hero-label">
                <div className="hero-breadcrumb">
               <Link to="/">Home</Link>
-              <span>/</span>
-              <span>Admission</span>
-              <span>/</span>
+              <ChevronRight size={16} />
+              <Link to="/admission">Admission</Link>
+              <ChevronRight size={16} />
               <strong>Anti Ragging Cell</strong>
             </div>
               

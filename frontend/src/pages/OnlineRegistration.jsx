@@ -172,9 +172,9 @@ export default function OnlineRegistration() {
         <div className="admission-hero-content">
           <div className="breadcrumb">
             <a href="/">Home</a>
-            <span>›</span>
+            <ChevronRight size={16} />
             <span>Admission</span>
-            <span>›</span>
+            <ChevronRight size={16} />
             <b>Admission Form</b>
           </div>
 

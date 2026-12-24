@@ -19,7 +19,7 @@ export default function GeneralInstruction() {
         {/* Left Content */}
         <div className="hero-content">
           <div className="breadcrumb">
-            Home <span>›</span> Admission <span>›</span>
+            Home <ChevronRight size={16} /> Admission <ChevronRight size={16} />
             <strong>General Instruction</strong>
           </div>
 

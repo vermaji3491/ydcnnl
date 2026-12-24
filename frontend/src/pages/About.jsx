@@ -100,7 +100,7 @@ export default function AboutSociety() {
         {/* Breadcrumb */}
         <div className="hero-breadcrumb">
         <Link to="/">Home</Link>
-        <span>/</span>
+        <span>›</span>
         <span>About Us</span>
         </div>
 

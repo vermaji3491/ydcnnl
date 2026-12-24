@@ -35,9 +35,9 @@ const OnlineAdmission = () => {
 
               <div className="hero-breadcrumb">
                 <Link to="/">Home</Link>
-                <span>/</span>
+                <ChevronRight size={16} />
                 <Link to="/admission/general-instruction">Admission</Link>
-                <span>/</span>
+                <ChevronRight size={16} />
                 <strong>Online Registration</strong>
               </div>
 

@@ -140,9 +140,9 @@ const AdmissionCriteria = () => {
           <div className="criteria-hero-content">
              <div className="criteria-breadcrumb">
               <Link to="/">Home</Link>
-              <span>/</span>
+              <ChevronRight size={16} />
               <span>Admission</span>
-              <span>/</span>
+              <ChevronRight size={16} />
               <strong>Admission Criteria</strong>
             </div>
            

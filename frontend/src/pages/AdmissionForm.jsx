@@ -10,9 +10,9 @@ const AdmissionForm = () => {
           <div className="hero-content">
             <div className="hero-breadcrumb">
               <a href="/">Home</a>
-              <span>/</span>
+              <ChevronRight size={16} />
               <span>Admission</span>
-              <span>/</span>
+              <ChevronRight size={16} />
               <strong>Admission Form</strong>
             </div>
 

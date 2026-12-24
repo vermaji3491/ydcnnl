@@ -860,11 +860,11 @@ export default function Advisory() {
         <div className="hero-inner">
           <div className="breadcrumbs">
             <span>Home</span>
-            <ChevronRight size={14} />
+            <ChevronRight size={16} />
             <span>About Us</span>
-            <ChevronRight size={14} />
+            <ChevronRight size={16} />
             <span>Administration</span>
-            <ChevronRight size={14} />
+            <ChevronRight size={16} />
             <span className="current">Advisory Board</span>
           </div>
 

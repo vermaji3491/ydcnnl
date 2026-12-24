@@ -742,9 +742,9 @@ export default function RulesRegulations() {
 
           <div className="breadcrumb">
             <span>Home</span>
-            <span>/</span>
+            <ChevronRight size={16} />
             <span>Admission</span>
-            <span>/</span>
+            <ChevronRight size={16} />
             <span className="current">
               Rules & Regulations
             </span>

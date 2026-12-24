@@ -1468,9 +1468,9 @@ export default function Approval() {
               {/* Breadcrumb */}
            <div className="hero-breadcrumb">
             <Link to="/">Home</Link>
-            <span>/</span>
+            <span>›</span>
             <span>About Us</span>
-            <span>/</span>
+            <span>›</span>
             <span>Approvals</span>
             </div>
              

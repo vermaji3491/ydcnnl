@@ -945,9 +945,9 @@ export default function FeesStructure() {
 
           <div className="breadcrumb">
             <span>Home</span>
-            <span>/</span>
+            <ChevronRight size={16} />
             <span>Admission</span>
-            <span>/</span>
+            <ChevronRight size={16} />
             <span className="current">Fees Structure</span>
           </div>
 

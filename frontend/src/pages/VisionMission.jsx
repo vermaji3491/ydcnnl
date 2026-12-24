@@ -123,11 +123,11 @@ export default function VisionMission() {
           <div className="hero-breadcrumb">
             <Link to="/">Home</Link>
 
-            <span>/</span>
+            <span>›</span>
 
             <Link to="/about">About Us</Link>
 
-            <span>/</span>
+            <span>›</span>
 
             <strong>Vision & Mission</strong>
           </div>
